@@ -1,6 +1,6 @@
 ---
 name: cirsoc-102-25
-description: Reglamento Argentino de Acción del Viento sobre las Construcciones CIRSOC 102, edición julio 2025 (basado en ASCE 7), con su Comentario. Usar para calcular o verificar cargas de viento en Argentina sobre edificios, galpones, cubiertas, cerramientos, carteles, tanques, silos, chimeneas, torres reticuladas o paneles solares. Por ejemplo, velocidad básica del viento por ciudad y categoría de riesgo, exposición, factor topográfico, factor de ráfaga, presión dinámica, presión interna, coeficientes de presión C_p y (GC_p), sistema principal (SPRFV), componentes y revestimientos (C&R), combinaciones de carga con viento o túnel de viento. También para citar artículos, tablas, figuras o expresiones del CIRSOC 102-25 y para ubicar en él las prescripciones del CIRSOC 102-2005.
+description: Reglamento Argentino de Acción del Viento sobre las Construcciones CIRSOC 102, edición julio 2025 (basado en ASCE 7), con su Comentario. Usar para calcular o verificar cargas de viento en Argentina sobre edificios, galpones, cubiertas, cerramientos, carteles, tanques, silos, chimeneas, torres reticuladas o paneles solares. Por ejemplo, velocidad básica del viento por ciudad y categoría de riesgo, exposición, factor topográfico, factor de ráfaga, presión dinámica, presión interna, coeficientes de presión C_p y (GC_p), sistema principal (SPRFV), componentes y revestimientos (C&R), combinaciones de carga con viento o túnel de viento. También para citar artículos, tablas, figuras o expresiones del CIRSOC 102-25 y para ubicar en él las prescripciones del CIRSOC 102-2005. Incluye la guía de uso oficial con diez ejemplos resueltos (edición 2005).
 ---
 
 # CIRSOC 102-25 — Reglamento Argentino de Acción del Viento sobre las Construcciones
@@ -14,6 +14,7 @@ Esta carpeta contiene el texto del Reglamento CIRSOC 102, edición julio 2025, e
 3. Las figuras grandes de los capítulos 2, 4 y 5 y del Apéndice C están **al final de su archivo**, bajo «Figuras y tablas del final del capítulo».
 4. Para símbolos usar `notacion.md` (art. 1.3); para términos, `definiciones.md` (art. 1.2).
 5. Si la consulta parte de un artículo de la edición 2005, `capitulos/referencia-cruzada-2005-2025.md` indica su equivalente en 2025.
+6. Para ver cómo se resuelve un caso, abrir `guia-de-uso-2005/INDICE.md`. **Es de la edición 2005**: ver «Guía de uso» más abajo.
 
 ## Qué capítulo usar
 
@@ -41,6 +42,14 @@ Los capítulos 2, 4 y 5 y el Apéndice C empiezan cada procedimiento con una tab
 - **Signos:** presión positiva hacia la superficie y negativa (succión) alejándose de ella (art. 1.4.1).
 - Si el resultado depende de varios requisitos (p. ej. presión interna de ambos signos, casos de carga y carga mínima), enumerarlos todos con su artículo.
 
+## Guía de uso
+
+`guia-de-uso-2005/` contiene la *Guía para el uso del CIRSOC 102-2005*, con diez ejemplos resueltos. Sirve para ver el procedimiento, no como fuente de requisitos:
+
+- **No citar sus artículos, tablas, fórmulas ni coeficientes como si fueran del CIRSOC 102-25.** La numeración es otra y pueden haber cambiado los valores.
+- **No usar sus velocidades básicas ni su factor de importancia I.** En 2025 la velocidad sale de un mapa para cada categoría de riesgo, y las presiones resultantes no son comparables.
+- Al resolver un caso siguiendo un ejemplo, buscar cada requisito en `capitulos/` y usar el de 2025. `capitulos/referencia-cruzada-2005-2025.md` ayuda a encontrarlo. Decir qué se tomó del ejemplo y qué del Reglamento vigente.
+
 ## Convenciones del texto
 
 - Los títulos aparecen como encabezados `##`/`###` con su número; los artículos sin título, como `**n.n.n.** texto`.
@@ -62,3 +71,5 @@ Los capítulos 2, 4 y 5 y el Apéndice C empiezan cada procedimiento con una tab
 | `definiciones.md` | Definiciones (art. 1.2) |
 | `fuente.md` | Datos de la edición, alcance y advertencias |
 | `figuras/` | Figuras del Reglamento y del Comentario |
+| `guia-de-uso-2005/INDICE.md` | Guía de uso de la edición 2005: capítulos, secciones y título de cada ejemplo |
+| `guia-de-uso-2005/*.md` | Disposiciones, expresiones de los gráficos, diez ejemplos resueltos y preguntas frecuentes |

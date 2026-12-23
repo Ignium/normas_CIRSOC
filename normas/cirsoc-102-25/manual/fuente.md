@@ -19,7 +19,11 @@
 
 Portada, créditos y agradecimientos (págs. 1–12), índice general del PDF (págs. 13–18, reemplazado por INDICE.md), glosario inglés–español (págs. 277–280) y bibliografía (págs. 281–291).
 
-La *Guía para el uso del Reglamento Argentino de Acción del Viento* oficial corresponde a la edición 2005 y no está incluida.
+## Complemento: guía de uso
+
+`guia-de-uso-2005/` contiene la *Guía para el uso del Reglamento Argentino de Acción del Viento sobre las Construcciones* CIRSOC 102-2005 (INTI-CIRSOC, julio 2005). Corresponde a la edición anterior, basada en ASCE 7-98: los artículos citados, las velocidades, los factores y los coeficientes son los de 2005 y pueden diferir de los de 2025. No se incluyeron la portada, los créditos ni los índices.
+
+Los errores del original que se detectaron al revisarla (figuras mal citadas, algún signo o unidad) están marcados con «[sic]» o «Nota de transcripción».
 
 ## Advertencia
 

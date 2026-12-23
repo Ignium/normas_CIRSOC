@@ -1,0 +1,55 @@
+# Guía para el uso del CIRSOC 102-2005 (complemento de la norma cirsoc-102-25).
+tipo: libro
+id: cirsoc-102-25/guia-de-uso-2005
+cita: Guía para el uso del CIRSOC 102-2005
+edicion: julio 2005
+pdfs:
+  - complementos/guia-de-uso.pdf
+pagina_impresa: -16         # página impresa = página del PDF - 16
+
+titulo: '^(\d+(?:\.\d+)+)\.?\s+(\S.+)$'   # "2.2.1.  Presión dinámica, q"
+reemplazos:                 # [expresión regular, reemplazo] sobre el texto ya armado
+  # renglón que empieza en negrita y sigue al anterior: "está basada en / K_h a la altura …"
+  - ["(?<= )(a|de|en|y|e|o|que|los|las|el|la|con|por|del|al|para|un|una|se|es|exposición|relación|menos|como)  \\n(?=\\S)", "\\1 "]
+  - ["(?<=usando la Figura 2,)  \\n(?=K_d)", " "]
+  - ["Configuración *\\n+Estructural:", "Configuración Estructural:"]
+  - ["Configuración / Estructural:", "Configuración Estructural:"]
+  - ["(?m)^> (?=h/|\\d)", "\\\\> "]                              # "mayor que", no una cita de Markdown
+  - ["(?<=parcialmente cerrados) y (?=3\\) Edificios cerrados)", " y  \\n"]
+  - ["�", "→"]                                            # la flecha y el signo × de la fuente Symbol
+  - ["⋅", "×"]
+  - ["Ι", "I"]                                            # iota griega usada como I, factor de importancia
+  - ["\\^\\{?[°º]\\}?|\\^o\\b", "º"]
+  - ["(?m)^(\\d{1,2}) (?=(?:El|La|Edificio|Vivienda|Letrero) )", "\\1. "]       # lista de los diez ejemplos
+  - ["(?<=\\S) (?=Superficie (?:4|5|6|8|11): )", "  \\n"]
+  - [",? y (?=[2b]\\) )", ", y  \\n"]
+  - ["(?<=adoptar\\)) (?=Panel|ó )", "  \\n"]
+  - ["\\n\\n\\*\\*\\(libro\\)\\*\\*", " (libro)"]
+  - ["\\n\\n\\*\\*\\((GC_\\{pi\\})\\)\\*\\*(?=\\n\\nLas limitaciones)", "  \\n(\\1)"]
+  - ["(?<=a la altura h)\\n\\n\\*\\*(\\(q_i = q_h\\)\\.)\\*\\*", " \\1"]
+  - ["(?<=de proyectiles)\\n\\n(?=generados por el viento)", " "]
+  - ["\\n\\n\\.(?=\\n\\n)", ""]
+  - ["\\n\\nFrente [ACD](?=\\n)", ""]                        # rótulo de la figura, ya descripto
+maqueta: {margen_sup: 40.0, margen_inf: 788.0}
+
+aviso: >-
+  > **Atención: edición 2005.** Esta guía aplica el CIRSOC 102-**2005** (basado en ASCE 7-98), reemplazado por el CIRSOC 102-25. Los números de
+  artículo, tabla, figura y expresión citados son los de 2005 y no coinciden con los de 2025. También pueden haber cambiado
+  las velocidades básicas, los factores y los coeficientes de presión: verificar cada uno en el Reglamento vigente antes de usarlo.
+
+capitulos:
+  - {num: 1, listo: true, desde: 17, archivo: cap-01-introduccion.md, titulo: Introducción}
+  - {num: 2, listo: true, desde: 23, archivo: cap-02-disposiciones.md, titulo: Disposiciones para cargas de viento}
+  - {num: 3, listo: true, desde: 37, archivo: cap-03-ejemplos.md, titulo: Ejemplos}
+  - {num: "3.1", listo: true, desde: 38, archivo: cap-03-ejemplo-01.md, titulo: Ejemplo 1. Edificio comercial con muros de bloques de hormigón}
+  - {num: "3.2", listo: true, desde: 45, archivo: cap-03-ejemplo-02.md, titulo: "Ejemplo 2. El edificio del ejemplo 1, utilizando el procedimiento simplificado"}
+  - {num: "3.3", listo: true, desde: 48, archivo: cap-03-ejemplo-03.md, titulo: Ejemplo 3. Edificio en altura para oficinas}
+  - {num: "3.4", listo: true, desde: 59, archivo: cap-03-ejemplo-04.md, titulo: "Ejemplo 4. El edificio del ejemplo 3, ubicado sobre una escarpa"}
+  # el Ejemplo 6 empieza en la misma página en que termina el 5
+  - {num: "3.5 y 3.6", listo: true, desde: 62, archivo: cap-03-ejemplos-05-y-06.md, titulo: "Ejemplos 5 y 6. Vivienda con cubierta a dos y tres aguas; la misma vivienda sobre una colina aislada"}
+  - {num: "3.7", listo: true, desde: 70, archivo: cap-03-ejemplo-07.md, titulo: "Ejemplo 7. Edificio de un piso para comercio o industria, con cubierta a dos aguas"}
+  - {num: "3.8", listo: true, desde: 81, archivo: cap-03-ejemplo-08.md, titulo: "Ejemplo 8. El edificio anterior, usando disposiciones por baja altura"}
+  - {num: "3.9", listo: true, desde: 90, archivo: cap-03-ejemplo-09.md, titulo: "Ejemplo 9. Edificio con cubierta de una pendiente, con voladizo"}
+  - {num: "3.10", listo: true, desde: 102, archivo: cap-03-ejemplo-10.md, titulo: Ejemplo 10. Cartel de señalización en ruta}
+  - {num: 4, listo: true, desde: 109, archivo: cap-04-antecedentes-y-comentarios.md, titulo: Antecedentes y comentarios}
+fin: 133

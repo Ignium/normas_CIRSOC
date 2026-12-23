@@ -1,0 +1,45 @@
+- control: texto
+  clave: "p17:capitulo1introduccion"
+  motivo: 'título del capítulo; está como encabezado del archivo, sin la palabra "Capítulo"'
+- control: texto
+  clave: "p23:capitulo2disposicionesparacargasdeviento"
+  motivo: 'título del capítulo; está como encabezado del archivo, sin la palabra "Capítulo"'
+- control: texto
+  clave: "p37:capitulo3ejemplos"
+  motivo: 'título del capítulo; está como encabezado del archivo, sin la palabra "Capítulo"'
+- control: texto
+  clave: "p109:capitulo4antecedentesycomentarios"
+  motivo: 'título del capítulo; está como encabezado del archivo, sin la palabra "Capítulo"'
+- control: numeros
+  clave: "p078U3"
+  motivo: 'el superíndice de m^2, que la extracción separa'
+- control: numeros
+  clave: "p079U1"
+  motivo: 'nombre de las zonas: "Zonas 1,2 y 3" se transcribió como "Zonas 1, 2 y 3"'
+- control: numeros
+  clave: "p079U2"
+  motivo: 'nombre de las zonas: "Zonas 1,2 y 3" se transcribió como "Zonas 1, 2 y 3"'
+- control: numeros
+  clave: "p099U1"
+  motivo: 'nombre de las zonas: "Zonas 1,2 y 3" se transcribió como "Zonas 1, 2 y 3"'
+- control: referencia
+  clave: "Figura 1.A"
+  motivo: 'mapa de velocidades del CIRSOC 102-2005, no de esta guía'
+- control: texto
+  clave: "p80:lafigura38amuestralaspresionesdedisenoso"
+  motivo: 'se agregó [sic]: la figura es la 3.17 a)'
+- control: texto
+  clave: "p100:322lospanelessedebencalcularparalaspresi"
+  motivo: 'se agregó [sic]: la figura es la 3.31'
+- control: texto
+  clave: "p101:porsimplicidadenlafigura322seusosolament"
+  motivo: 'se agregó [sic]: la figura es la 3.31'
+- control: texto
+  clave: "p103:kzvaloresdelatabla5paraziguala918y24mmas"
+  motivo: 'se agregó [sic]: son tres alturas, 9, 18 y 24 m'
+- control: texto
+  clave: "p103:laexpresiondadaenlatabla1es"
+  motivo: 'se agregó [sic]: el mismo ejemplo la cita luego como artículo 5.13'
+- control: texto
+  clave: "p104:ziseobtienedelaexpresion3"
+  motivo: 'está en la transcripción, con el símbolo completo'

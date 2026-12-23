@@ -357,6 +357,7 @@ class Armado:
         self.pendientes = []
         self.doc = pymupdf.open(N.pdf)
         self.recorte = Ensamblador.recorte
+        self.re_titulo = re.compile(N.cfg["titulo"]) if N.cfg.get("titulo") else RE_TITULO
 
     def region_md(self, rid):
         r = self.regs[rid]
@@ -441,7 +442,9 @@ class Armado:
         from ensamblar import limpiar
         if g[0]["negtodo"]:
             t = compacto(limpiar(" ".join(l["t"] for l in g)))
-            m = RE_TITULO.match(t)
+            m = self.re_titulo.match(t)
+            if plano(t) in (plano(f"{self.num} {self.titulo}"), plano(f"Capítulo {self.num} {self.titulo}")):
+                return []
             if m:
                 return [(f"{'#' * min(5, 2 + m.group(1).count('.'))} {m.group(1)}. {m.group(2)}", False)]
             if RE_EJEMPLO.match(t):
@@ -451,7 +454,7 @@ class Armado:
             if g[0]["tam"] >= 13.5 and not t.startswith("NOTA") or t.upper() == t and len(t) > 12 and g[0]["tam"] >= 12.5 \
                     and not re.search(r" [IVX]+\.\d+$", t):
                 return [("## " + re.sub(r"\bh(?=[–-]\d)", "H", t.capitalize()), False)]
-        m = RE_TITULO.match(limpiar(g[0]["t"]))  # título con un final sin negrita: "2.3.1.1.- Para Vigas “T” (artículo …)"
+        m = self.re_titulo.match(limpiar(g[0]["t"]))  # título con un final sin negrita: "2.3.1.1.- Para Vigas “T” (artículo …)"
         if m and len(g) == 1 and g[0]["prefneg"].strip().startswith(m.group(1)):
             return [(f"{'#' * min(5, 2 + m.group(1).count('.'))} {m.group(1)}. {compacto(m.group(2))}", False)]
         rs = renglones(g)
@@ -467,7 +470,7 @@ class Armado:
     def capitulo(self, c, hasta):
         from ensamblar import limpiar
         bloques, notas = [], []
-        self.titulo = c["titulo"]
+        self.titulo, self.num = c["titulo"], c["num"]
         for p in self.paginas:
             if not c["desde"] <= p["n"] < hasta:
                 continue

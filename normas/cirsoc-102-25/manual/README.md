@@ -11,6 +11,7 @@ El Reglamento oficial es un PDF de 292 páginas. En el original, el texto obliga
 - **Tablas en Markdown**, completas y con sus notas.
 - **Figuras como imagen** (`figuras/`), cada una con una descripción en texto. Los coeficientes de presión que en el original están en gráficos se dan además como tabla.
 - **Archivos de apoyo**: un índice con el resumen y las secciones de cada capítulo, la notación (art. 1.3), las definiciones (art. 1.2) y la referencia cruzada con la edición 2005.
+- **Guía de uso** oficial de la edición 2005 (`guia-de-uso-2005/`), con diez ejemplos resueltos paso a paso.
 
 ## Para qué sirve
 
@@ -30,6 +31,7 @@ El objetivo es que el Reglamento se pueda **consultar, buscar y citar con rapide
 | [`definiciones.md`](definiciones.md) | Definiciones de términos (art. 1.2) |
 | [`fuente.md`](fuente.md) | Datos de la edición, alcance, formato y qué partes no se incluyeron |
 | [`figuras/`](figuras/) | Figuras del Reglamento y del Comentario |
+| [`guia-de-uso-2005/`](guia-de-uso-2005/INDICE.md) | Guía para el uso del CIRSOC 102-**2005**. Sus artículos y valores son los de 2005 |
 | [`SKILL.md`](SKILL.md) | Instrucciones para usar el repositorio como *skill* de Claude |
 
 ## Cómo leerlo
@@ -47,7 +49,7 @@ Copiar esta carpeta a la carpeta de *skills* del usuario, como `~/.claude/skills
 
 ## Fuente
 
-Reglamento CIRSOC 102, edición julio 2025. INTI-CIRSOC, Secretaría de Obras Públicas. Ver [`fuente.md`](fuente.md).
+Reglamento CIRSOC 102, edición julio 2025. INTI-CIRSOC, Secretaría de Obras Públicas. Guía para el uso del CIRSOC 102-2005, INTI-CIRSOC, julio 2005. Ver [`fuente.md`](fuente.md).
 
 ## Advertencia
 

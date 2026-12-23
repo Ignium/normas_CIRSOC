@@ -1,0 +1,175 @@
+[
+ {
+  "archivo": "cap-02",
+  "contiene": "1. Método 1 – Procedimiento Simplificado",
+  "buscar": " 2. Método 2 –",
+  "reemplazar": "  \n2. Método 2 –"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "2. Método 2 – Procedimiento Analítico del",
+  "buscar": " 3. Procedimiento del Túnel",
+  "reemplazar": "  \n3. Procedimiento del Túnel"
+ },
+ {
+  "archivo": "cap-03-ejemplo-01",
+  "contiene": "q = q_z para la pared a barlovento, 1525",
+  "buscar": " = q_h para la pared",
+  "reemplazar": "  \n= q_h para la pared"
+ },
+ {
+  "archivo": "cap-03-ejemplo-01",
+  "contiene": "= - 1167 ± 275",
+  "buscar": " = - 648",
+  "reemplazar": "  \n= - 648"
+ },
+ {
+  "archivo": "cap-03-ejemplo-01",
+  "contiene": "= - 648 ± 275 N/m^2 para el tramo",
+  "buscar": " = - 389",
+  "reemplazar": "  \n= - 389"
+ },
+ {
+  "archivo": "cap-03-ejemplo-01",
+  "contiene": "para distancias > 5 m",
+  "buscar": "> 5 m",
+  "reemplazar": "> 5 m [sic: 10 m]"
+ },
+ {
+  "archivo": "cap-03-ejemplo-01",
+  "contiene": "Nota: Los muros reciben",
+  "buscar": "Nota: Los muros",
+  "reemplazar": "> **Nota de transcripción:** los (GC_p) impresos para las zonas 4 y 5 (- 1,07, 0,84 y - 0,94) no incluyen la reducción del 10 % que permite la nota 5 de la Figura 5A, pero los resultados sí. Por ejemplo, 1525 × (- 1,07 × 0,9 – 0,18) = - 1743 N/m^2.\n\nNota: Los muros"
+ },
+ {
+  "archivo": "cap-03-ejemplo-03",
+  "contiene": "q_z = 1246 N/m",
+  "buscar": "1246 N/m",
+  "reemplazar": "1246 N/m [sic: N/m^2]"
+ },
+ {
+  "archivo": "cap-03-ejemplo-04",
+  "contiene": "K_3 = e^{",
+  "buscar": "e^{–2,5}^z^/^{Lh}",
+  "reemplazar": "e^{–2,5 z/L_h}"
+ },
+ {
+  "archivo": "cap-03-ejemplo-04",
+  "contiene": "también aumentarán solamente un 12 %",
+  "buscar": "12 %.",
+  "reemplazar": "12 %.\n\n> **Nota de transcripción:** la tabla anterior da para la altura de cubierta un incremento del 9 %, no del 10 % ni del 12 % que se mencionan en estos párrafos."
+ },
+ {
+  "archivo": "cap-03-ejemplos-05",
+  "contiene": "p = - 308 ± 93 N/m^2 (pared lateral",
+  "buscar": "(pared lateral",
+  "reemplazar": "(pared lateral)"
+ },
+ {
+  "archivo": "cap-03-ejemplos-05",
+  "contiene": "distancia mayor que 2h p =",
+  "buscar": "2h p =",
+  "reemplazar": "2h  \np ="
+ },
+ {
+  "archivo": "cap-03-ejemplos-05",
+  "contiene": "que se sumarán algebraicamente: Para",
+  "buscar": "algebraicamente: Para",
+  "reemplazar": "algebraicamente:  \nPara"
+ },
+ {
+  "archivo": "cap-03-ejemplos-05",
+  "contiene": "axialsimétrica se presentan en la Figura 3.11",
+  "buscar": "Figura 3.11",
+  "reemplazar": "Figura 3.11 [sic: 3.13]"
+ },
+ {
+  "archivo": "cap-03-ejemplos-05",
+  "contiene": "están distanciados 0,40 m Area",
+  "buscar": "0,40 m Area",
+  "reemplazar": "0,40 m  \nArea"
+ },
+ {
+  "archivo": "cap-03-ejemplo-07",
+  "contiene": "La Figura 3.8(a) muestra",
+  "buscar": "Figura 3.8(a)",
+  "reemplazar": "Figura 3.8(a) [sic: 3.17 a)]"
+ },
+ {
+  "archivo": "cap-03-ejemplo-08",
+  "contiene": "que se muestra en la Figura 3.9.",
+  "buscar": "Figura 3.9.",
+  "reemplazar": "Figura 3.9. [sic: 3.18]"
+ },
+ {
+  "archivo": "cap-03-ejemplo-08",
+  "contiene": "**Presiones de diseño para Caso A en Esquina 2 con presión interna negativa.**",
+  "buscar": "**Presiones",
+  "reemplazar": "**Figura 3.24. Presiones"
+ },
+ {
+  "archivo": "cap-03-ejemplo-08",
+  "contiene": "**Figura 3.25. Presiones de diseño para Caso B en Esquina 2 con presión interna**",
+  "buscar": "interna**",
+  "reemplazar": "interna positiva.**"
+ },
+ {
+  "archivo": "cap-03-ejemplo-09",
+  "contiene": "7,50 m atrás. Configuración",
+  "buscar": ". Configuración",
+  "reemplazar": ".  \nConfiguración"
+ },
+ {
+  "archivo": "cap-03-ejemplo-09",
+  "contiene": "K_z se obtiene de la Tabla 3",
+  "buscar": "Tabla 3",
+  "reemplazar": "Tabla 3 [sic: 5]"
+ },
+ {
+  "archivo": "cap-03-ejemplo-09",
+  "contiene": "voladizo se muestran en la Figura 3.22",
+  "buscar": "Figura 3.22",
+  "reemplazar": "Figura 3.22 [sic: 3.31]"
+ },
+ {
+  "archivo": "cap-03-ejemplo-09",
+  "contiene": "los siguientes y se muestran en la Figura 3.22:",
+  "buscar": "Figura 3.22",
+  "reemplazar": "Figura 3.22 [sic: 3.31]"
+ },
+ {
+  "archivo": "cap-03-ejemplo-09",
+  "contiene": "Por simplicidad, en la Figura 3.22.",
+  "buscar": "Figura 3.22.",
+  "reemplazar": "Figura 3.22. [sic: 3.31]"
+ },
+ {
+  "archivo": "cap-03-ejemplo-10",
+  "contiene": "1 el factor de efecto de ráfaga",
+  "buscar": "1 el factor de efecto de ráfaga para estructuras flexibles, y 2 el uso",
+  "reemplazar": "1. el factor de efecto de ráfaga para estructuras flexibles, y  \n2. el uso"
+ },
+ {
+  "archivo": "cap-03-ejemplo-10",
+  "contiene": "igual a 9,18 y 24 m",
+  "buscar": "9,18 y 24 m",
+  "reemplazar": "9,18 [sic: 9, 18] y 24 m"
+ },
+ {
+  "archivo": "cap-03-ejemplo-10",
+  "contiene": "I = 0,87 para Categoría I",
+  "buscar": "(Tabla 2)",
+  "reemplazar": "(Tabla 2 [sic: 1])"
+ },
+ {
+  "archivo": "cap-03-ejemplo-10",
+  "contiene": "_zI se obtiene de la expresión (3).",
+  "linea": null
+ },
+ {
+  "archivo": "cap-03-ejemplo-10",
+  "contiene": "La expresión dada en la Tabla 1 es:",
+  "buscar": "Tabla 1",
+  "reemplazar": "Tabla 1 [sic: artículo 5.13]"
+ }
+]
