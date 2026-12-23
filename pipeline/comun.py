@@ -53,6 +53,10 @@ class Norma:
         return s if s["tipo"] != "omitir" and pagina >= s.get("contenido_desde", s["desde"]) else None
 
 
+def catalogo():
+    return yaml.safe_load((RAIZ / "catalogo.yaml").read_text(encoding="utf-8"))
+
+
 def norma_de_argumentos():
     """Norma indicada como primer argumento; la quita de sys.argv."""
     if len(sys.argv) < 2:

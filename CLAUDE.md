@@ -1,0 +1,62 @@
+# Digitalización de reglamentos CIRSOC
+
+Convierte los PDF oficiales de los reglamentos CIRSOC e INPRES-CIRSOC a Markdown y los publica como skills de Claude. `catalogo.yaml` lista las normas, su vigencia, los enlaces oficiales y el estado de cada una.
+
+## Carpetas
+
+| Carpeta | Contenido | En git |
+|---|---|---|
+| `pipeline/` | Código común. Sin datos de ninguna norma | sí |
+| `normas/<id>/norma.yaml` | Páginas, numeración y textos propios de la norma | sí |
+| `normas/<id>/manual/` | Todo lo hecho a mano: ver abajo | sí |
+| `normas/<id>/*.pdf`, `complementos/` | PDF oficiales (`descargar.py`) | no |
+| `normas/<id>/trabajo/` | Intermedios regenerables | no |
+| `normas/formatos.yaml` | Páginas y formato de cada PDF (generado) | sí |
+| `salidas/<id>/` | Resultado. Cada norma puede tener su propio repo git | no |
+
+## Reglas
+
+- **Nunca editar `salidas/` ni `.claude/skills/`**: se regeneran. Corregir en `manual/`:
+  - `ajustes.json`: límites y tipo de una región, o eliminarla;
+  - `transcripciones/*.md`: tablas, figuras y ecuaciones;
+  - `correcciones.json`: fórmulas dañadas dentro del texto corrido;
+  - `excepciones.yaml`: hallazgos de `verificar.py` revisados contra el PDF, con su motivo;
+  - `SKILL.md`, `README.md`, `fuente.md`: se copian tal cual a la salida.
+- **Después de tocar `pipeline/`**, ejecutar `comprobar.py` en todas las normas publicadas: tiene que dar IDÉNTICO. Con `--completo` si cambió `extraer.py` o la parte de `comun.py` que normaliza caracteres.
+- Lo que sea particular de una norma va en `norma.yaml`, no en el código.
+- **No completar nada de memoria** (ACI, AISC, ediciones anteriores). Lo que no se lee en el PDF se marca, no se adivina. Los errores del original se conservan y se señalan con «[sic]» o «Nota de transcripción».
+- No hacer commit ni push en `salidas/<id>/` sin que el usuario lo pida.
+
+## Digitalizar una norma
+
+Desde la raíz, con `PYTHONUTF8=1 .venv/Scripts/python pipeline/<paso>.py <id>`:
+
+1. `descargar.py`: baja los PDF y releva el formato. Leer la `nota` de la norma en el catálogo.
+2. Crear `norma.yaml` a partir del de `cirsoc-201-25`. Revisar rangos de páginas, numeración de artículos, tablas, figuras y ecuaciones, y anexos.
+3. `extraer.py` (minutos) y `segmentar.py` (segundos). Mirar páginas de muestra con `recortar.py <id> --debug <págs>` (quedan en `trabajo/debug/`) y corregir `norma.yaml` o `ajustes.json` hasta que las regiones sean correctas. **Hacerlo antes de transcribir**: después, los identificadores no deberían moverse.
+4. `recortar.py`: guarda cada tabla, figura y ecuación en `trabajo/regiones/<región>.png`.
+5. Transcribir mirando cada imagen, en `manual/transcripciones/`. Hacer primero un capítulo y revisarlo con el usuario.
+6. `huellas.py`: registra a qué región corresponde cada transcripción. Si avisa que una cambió, revisarla y aceptarla con `--aceptar <región>`.
+7. Escribir `SKILL.md`, `README.md` y `fuente.md` en `manual/`.
+8. `ensamblar.py` y `extras.py`: generan la salida.
+9. `verificar.py`: el detalle queda en `trabajo/verificacion.md`. Resolver cada hallazgo mirando el PDF, corrigiendo o aceptándolo en `excepciones.yaml`.
+10. Comparar con el PDF todas las tablas y ecuaciones obligatorias. `verificar.py` solo controla que los números estén, no que estén en la celda correcta, y no controla las figuras.
+11. `publicar.py`: instala la skill y arma el zip, solo si los controles dan limpio. Actualizar `estado` en `catalogo.yaml` y ejecutar `publicar.py --indice`.
+
+`buscar_recorte.py <id> "texto"` recorta la zona del PDF donde aparece un texto.
+
+## Formato de las transcripciones
+
+- Cada una empieza con `=== p232R1` (página, columna y orden; R Reglamento, C Comentario, U una columna).
+- Título en negrita: `**Tabla 9.3.1.1. Altura mínima de vigas**`. Tablas en Markdown, completas, repitiendo el valor de las celdas combinadas. Notas como ⁽¹⁾.
+- Ecuaciones en LaTeX con su número: `$$ … \tag{22.5.5.1.3} $$`. Coma decimal como `0{,}17`.
+- Figuras: título, `{{IMG}}` y `*Descripción de la figura:* …`. Si la figura contiene valores obligatorios (curvas, mapas), transcribirlos como tabla y marcar como aproximados los leídos de un gráfico.
+- `(vacía)` si la región no tiene contenido propio.
+
+## Complementos
+
+Los ejemplos y manuales oficiales se digitalizan junto con su norma. Si `edicion_usada` no coincide con la edición de la norma, el archivo tiene que abrir con un aviso visible: las fórmulas y los valores pueden haber cambiado.
+
+## Entorno
+
+`.venv` con Python y `requirements.txt`. En la consola de Windows hace falta `PYTHONUTF8=1`.

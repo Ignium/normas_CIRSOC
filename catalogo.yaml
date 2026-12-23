@@ -1,0 +1,747 @@
+# Catálogo de reglamentos CIRSOC e INPRES-CIRSOC a digitalizar. Se mantiene a mano.
+#
+# Fuentes (consultadas el 22/12/2026): página de reglamentos y lista de precios de junio de 2026 del INTI-CIRSOC,
+# y texto de las resoluciones 22/2016, 30/2019, MOP 112/2023, MOP 170/2023 y SOP 11/2026. La 247/2012 no enumera
+# sus anexos: las normas que se le atribuyen surgen del rótulo del INTI. La 302/2023 es un escaneo que no se leyó.
+#
+# vigencia: vigente (según el INTI o la resolución) | recomendacion (recomendación o guía)
+# estado:   pendiente | en-curso | publicada
+# tanda:    orden de trabajo (piloto, A, B, C, D, E)
+# documentos: archivo es relativo a normas/<id>/. edicion_usada es la edición del reglamento en que se basa
+#             un complemento; si difiere de la edición de la norma, hay que avisarlo de forma visible.
+#
+# Los formatos de los PDF (páginas, columnas, escaneados) están en normas/formatos.yaml, que genera descargar.py.
+
+pagina_oficial: https://www.inti.gob.ar/areas/servicios-industriales/construcciones-e-infraestructura/cirsoc/reglamentos
+
+# Ediciones que no se digitalizan. Ninguna resolución leída las deroga en forma expresa y el INTI todavía ofrece
+# varias como vigentes: una jurisdicción que no adhirió a la edición nueva puede seguir aplicando la anterior.
+reemplazadas:
+  - {cita: CIRSOC 101-2005, por: cirsoc-101-25}
+  - {cita: CIRSOC 102-2005, por: cirsoc-102-25}
+  - {cita: CIRSOC 201-2005, por: cirsoc-201-25}
+  - {cita: CIRSOC 301-2005, por: cirsoc-301-18}
+  - {cita: INPRES-CIRSOC 103 Parte II-2005, por: inpres-cirsoc-103-2-21}
+  - {cita: CIRSOC 501-E-2007, por: cirsoc-501-e-23}
+
+normas:
+  - id: cirsoc-201-25
+    cita: "CIRSOC 201-25"
+    titulo: "Reglamento Argentino de Estructuras de Hormigón"
+    edicion: 2025
+    tanda: "hecha"
+    estado: "publicada"
+    vigencia: "vigente"
+    resolucion: "SOP 11/2026 (RESOL-2026-11-APN-SOP#MEC)"
+    nota: "original.pdf no es este archivo del INTI, sino el Anexo IV de la resolución (res11-4.pdf)."
+    uso: "hormigón armado, pretensado y simple: diseño, cálculo, detallado y durabilidad"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://icomunicacion.inti.gob.ar/2025/cirsoc/Reglamento_CIRSOC_201-25.pdf"
+      - tipo: ejemplo
+        titulo: "Ejemplos de aplicación, parte 1 de 4"
+        edicion_usada: 2005
+        archivo: "complementos/ejemplos-parte-1.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/tapa201-1-100.pdf"
+      - tipo: ejemplo
+        titulo: "Ejemplos de aplicación, parte 2 de 4"
+        edicion_usada: 2005
+        archivo: "complementos/ejemplos-parte-2.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/tapa201-101-200.pdf"
+      - tipo: ejemplo
+        titulo: "Ejemplos de aplicación, parte 3 de 4"
+        edicion_usada: 2005
+        archivo: "complementos/ejemplos-parte-3.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/tapa201-201-347-1-70.pdf"
+      - tipo: ejemplo
+        titulo: "Ejemplos de aplicación, parte 4 de 4"
+        edicion_usada: 2005
+        archivo: "complementos/ejemplos-parte-4.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/tapa201-201-347-71-147.pdf"
+
+  - id: cirsoc-102-25
+    cita: "CIRSOC 102-25"
+    titulo: "Reglamento Argentino de Acción del Viento sobre las Construcciones"
+    edicion: 2025
+    tanda: "piloto"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "SOP 11/2026 (RESOL-2026-11-APN-SOP#MEC)"
+    uso: "cargas de viento sobre edificios y otras estructuras, componentes y revestimientos"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://icomunicacion.inti.gob.ar/2025/cirsoc/Reglamento-CIRSOC-102-25.pdf"
+      - tipo: manual
+        titulo: "Guía de uso"
+        edicion_usada: 2005
+        archivo: "complementos/guia-de-uso.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area100/guia102-completo.pdf"
+
+  - id: cirsoc-101-25
+    cita: "CIRSOC 101-25"
+    titulo: "Reglamento Argentino de Cargas Permanentes y Sobrecargas Mínimas de Diseño para Edificios y Otras Estructuras"
+    edicion: 2025
+    tanda: "A"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "SOP 11/2026 (RESOL-2026-11-APN-SOP#MEC)"
+    uso: "pesos propios, cargas permanentes y sobrecargas de uso"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/02-Reglamento-tramite-de-aprobacion/Reglamento-CIRSOC-101-25.pdf"
+
+  - id: cirsoc-200-24
+    cita: "CIRSOC 200-24"
+    titulo: "Reglamento Argentino de Tecnología del Hormigón"
+    edicion: 2024
+    tanda: "A"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "SOP 11/2026 (RESOL-2026-11-APN-SOP#MEC)"
+    uso: "materiales, dosificación, elaboración, control y ejecución del hormigón"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/02-Reglamento-tramite-de-aprobacion/reglamento-CIRSOC-200-24.pdf"
+
+  - id: inpres-cirsoc-103-1-18
+    cita: "INPRES-CIRSOC 103 Parte I-2018"
+    titulo: "Reglamento Argentino para Construcciones Sismorresistentes. Construcciones en general"
+    edicion: 2018
+    tanda: "B"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "30/2019 (RESOL-2019-30-APN-SPTYCOP#MI)"
+    uso: "acción sísmica, zonificación, espectros y análisis sísmico de edificios"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area100/06_Area100_INPRES-CIRSOC-103-Parte-1-Reglamento-2018.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area100/06_Area100_INPRES-CIRSOC-103-Parte%20I-2018-Comentarios.pdf"
+
+  - id: inpres-cirsoc-103-2-21
+    cita: "INPRES-CIRSOC 103 Parte II-2021"
+    titulo: "Reglamento Argentino para Construcciones Sismorresistentes. Construcciones de hormigón armado"
+    edicion: 2021
+    tanda: "B"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "MOP 112/2023, rectificada por MOP 170/2023"
+    nota: "Incluye los Comentarios. El CIRSOC 201-25 remite a una edición 2026 que el INTI todavía no publica."
+    uso: "proyecto sismorresistente de hormigón armado: pórticos, tabiques, nudos y capacidad"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area100/06_Area100_06-Reglamento-IC-103-Parte-II-2021_APROBADO.pdf"
+      - tipo: ejemplo
+        titulo: "Diseño sísmico de un edificio con tabiques en voladizo de hormigón armado"
+        edicion_usada: 2005
+        archivo: "complementos/ejemplo-tabiques.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/tapa103.pdf"
+      - tipo: ejemplo
+        titulo: "Diseño sísmico de un edificio con pórticos de hormigón armado, parte 1 de 4"
+        edicion_usada: 2005
+        archivo: "complementos/ejemplo-porticos-1.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/Ejemplo_IC_103_II_porticos-1-200-1-100_compressed.pdf"
+      - tipo: ejemplo
+        titulo: "Diseño sísmico de un edificio con pórticos de hormigón armado, parte 2 de 4"
+        edicion_usada: 2005
+        archivo: "complementos/ejemplo-porticos-2.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/Ejemplo_IC_103_II_porticos-1-200-101-200_compressed.pdf"
+      - tipo: ejemplo
+        titulo: "Diseño sísmico de un edificio con pórticos de hormigón armado, parte 3 de 4"
+        edicion_usada: 2005
+        archivo: "complementos/ejemplo-porticos-3.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/Ejemplo_IC_103_II_porticos-201-300_compressed.pdf"
+      - tipo: ejemplo
+        titulo: "Diseño sísmico de un edificio con pórticos de hormigón armado, parte 4 de 4"
+        edicion_usada: 2005
+        archivo: "complementos/ejemplo-porticos-4.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/Ejemplo_IC_103_II_porticos-301-419_compressed.pdf"
+
+  - id: inpres-cirsoc-103-3-18
+    cita: "INPRES-CIRSOC 103 Parte III-2018"
+    titulo: "Reglamento Argentino para Construcciones Sismorresistentes. Construcciones de mampostería"
+    edicion: 2018
+    tanda: "B"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "30/2019 (RESOL-2019-30-APN-SPTYCOP#MI)"
+    uso: "proyecto sismorresistente de mampostería"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/en%20tramite/reglamento103-parteIII.pdf"
+
+  - id: inpres-cirsoc-103-4-05
+    cita: "INPRES-CIRSOC 103 Parte IV-2005"
+    titulo: "Reglamento Argentino para Construcciones Sismorresistentes. Construcciones de acero"
+    edicion: 2005
+    tanda: "B"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "247/2012"
+    uso: "proyecto sismorresistente de estructuras de acero"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area100/area100a/Reglamentos103_4.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area100/area100a/Comentarios103_4.pdf"
+
+  - id: inpres-cirsoc-103-5-15
+    cita: "INPRES-CIRSOC 103 Parte V-2015"
+    titulo: "Reglamento Argentino para Construcciones Sismorresistentes. Soldadura de estructuras de acero sismorresistentes"
+    edicion: 2015
+    tanda: "B"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "30/2019 (RESOL-2019-30-APN-SPTYCOP#MI)"
+    nota: "La resolución aprueba el texto de julio de 2018; el INTI publica el de julio de 2015. Verificar diferencias antes de digitalizar."
+    uso: "soldadura de estructuras de acero sismorresistentes"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/en%20tramite/reglamento103-parteV-julio2015comp.pdf"
+
+  - id: inpres-cirsoc-103-6-20
+    cita: "INPRES-CIRSOC 103 Parte VI-2020"
+    titulo: "Reglamento Argentino para Construcciones Sismorresistentes. Puentes de hormigón armado"
+    edicion: 2020
+    tanda: "B"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "MOP 112/2023, rectificada por MOP 170/2023"
+    uso: "puentes sismorresistentes de hormigón armado"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area100/06_Area100_10-A-INPRES-CIRSOC-103-Parte-VI-2020-Reglamento_APROBADO.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area100/06_Area100_10-B-INPRES-CIRSOC-103-Parte-VI-2020-Comentarios_APROBADO.pdf"
+
+  - id: cirsoc-104-05
+    cita: "CIRSOC 104-2005"
+    titulo: "Reglamento Argentino de Acción de la Nieve y del Hielo sobre las Construcciones"
+    edicion: 2005
+    tanda: "B"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "247/2012"
+    uso: "cargas de nieve y hielo"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area100/2021/14-%20CIRSOC%20104-Reglamento.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area100/2021/15%20-Comentarios%20CIRSOC%20104.pdf"
+
+  - id: cirsoc-108-07
+    cita: "CIRSOC 108-2007"
+    titulo: "Reglamento Argentino de Cargas de Diseño para Estructuras durante su Construcción"
+    edicion: 2007
+    tanda: "B"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "247/2012"
+    uso: "cargas durante la construcción"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area100/108r.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area100/108c.pdf"
+
+  - id: cirsoc-301-18
+    cita: "CIRSOC 301-2018"
+    titulo: "Reglamento Argentino de Estructuras de Acero para Edificios"
+    edicion: 2018
+    tanda: "C"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "MOP 112/2023, rectificada por MOP 170/2023"
+    uso: "estructuras de acero laminado y armado para edificios: barras, uniones y estabilidad"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/08-reglamentos-3ra-generacion/area300/08_Area300-1A-301-Reglamento-CIRSOC-301-18-APROBADO.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/08-reglamentos-3ra-generacion/area300/08-Area300-1B-301-Comentarios-CIRSOC-301-18-APROBADO.pdf"
+      - tipo: ejemplo
+        titulo: "Ejemplos de aplicación"
+        edicion_usada: 2018
+        archivo: "complementos/ejemplos-2018.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/08-reglamentos-3ra-generacion/ejemplos-aplicacion/09_01-Ejemplos-CIRSOC301-2018-Completo.pdf"
+      - tipo: ejemplo
+        titulo: "Ejemplos de aplicación, parte I"
+        edicion_usada: 2005
+        archivo: "complementos/ejemplos-2005-parte-1.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/EJEMPLOS%202.2/1_%20ejemplos_301.pdf"
+      - tipo: ejemplo
+        titulo: "Ejemplos de aplicación, parte II"
+        edicion_usada: 2005
+        archivo: "complementos/ejemplos-2005-parte-2.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/EJEMPLOS%202.2/Parte%20II%20ejem301.pdf"
+
+  - id: cirsoc-301-1-18
+    cita: "CIRSOC 301-1-2018"
+    titulo: "Recomendación para Pórticos de Acero con Elementos de Altura de Alma Variable"
+    edicion: 2018
+    tanda: "C"
+    estado: "pendiente"
+    vigencia: "recomendacion"
+    nota: "Recomendación. No figura en la Resolución 112/2023."
+    uso: "pórticos de acero con alma de altura variable"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/08-reglamentos-3ra-generacion/area300/08-Area300-2-Recomendacion-CIRSOC-301-1-18-Completo.pdf"
+
+  - id: cirsoc-302-05
+    cita: "CIRSOC 302-2005"
+    titulo: "Reglamento Argentino de Elementos Estructurales de Tubos de Acero para Edificios"
+    edicion: 2005
+    tanda: "C"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "247/2012"
+    nota: "En la lista de vigencia legal del INTI de junio de 2026. Se diseñó junto con la 301-2005: verificar la relación con la 301-2018."
+    uso: "tubos estructurales de acero y sus uniones"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area300/reglamento_302.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area300/comentarios_302.pdf"
+      - tipo: ejemplo
+        titulo: "Ejemplos de aplicación"
+        edicion_usada: 2005
+        archivo: "complementos/ejemplos.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/EJEMPLOS%202.2/302.pdf"
+      - tipo: tablas
+        titulo: "Tablas de perfiles laminados y tubos estructurales (para 301-2005 y 302-2005)"
+        edicion_usada: 2005
+        archivo: "complementos/tablas-perfiles.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/EJEMPLOS%202.2/tapa_portada.pdf"
+
+  - id: cirsoc-303-09
+    cita: "CIRSOC 303-2009"
+    titulo: "Reglamento Argentino de Elementos Estructurales de Acero de Sección Abierta Conformados en Frío"
+    edicion: 2009
+    tanda: "C"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "247/2012"
+    uso: "perfiles de chapa delgada conformados en frío"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area300/Reglamento303_2013.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area300/comentarios%20303_2013.pdf"
+      - tipo: ejemplo
+        titulo: "Ejemplos de aplicación"
+        edicion_usada: 2009
+        archivo: "complementos/ejemplos.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/EJEMPLOS%202.2/ejemplos303-09completo.pdf"
+
+  - id: cirsoc-304-07
+    cita: "CIRSOC 304-2007"
+    titulo: "Reglamento Argentino para la Soldadura en Estructuras de Acero"
+    edicion: 2007
+    tanda: "C"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "247/2012"
+    nota: "No tiene Comentarios."
+    uso: "soldadura de estructuras de acero"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area300/Reglamento304_2013_compressed.pdf"
+
+  - id: cirsoc-305-07
+    cita: "CIRSOC 305-2007"
+    titulo: "Recomendación para Uniones Estructurales con Bulones de Alta Resistencia"
+    edicion: 2007
+    tanda: "C"
+    estado: "pendiente"
+    vigencia: "recomendacion"
+    resolucion: "247/2012"
+    nota: "Recomendación."
+    uso: "uniones con bulones de alta resistencia"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area300/reglamentos305.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area300/comentarios305.pdf"
+
+  - id: cirsoc-306-18
+    cita: "CIRSOC 306-2018"
+    titulo: "Reglamento Argentino de Estructuras de Acero para Antenas"
+    edicion: 2018
+    tanda: "C"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "30/2019 (RESOL-2019-30-APN-SPTYCOP#MI)"
+    nota: "No tiene Comentarios."
+    uso: "torres, mástiles y soportes de antenas"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/01-En-vigencia-legal-a-partir-de-2013/300/306-Reglamento.pdf"
+      - tipo: errata
+        titulo: "Fe de erratas y preguntas frecuentes"
+        edicion_usada: 2018
+        archivo: "complementos/fe-de-erratas.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/01-En-vigencia-legal-a-partir-de-2013/300/Fe_de_erratas_y_Preguntas_Frecuentes-CIRSOC-306-2018.pdf"
+
+  - id: cirsoc-307-18
+    cita: "CIRSOC 307-2018"
+    titulo: "Guía para la Construcción de Estructuras de Acero para Edificios"
+    edicion: 2018
+    tanda: "C"
+    estado: "pendiente"
+    vigencia: "recomendacion"
+    nota: "Guía. El INTI la rotula con la Resolución 247/2012, que es anterior: no se encontró resolución propia."
+    uso: "fabricación y montaje de estructuras de acero"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area300/area300a/guia307.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area300/area300a/comentariosGuia307.pdf"
+
+  - id: cirsoc-308-07
+    cita: "CIRSOC 308-2007"
+    titulo: "Reglamento Argentino de Estructuras Livianas para Edificios con Barras de Acero de Sección Circular"
+    edicion: 2007
+    tanda: "C"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "247/2012"
+    uso: "reticulados livianos de barras redondas de acero"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area300/area300a/reglamentos308.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area300/area300a/comentarios308.pdf"
+      - tipo: ejemplo
+        titulo: "Ejemplo de aplicación"
+        edicion_usada: 2007
+        archivo: "complementos/ejemplos.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/EJEMPLOS%202.2/tapayportada308.pdf"
+
+  - id: cirsoc-401-15
+    cita: "CIRSOC 401-2015"
+    titulo: "Reglamento Argentino de Estudios Geotécnicos"
+    edicion: 2015
+    tanda: "D"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "30/2019 (RESOL-2019-30-APN-SPTYCOP#MI)"
+    nota: "La resolución aprueba el texto de julio de 2018; el INTI publica el de julio de 2015. Verificar diferencias antes de digitalizar."
+    uso: "estudios geotécnicos: campañas, ensayos e informes"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/en%20tramite/reglamento401-julio2015.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/en%20tramite/comentarios401-julio2015.pdf"
+
+  - id: cirsoc-501-07
+    cita: "CIRSOC 501-2007"
+    titulo: "Reglamento Argentino de Estructuras de Mampostería"
+    edicion: 2007
+    tanda: "D"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "247/2012"
+    uso: "estructuras de mampostería calculada"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area500/501R.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area500/501C.pdf"
+      - tipo: ejemplo
+        titulo: "Ejemplos numéricos de edificios con muros de mampostería (501 y 501-E)"
+        edicion_usada: 2007
+        archivo: "complementos/ejemplos.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/EJEMPLOS%202.2/ejemplos501_tapa.pdf"
+
+  - id: cirsoc-501-e-23
+    cita: "CIRSOC 501-E-2023"
+    titulo: "Reglamento Empírico para Construcciones de Mampostería de Bajo Compromiso Estructural"
+    edicion: 2023
+    tanda: "D"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "MOP 302/2023 (RESOL-2023-302-APN-MOP)"
+    uso: "mampostería de viviendas y obras menores, sin cálculo"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area500/06_Area500_03-A-Reglamento-CIRSOC-501E-Julio-2.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area500/06_Area500_03-B-Comentarios-CIRSOC-501E-Julio-.pdf"
+      - tipo: errata
+        titulo: "Fe de erratas, diciembre 2023"
+        edicion_usada: 2023
+        archivo: "complementos/fe-de-erratas.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area500/06_Area500_Fe_de_ERRATA_DIC2023.pdf"
+
+  - id: cirsoc-601-16
+    cita: "CIRSOC 601-2016"
+    titulo: "Reglamento Argentino de Estructuras de Madera"
+    edicion: 2016
+    tanda: "D"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "SECOP 22/2016 (RESOL-2016-22-E-APN-SECOP#MI)"
+    nota: "La resolución la cita como 601-2013 y aprueba también el Manual."
+    uso: "estructuras de madera aserrada, laminada y postes"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/aprobados%20en%202016/CIRSOC601-completo.pdf"
+      - tipo: suplemento
+        titulo: "Suplementos, edición 2020-1"
+        edicion_usada: 2016
+        archivo: "complementos/suplementos-2020.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area600/Suplementos-del-CIRSOC-601-2020.pdf"
+      - tipo: manual
+        titulo: "Manual de aplicación de los criterios de diseño"
+        edicion_usada: 2016
+        archivo: "complementos/manual.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/aprobados%20en%202016/manual601-completo.pdf"
+      - tipo: manual
+        titulo: "Guía para estructuras de madera con bajo compromiso estructural"
+        edicion_usada: 2016
+        archivo: "complementos/guia-bajo-compromiso.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/aprobados%20en%202016/guia-CIRSOCMADERA-24ABRIL_compressed.pdf"
+      - tipo: manual
+        titulo: "Guía didáctica de clasificación visual de madera aserrada"
+        edicion_usada: 2016
+        archivo: "complementos/clasificacion-visual.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/01-En-vigencia-legal-a-partir-de-2013/600/Guia-Didactica-Clasificacion-Estructural-Madera.pdf"
+      - tipo: tablas
+        titulo: "Tabla voluntaria de medidas de madera aserrada estructural"
+        edicion_usada: 2016
+        archivo: "complementos/tabla-medidas.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/01-En-vigencia-legal-a-partir-de-2013/600/tvm2017.pdf"
+      - tipo: otro
+        titulo: "Requisitos para incorporar especies al Suplemento 1"
+        edicion_usada: 2016
+        archivo: "complementos/requisitos-suplemento-1.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area600/06_Area600_05-Requisitos-area-600-estructuras-de-madera.pdf"
+
+  - id: cirsoc-701-10
+    cita: "CIRSOC 701-2010"
+    titulo: "Reglamento Argentino de Estructuras de Aluminio"
+    edicion: 2010
+    tanda: "D"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "247/2012"
+    uso: "estructuras de aluminio"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area700/completo701_14.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area700/comentarios701_14.pdf"
+      - tipo: ejemplo
+        titulo: "Ejemplos de aplicación"
+        edicion_usada: 2010
+        archivo: "complementos/ejemplos.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/EJEMPLOS%202.2/ejemplo701-completo.pdf"
+
+  - id: cirsoc-704-10
+    cita: "CIRSOC 704-2010"
+    titulo: "Reglamento Argentino para la Soldadura de Estructuras en Aluminio"
+    edicion: 2010
+    tanda: "D"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "247/2012"
+    nota: "No tiene Comentarios."
+    uso: "soldadura de estructuras de aluminio"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area700/reglamento704_2013.pdf"
+
+  - id: cirsoc-801-19
+    cita: "CIRSOC 801-2019"
+    titulo: "Reglamento Argentino para el Diseño de Puentes Carreteros. Proyecto general y análisis estructural"
+    edicion: 2019
+    tanda: "E"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "MOP 112/2023, rectificada por MOP 170/2023"
+    uso: "puentes: proyecto general, cargas, combinaciones y análisis"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area800/06_Area800_01-A-REGLAMENTO-CIRSOC-801_2019_COMPLETO_APROBADO.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area800/06_Area800_01-B-COMENTARIOS-CIRSOC-801_2019_COMPLETO_APROBADO.pdf"
+
+  - id: cirsoc-802-19
+    cita: "CIRSOC 802-2019"
+    titulo: "Reglamento Argentino para el Diseño de Puentes Carreteros. Puentes de hormigón"
+    edicion: 2019
+    tanda: "E"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "MOP 112/2023, rectificada por MOP 170/2023"
+    uso: "puentes de hormigón armado y pretensado"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area800/06_Area800_02-A-REGLAMENTO-CIRSOC-802_2019_COMPLETO_APROBADO.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area800/06_Area800_02-B-COMENTARIOS-CIRSOC-802_2019_COMPLETO_APROBADO.pdf"
+
+  - id: cirsoc-803-22
+    cita: "CIRSOC 803-2022"
+    titulo: "Reglamento Argentino para el Diseño de Puentes Carreteros. Puentes de acero"
+    edicion: 2022
+    tanda: "E"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "MOP 112/2023, rectificada por MOP 170/2023"
+    uso: "puentes de acero"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area800/06_Area800_03-A-REGLAMENTO-CIRSOC-803-2022_APROBADO.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area800/06_Area800_03-B-COMENTARIOS-CIRSOC-803-2022_APROBADO.pdf"
+
+  - id: cirsoc-804-1-20
+    cita: "CIRSOC 804-1-2020"
+    titulo: "Reglamento Argentino para el Diseño de Puentes Carreteros. Tableros y sistemas de tableros"
+    edicion: 2020
+    tanda: "E"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "MOP 112/2023, rectificada por MOP 170/2023"
+    uso: "tableros de puentes"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area800/06_Area800_04-A-Reglamento-CIRSOC-804-1-2020_APROBADO.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area800/06_Area800_04-B-Comentarios-CIRSOC-804-1-2020_APROBADO.pdf"
+
+  - id: cirsoc-804-3-20
+    cita: "CIRSOC 804-3-2020"
+    titulo: "Reglamento Argentino para el Diseño de Puentes Carreteros. Muros, estribos y pilas"
+    edicion: 2020
+    tanda: "E"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "MOP 112/2023, rectificada por MOP 170/2023"
+    uso: "muros, estribos y pilas de puentes"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area800/06_Area800_06-A-Reglamento-CIRSOC-804-3-2020_APROBADO.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area800/06_Area800_06-B-Comentarios-CIRSOC-804-3-2020_APROBADO.pdf"
+
+  - id: cirsoc-804-4-23
+    cita: "CIRSOC 804-4-2023"
+    titulo: "Reglamento Argentino para el Diseño de Puentes Carreteros. Estructuras enterradas y revestimientos para túneles"
+    edicion: 2023
+    tanda: "E"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "MOP 112/2023, rectificada por MOP 170/2023"
+    uso: "alcantarillas, estructuras enterradas y túneles"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area800/1/06_Area800_07-A-Reglamento-CIRSOC-804-4-2023_APROBADO.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area800/1/06_Area800_07-B-Comentarios-CIRSOC-804-4-2023_APROBADO.pdf"
+
+  - id: cirsoc-804-5-19
+    cita: "CIRSOC 804-5-2019"
+    titulo: "Reglamento Argentino para el Diseño de Puentes Carreteros. Defensas y barandas"
+    edicion: 2019
+    tanda: "E"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "MOP 112/2023, rectificada por MOP 170/2023"
+    uso: "defensas y barandas de puentes"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area800/1/06_Area800_08-A-Reglamento-CIRSOC-804-5-2019_APROBADO.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area800/1/06_Area800_08-B-Comentarios-CIRSOC-804-5-2019_APROBADO.pdf"
+
+  - id: cirsoc-804-6-20
+    cita: "CIRSOC 804-6-2020"
+    titulo: "Reglamento Argentino para el Diseño de Puentes Carreteros. Juntas y apoyos"
+    edicion: 2020
+    tanda: "E"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "MOP 112/2023, rectificada por MOP 170/2023"
+    uso: "juntas y apoyos de puentes"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area800/1/06_Area800_09-A-Reglamento-CIRSOC-804-6-2020_APROBADO.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area800/1/06_Area800_09-B-Comentarios-CIRSOC-804-6-2020_APROBADO.pdf"
+
+  - id: cirsoc-804-7-23
+    cita: "CIRSOC 804-7-2023"
+    titulo: "Reglamento Argentino para el Diseño de Puentes Carreteros. Diseño de barreras acústicas"
+    edicion: 2023
+    tanda: "E"
+    estado: "pendiente"
+    vigencia: "vigente"
+    resolucion: "MOP 112/2023, rectificada por MOP 170/2023"
+    uso: "barreras acústicas"
+    documentos:
+      - tipo: reglamento
+        archivo: "original.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area800/1/06_Area800_10-A-Reglamento-CIRSOC-804-7-2023_APROBADO.pdf"
+      - tipo: comentarios
+        archivo: "comentarios.pdf"
+        url: "https://www.inti.gob.ar/assets/uploads/files/cirsoc/06-reglamentos-2da-generacion/area800/1/06_Area800_10-B-Comentarios-CIRSOC-804-7-2023_APROBADO.pdf"

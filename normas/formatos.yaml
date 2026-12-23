@@ -1,0 +1,697 @@
+# Generado por pipeline/descargar.py
+cirsoc-101-25/original.pdf:
+  formato: dos-columnas
+  paginas: 122
+  escaneadas: 0
+  texto_dudoso: 4
+  tamano: 595x842
+  marcadores: 94
+  productor: Microsoft® Word 2016
+cirsoc-102-25/complementos/guia-de-uso.pdf:
+  formato: una-columna
+  paginas: 136
+  escaneadas: 0
+  texto_dudoso: 4
+  tamano: 595x842
+  marcadores: 109
+  productor: Acrobat Distiller 7.0 (Windows)
+cirsoc-102-25/original.pdf:
+  formato: dos-columnas
+  paginas: 292
+  escaneadas: 0
+  texto_dudoso: 8
+  tamano: 595x842
+  marcadores: 194
+  productor: Adobe Acrobat Pro Extended 9.0.0
+cirsoc-104-05/comentarios.pdf:
+  formato: una-columna
+  paginas: 79
+  escaneadas: 2
+  texto_dudoso: 7
+  tamano: 595x842
+  marcadores: 33
+  productor: Adobe Acrobat Pro 11.0.16
+cirsoc-104-05/original.pdf:
+  formato: una-columna
+  paginas: 112
+  escaneadas: 0
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 82
+  productor: Acrobat Distiller 7.0 (Windows)
+cirsoc-108-07/comentarios.pdf:
+  formato: una-columna
+  paginas: 42
+  escaneadas: 2
+  texto_dudoso: 5
+  tamano: 595x842
+  marcadores: 52
+  productor: Adobe Acrobat 8.0
+cirsoc-108-07/original.pdf:
+  formato: una-columna
+  paginas: 39
+  escaneadas: 2
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 10
+  productor: Adobe Acrobat 8.0
+cirsoc-200-24/original.pdf:
+  formato: dos-columnas
+  paginas: 392
+  escaneadas: 0
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 28
+  productor: Adobe Acrobat Pro Extended 9.0.0
+cirsoc-201-25/complementos/ejemplos-parte-1.pdf:
+  formato: una-columna
+  paginas: 100
+  escaneadas: 1
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 61
+  productor: www.ilovepdf.com
+cirsoc-201-25/complementos/ejemplos-parte-2.pdf:
+  formato: una-columna
+  paginas: 100
+  escaneadas: 0
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 50
+  productor: www.ilovepdf.com
+cirsoc-201-25/complementos/ejemplos-parte-3.pdf:
+  formato: una-columna
+  paginas: 70
+  escaneadas: 0
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 19
+  productor: www.ilovepdf.com
+cirsoc-201-25/complementos/ejemplos-parte-4.pdf:
+  formato: una-columna
+  paginas: 77
+  escaneadas: 0
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 0
+  productor: www.ilovepdf.com
+cirsoc-201-25/original.pdf:
+  formato: dos-columnas
+  paginas: 657
+  escaneadas: 0
+  texto_dudoso: 18
+  tamano: 595x842
+  marcadores: 0
+  productor: iText® 5.5.4 ©2000-2014 iText Group NV (AGPL-version); modif
+cirsoc-301-1-18/original.pdf:
+  formato: una-columna
+  paginas: 246
+  escaneadas: 1
+  texto_dudoso: 6
+  tamano: 612x792
+  marcadores: 11
+  productor: iSkysoft PDF Editor
+cirsoc-301-18/comentarios.pdf:
+  formato: una-columna
+  paginas: 336
+  escaneadas: 2
+  texto_dudoso: 26
+  tamano: 595x842
+  marcadores: 0
+  productor: ''
+cirsoc-301-18/complementos/ejemplos-2005-parte-1.pdf:
+  formato: una-columna
+  paginas: 153
+  escaneadas: 1
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 6
+  productor: Adobe Acrobat 7.0 Image Conversion Plug-in
+cirsoc-301-18/complementos/ejemplos-2005-parte-2.pdf:
+  formato: una-columna
+  paginas: 117
+  escaneadas: 1
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 15
+  productor: Adobe Acrobat 7.0 Image Conversion Plug-in
+cirsoc-301-18/complementos/ejemplos-2018.pdf:
+  formato: una-columna
+  paginas: 162
+  escaneadas: 1
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 97
+  productor: Adobe Acrobat Pro 11.0.16
+cirsoc-301-18/original.pdf:
+  formato: una-columna
+  paginas: 340
+  escaneadas: 2
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 129
+  productor: Adobe Acrobat Pro Extended 9.0.0
+cirsoc-302-05/comentarios.pdf:
+  formato: una-columna
+  paginas: 68
+  escaneadas: 2
+  texto_dudoso: 2
+  tamano: 595x842
+  marcadores: 0
+  productor: Adobe Photoshop for Windows -- Image Conversion Plug-in
+cirsoc-302-05/complementos/ejemplos.pdf:
+  formato: una-columna
+  paginas: 72
+  escaneadas: 1
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 54
+  productor: Adobe Acrobat 7.0 Image Conversion Plug-in
+cirsoc-302-05/complementos/tablas-perfiles.pdf:
+  formato: una-columna
+  paginas: 47
+  escaneadas: 1
+  texto_dudoso: 0
+  tamano: 842x595
+  marcadores: 4
+  productor: Adobe Acrobat 7.0 Image Conversion Plug-in
+cirsoc-302-05/original.pdf:
+  formato: una-columna
+  paginas: 115
+  escaneadas: 2
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 0
+  productor: Adobe Photoshop for Windows -- Image Conversion Plug-in
+cirsoc-303-09/comentarios.pdf:
+  formato: una-columna
+  paginas: 183
+  escaneadas: 2
+  texto_dudoso: 13
+  tamano: 595x842
+  marcadores: 187
+  productor: Adobe Acrobat 7.0 Image Conversion Plug-in
+cirsoc-303-09/complementos/ejemplos.pdf:
+  formato: una-columna
+  paginas: 44
+  escaneadas: 2
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 22
+  productor: Adobe Acrobat 7.0 Image Conversion Plug-in
+cirsoc-303-09/original.pdf:
+  formato: una-columna
+  paginas: 158
+  escaneadas: 0
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 263
+  productor: Acrobat Distiller 7.0 (Windows)
+cirsoc-304-07/original.pdf:
+  formato: una-columna
+  paginas: 441
+  escaneadas: 3
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 24
+  productor: www.ilovepdf.com
+cirsoc-305-07/comentarios.pdf:
+  formato: una-columna
+  paginas: 78
+  escaneadas: 2
+  texto_dudoso: 2
+  tamano: 595x842
+  marcadores: 0
+  productor: Adobe Photoshop for Windows -- Image Conversion Plug-in
+cirsoc-305-07/original.pdf:
+  formato: una-columna
+  paginas: 74
+  escaneadas: 2
+  texto_dudoso: 2
+  tamano: 595x842
+  marcadores: 0
+  productor: Adobe Photoshop for Windows -- Image Conversion Plug-in
+cirsoc-306-18/complementos/fe-de-erratas.pdf:
+  formato: una-columna
+  paginas: 9
+  escaneadas: 0
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 0
+  productor: Microsoft® Word 2016
+cirsoc-306-18/original.pdf:
+  formato: una-columna
+  paginas: 294
+  escaneadas: 2
+  texto_dudoso: 1
+  tamano: 595x842
+  marcadores: 349
+  productor: Acrobat Distiller 11.0 (Windows)
+cirsoc-307-18/comentarios.pdf:
+  formato: una-columna
+  paginas: 48
+  escaneadas: 2
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 12
+  productor: Adobe Acrobat Pro 11.0.16
+cirsoc-307-18/original.pdf:
+  formato: una-columna
+  paginas: 58
+  escaneadas: 2
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 12
+  productor: Adobe Acrobat Pro 11.0.16
+cirsoc-308-07/comentarios.pdf:
+  formato: una-columna
+  paginas: 58
+  escaneadas: 2
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 0
+  productor: Adobe Photoshop for Windows -- Image Conversion Plug-in
+cirsoc-308-07/complementos/ejemplos.pdf:
+  formato: una-columna
+  paginas: 29
+  escaneadas: 1
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 18
+  productor: Adobe Acrobat 7.0 Image Conversion Plug-in
+cirsoc-308-07/original.pdf:
+  formato: una-columna
+  paginas: 110
+  escaneadas: 2
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 0
+  productor: Adobe Photoshop for Windows -- Image Conversion Plug-in
+cirsoc-401-15/comentarios.pdf:
+  formato: una-columna
+  paginas: 82
+  escaneadas: 2
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 102
+  productor: Adobe Acrobat 7.0 Image Conversion Plug-in
+cirsoc-401-15/original.pdf:
+  formato: una-columna
+  paginas: 58
+  escaneadas: 2
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 197
+  productor: Adobe Acrobat 7.0 Image Conversion Plug-in
+cirsoc-501-07/comentarios.pdf:
+  formato: una-columna
+  paginas: 50
+  escaneadas: 2
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 18
+  productor: Adobe Acrobat 8.0
+cirsoc-501-07/complementos/ejemplos.pdf:
+  formato: una-columna
+  paginas: 125
+  escaneadas: 0
+  texto_dudoso: 0
+  tamano: 612x792
+  marcadores: 0
+  productor: GPL Ghostscript 8.15
+cirsoc-501-07/original.pdf:
+  formato: una-columna
+  paginas: 68
+  escaneadas: 2
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 117
+  productor: Adobe Acrobat 8.0
+cirsoc-501-e-23/comentarios.pdf:
+  formato: una-columna
+  paginas: 36
+  escaneadas: 2
+  texto_dudoso: 0
+  tamano: 612x792
+  marcadores: 15
+  productor: Adobe Acrobat Pro Extended 9.0.0
+cirsoc-501-e-23/complementos/fe-de-erratas.pdf:
+  formato: una-columna
+  paginas: 1
+  escaneadas: 0
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 0
+  productor: Microsoft® Word 2016
+cirsoc-501-e-23/original.pdf:
+  formato: una-columna
+  paginas: 42
+  escaneadas: 2
+  texto_dudoso: 0
+  tamano: 612x792
+  marcadores: 17
+  productor: Adobe Acrobat Pro Extended 9.0.0
+cirsoc-601-16/complementos/clasificacion-visual.pdf:
+  formato: una-columna
+  paginas: 52
+  escaneadas: 0
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 25
+  productor: Microsoft® Office Word 2007
+cirsoc-601-16/complementos/guia-bajo-compromiso.pdf:
+  formato: una-columna
+  paginas: 136
+  escaneadas: 2
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 7
+  productor: www.ilovepdf.com
+cirsoc-601-16/complementos/manual.pdf:
+  formato: una-columna
+  paginas: 126
+  escaneadas: 2
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 7
+  productor: Adobe Acrobat Pro 11.0.0
+cirsoc-601-16/complementos/requisitos-suplemento-1.pdf:
+  formato: una-columna
+  paginas: 2
+  escaneadas: 0
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 0
+  productor: macOS Versión 11.5 (Compilación 20G71) Quartz PDFContext
+cirsoc-601-16/complementos/suplementos-2020.pdf:
+  formato: una-columna
+  paginas: 49
+  escaneadas: 0
+  texto_dudoso: 0
+  tamano: 612x792
+  marcadores: 8
+  productor: iSkysoft PDF Editor
+cirsoc-601-16/complementos/tabla-medidas.pdf:
+  formato: una-columna
+  paginas: 14
+  escaneadas: 0
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 22
+  productor: Microsoft® Office Word 2007
+cirsoc-601-16/original.pdf:
+  formato: una-columna
+  paginas: 176
+  escaneadas: 2
+  texto_dudoso: 13
+  tamano: 595x842
+  marcadores: 7
+  productor: Adobe Acrobat Pro 11.0.0
+cirsoc-701-10/comentarios.pdf:
+  formato: una-columna
+  paginas: 117
+  escaneadas: 0
+  texto_dudoso: 5
+  tamano: 595x842
+  marcadores: 42
+  productor: Acrobat Distiller 7.0 (Windows)
+cirsoc-701-10/complementos/ejemplos.pdf:
+  formato: una-columna
+  paginas: 51
+  escaneadas: 1
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 47
+  productor: Adobe Acrobat 7.0 Image Conversion Plug-in
+cirsoc-701-10/original.pdf:
+  formato: una-columna
+  paginas: 199
+  escaneadas: 0
+  texto_dudoso: 6
+  tamano: 595x842
+  marcadores: 46
+  productor: Acrobat Distiller 7.0 (Windows)
+cirsoc-704-10/original.pdf:
+  formato: una-columna
+  paginas: 167
+  escaneadas: 2
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 36
+  productor: Adobe Acrobat 7.0 Image Conversion Plug-in
+cirsoc-801-19/comentarios.pdf:
+  formato: una-columna
+  paginas: 172
+  escaneadas: 2
+  texto_dudoso: 16
+  tamano: 595x842
+  marcadores: 9
+  productor: Adobe Acrobat Pro Extended 9.0.0
+cirsoc-801-19/original.pdf:
+  formato: una-columna
+  paginas: 210
+  escaneadas: 2
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 13
+  productor: Adobe Acrobat Pro Extended 9.0.0
+cirsoc-802-19/comentarios.pdf:
+  formato: una-columna
+  paginas: 166
+  escaneadas: 2
+  texto_dudoso: 12
+  tamano: 595x842
+  marcadores: 6
+  productor: Adobe Acrobat Pro Extended 9.0.0
+cirsoc-802-19/original.pdf:
+  formato: una-columna
+  paginas: 218
+  escaneadas: 2
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 6
+  productor: Adobe Acrobat Pro Extended 9.0.0
+cirsoc-803-22/comentarios.pdf:
+  formato: una-columna
+  paginas: 220
+  escaneadas: 1
+  texto_dudoso: 16
+  tamano: 595x842
+  marcadores: 5
+  productor: iSkysoft PDF Editor
+cirsoc-803-22/original.pdf:
+  formato: una-columna
+  paginas: 294
+  escaneadas: 1
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 5
+  productor: iSkysoft PDF Editor
+cirsoc-804-1-20/comentarios.pdf:
+  formato: una-columna
+  paginas: 42
+  escaneadas: 0
+  texto_dudoso: 4
+  tamano: 595x842
+  marcadores: 6
+  productor: iSkysoft PDF Editor
+cirsoc-804-1-20/original.pdf:
+  formato: una-columna
+  paginas: 42
+  escaneadas: 0
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 5
+  productor: iSkysoft PDF Editor
+cirsoc-804-3-20/comentarios.pdf:
+  formato: una-columna
+  paginas: 76
+  escaneadas: 0
+  texto_dudoso: 5
+  tamano: 595x842
+  marcadores: 6
+  productor: iSkysoft PDF Editor
+cirsoc-804-3-20/original.pdf:
+  formato: una-columna
+  paginas: 94
+  escaneadas: 0
+  texto_dudoso: 0
+  tamano: 612x792
+  marcadores: 5
+  productor: iSkysoft PDF Editor
+cirsoc-804-4-23/comentarios.pdf:
+  formato: una-columna
+  paginas: 70
+  escaneadas: 1
+  texto_dudoso: 3
+  tamano: 595x842
+  marcadores: 9
+  productor: Adobe Acrobat Pro Extended 9.0.0
+cirsoc-804-4-23/original.pdf:
+  formato: una-columna
+  paginas: 120
+  escaneadas: 1
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 9
+  productor: Adobe Acrobat Pro Extended 9.0.0
+cirsoc-804-5-19/comentarios.pdf:
+  formato: una-columna
+  paginas: 52
+  escaneadas: 1
+  texto_dudoso: 1
+  tamano: 612x792
+  marcadores: 6
+  productor: iSkysoft PDF Editor
+cirsoc-804-5-19/original.pdf:
+  formato: una-columna
+  paginas: 54
+  escaneadas: 1
+  texto_dudoso: 0
+  tamano: 612x792
+  marcadores: 6
+  productor: iSkysoft PDF Editor
+cirsoc-804-6-20/comentarios.pdf:
+  formato: una-columna
+  paginas: 102
+  escaneadas: 0
+  texto_dudoso: 3
+  tamano: 595x842
+  marcadores: 6
+  productor: iSkysoft PDF Editor
+cirsoc-804-6-20/original.pdf:
+  formato: una-columna
+  paginas: 92
+  escaneadas: 0
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 5
+  productor: iSkysoft PDF Editor
+cirsoc-804-7-23/comentarios.pdf:
+  formato: una-columna
+  paginas: 26
+  escaneadas: 1
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 9
+  productor: Adobe Acrobat Pro Extended 9.0.0
+cirsoc-804-7-23/original.pdf:
+  formato: una-columna
+  paginas: 28
+  escaneadas: 1
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 9
+  productor: Adobe Acrobat Pro Extended 9.0.0
+inpres-cirsoc-103-1-18/comentarios.pdf:
+  formato: una-columna
+  paginas: 86
+  escaneadas: 2
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 68
+  productor: Adobe Acrobat Pro 10.0.0
+inpres-cirsoc-103-1-18/original.pdf:
+  formato: una-columna
+  paginas: 106
+  escaneadas: 2
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 160
+  productor: Adobe Acrobat Pro 10.0.0
+inpres-cirsoc-103-2-21/complementos/ejemplo-porticos-1.pdf:
+  formato: una-columna
+  paginas: 100
+  escaneadas: 1
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 0
+  productor: www.ilovepdf.com
+inpres-cirsoc-103-2-21/complementos/ejemplo-porticos-2.pdf:
+  formato: una-columna
+  paginas: 100
+  escaneadas: 0
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 0
+  productor: www.ilovepdf.com
+inpres-cirsoc-103-2-21/complementos/ejemplo-porticos-3.pdf:
+  formato: una-columna
+  paginas: 100
+  escaneadas: 0
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 0
+  productor: www.ilovepdf.com
+inpres-cirsoc-103-2-21/complementos/ejemplo-porticos-4.pdf:
+  formato: una-columna
+  paginas: 119
+  escaneadas: 1
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 0
+  productor: www.ilovepdf.com
+inpres-cirsoc-103-2-21/complementos/ejemplo-tabiques.pdf:
+  formato: una-columna
+  paginas: 147
+  escaneadas: 0
+  texto_dudoso: 0
+  tamano: 612x792
+  marcadores: 2
+  productor: Corel PDF Engine Version 1.0.0.458
+inpres-cirsoc-103-2-21/original.pdf:
+  formato: una-columna
+  paginas: 224
+  escaneadas: 2
+  texto_dudoso: 1
+  tamano: 595x842
+  marcadores: 2
+  productor: GPL Ghostscript 9.27
+inpres-cirsoc-103-3-18/original.pdf:
+  formato: una-columna
+  paginas: 73
+  escaneadas: 2
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 0
+  productor: PDF CMD 7.85
+inpres-cirsoc-103-4-05/comentarios.pdf:
+  formato: una-columna
+  paginas: 84
+  escaneadas: 2
+  texto_dudoso: 1
+  tamano: 595x842
+  marcadores: 0
+  productor: Adobe Photoshop for Windows -- Image Conversion Plug-in
+inpres-cirsoc-103-4-05/original.pdf:
+  formato: una-columna
+  paginas: 82
+  escaneadas: 1
+  texto_dudoso: 1
+  tamano: 595x842
+  marcadores: 0
+  productor: Adobe Photoshop for Windows -- Image Conversion Plug-in
+inpres-cirsoc-103-5-15/original.pdf:
+  formato: una-columna
+  paginas: 66
+  escaneadas: 2
+  texto_dudoso: 0
+  tamano: 595x842
+  marcadores: 33
+  productor: Adobe Acrobat 7.0 Image Conversion Plug-in
+inpres-cirsoc-103-6-20/comentarios.pdf:
+  formato: una-columna
+  paginas: 52
+  escaneadas: 0
+  texto_dudoso: 0
+  tamano: 612x792
+  marcadores: 7
+  productor: iSkysoft PDF Editor
+inpres-cirsoc-103-6-20/original.pdf:
+  formato: una-columna
+  paginas: 94
+  escaneadas: 0
+  texto_dudoso: 0
+  tamano: 612x792
+  marcadores: 8
+  productor: iSkysoft PDF Editor
