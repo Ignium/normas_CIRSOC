@@ -1,24 +1,26 @@
 """Paso 4: arma el paquete Markdown a partir de la estructura, las regiones y las transcripciones.
 
-Entradas: trabajo/estructura.json, trabajo/regiones.json, trabajo/transcripciones/*.md
-Salida:   cirsoc-201-25/  (capitulos/, figuras/, INDICE.md, ...)
+Entradas: trabajo/estructura.json, trabajo/regiones.json, manual/transcripciones/*.md, manual/correcciones.json
+Salida:   salidas/<norma>/  (capitulos/, figuras/)
 """
 import json
 import re
 import shutil
+import sys
 import unicodedata
 from collections import defaultdict
 
 import pymupdf
 
-from comun import PDF, SALIDA, TRABAJO
+import huellas
+from comun import norma_de_argumentos
 
 RE_SEP = re.compile(r"^===\s*(p\d{3}[RCU]\d+)\s*$", re.M)
 
 
-def cargar_transcripciones():
+def cargar_transcripciones(N):
     trans = {}
-    carpeta = TRABAJO / "transcripciones"
+    carpeta = N.manual / "transcripciones"
     if not carpeta.exists():
         return trans
     for f in sorted(carpeta.glob("*.md")):
@@ -73,20 +75,21 @@ def titulo_bonito(t):
 
 
 class Ensamblador:
-    def __init__(self):
-        self.est = json.loads((TRABAJO / "estructura.json").read_text(encoding="utf-8"))
-        self.regs = {r["id"]: r for r in json.loads((TRABAJO / "regiones.json").read_text(encoding="utf-8"))}
-        self.trans = cargar_transcripciones()
+    def __init__(self, N):
+        self.N = N
+        self.est = json.loads((N.trabajo / "estructura.json").read_text(encoding="utf-8"))
+        self.regs = {r["id"]: r for r in json.loads((N.trabajo / "regiones.json").read_text(encoding="utf-8"))}
+        self.trans = cargar_transcripciones(N)
         self.pendientes = []
-        self.doc = pymupdf.open(PDF)
+        self.doc = pymupdf.open(N.pdf)
         self.figuras_guardadas = set()
 
     # ---------- regiones ----------
     def guardar_figura(self, r):
-        dest = SALIDA / "figuras"
+        dest = self.N.salida / "figuras"
         dest.mkdir(parents=True, exist_ok=True)
         clave, pref = ("Figura", "fig-") if r["tipo"] == "figura" else ("Tabla", "tab-")
-        m = re.search(clave + r"\s+((?:C\s?)?(?:I\.)?[\d.]+\d(?:\([a-z]+\))?)", r["texto"])
+        m = re.search(clave + r"\s+(" + self.N.nombre_figura + ")", r["texto"])
         nombre = (pref + m.group(1).replace(" ", "").replace("(", "").replace(")", "")) if m else f"fig-{r['id']}"
         nombre = nombre.rstrip(".")
         if nombre in self.figuras_guardadas:
@@ -118,10 +121,9 @@ class Ensamblador:
                   f"```text\n{cuerpo}\n```")
         return "\n".join((prefijo + x) if x.strip() else prefijo.rstrip() for x in bloque.splitlines())
 
-    @staticmethod
-    def ecuacion_simple(texto):
+    def ecuacion_simple(self, texto):
         t = limpiar(" ".join(texto.splitlines()))
-        m = re.search(r"\(((?:[A-Z]\.)?\d+(?:\.\d+)+[a-z]?)\)\s*$", t)
+        m = self.N.re_ecuacion.search(t)
         if not m:
             return f"$$ {t} $$"
         eq = t[: m.start()].strip()
@@ -217,13 +219,14 @@ class Ensamblador:
 
     def escribir_capitulos(self):
         caps = self.capitulos()
+        SALIDA = self.N.salida
         (SALIDA / "capitulos").mkdir(parents=True, exist_ok=True)
         indice = []
         for cap in caps:
             nombre = f"cap-{cap['num']:02d}-{slug(titulo_bonito(cap['titulo']))}.md"
             pags = [n["pag"] for n in cap["nodos"] if n.get("pag")]
             partes = [f"# Capítulo {cap['num']}. {titulo_bonito(cap['titulo'])}",
-                      f"*Reglamento CIRSOC 201-25 (julio 2025). Texto del Reglamento (vinculante) seguido, "
+                      f"*Reglamento {self.N.cita} ({self.N.edicion}). Texto del Reglamento (vinculante) seguido, "
                       f"en bloques citados, del Comentario (no vinculante). Páginas del PDF original: "
                       f"{cap['pag']}–{max(pags) if pags else cap['pag']}.*"]
             partes.extend(self.bloques_md(cap["intro"]))
@@ -235,16 +238,15 @@ class Ensamblador:
                                          if n["tipo"] == "titulo" and n["num"].count(".") <= 1]})
         return indice
 
-    def escribir_anexo(self):
-        nodos = self.est["anexo1"]
-        partes = ["# Anexo I. Anexo Local Argentino sobre Soldadura de Barras de Acero para Armaduras "
-                  "en Estructuras de Hormigón",
-                  "*Parte del Reglamento CIRSOC 201-25 (julio 2025). Páginas del PDF original: 565–606.*"]
+    def escribir_anexo(self, a):
+        nodos = self.est[a["nombre"]]
+        pre = a["prefijo_capitulo"]
+        partes = [f"# {a['titulo']}", a["encabezado"]]
         secciones = []
         for n in nodos:
             if n["tipo"] == "capitulo":
-                partes.append(f"## Capítulo I.{n['num'][3:]}. {titulo_bonito(n['titulo'])}")
-                secciones.append((f"I.{n['num'][3:]}", titulo_bonito(n["titulo"])))
+                partes.append(f"## Capítulo {pre}{n['num'][3:]}. {titulo_bonito(n['titulo'])}")
+                secciones.append((f"{pre}{n['num'][3:]}", titulo_bonito(n["titulo"])))
                 partes.extend(self.bloques_md(n["bloques"]))
             elif n["tipo"] == "intro":
                 partes.extend(self.bloques_md(n["bloques"]))
@@ -255,22 +257,22 @@ class Ensamblador:
                     partes.extend(self.bloques_md(n["bloques"]))
                 else:
                     partes.append(self.nodo_md(n, []))
-        (SALIDA / "capitulos" / "anexo-I-soldadura.md").write_text("\n\n".join(p for p in partes if p) + "\n",
-                                                                  encoding="utf-8")
+        (self.N.salida / "capitulos" / a["archivo"]).write_text("\n\n".join(p for p in partes if p) + "\n",
+                                                                encoding="utf-8")
         return secciones
 
 
-def aplicar_correcciones():
-    """Correcciones manuales (trabajo/correcciones.json) sobre fórmulas que quedaron en el texto corrido.
+def aplicar_correcciones(N):
+    """Correcciones manuales (manual/correcciones.json) sobre fórmulas que quedaron en el texto corrido.
     Cada entrada ubica una única línea por 'contiene' y: reemplaza 'buscar' por 'reemplazar' dentro de ella,
     o reemplaza la línea entera por 'linea' (null = borrarla)."""
-    f = TRABAJO / "correcciones.json"
+    f = N.manual / "correcciones.json"
     if not f.exists():
         return 0, []
     errores = []
     n = 0
     for c in json.loads(f.read_text(encoding="utf-8")):
-        archivos = sorted((SALIDA / "capitulos").glob(c["archivo"] + "*.md"))
+        archivos = sorted((N.salida / "capitulos").glob(c["archivo"] + "*.md"))
         hits = []
         for a in archivos:
             lineas = a.read_text(encoding="utf-8").split("\n")
@@ -294,22 +296,28 @@ def aplicar_correcciones():
     return n, errores
 
 
-def main():
-    if (SALIDA / "capitulos").exists():
-        shutil.rmtree(SALIDA / "capitulos")
-    if (SALIDA / "figuras").exists():
-        shutil.rmtree(SALIDA / "figuras")
-    e = Ensamblador()
+def main(N):
+    """Devuelve la cantidad de errores (0 = todo bien)."""
+    e = Ensamblador(N)
+    # antes de borrar la salida anterior: ¿cada transcripción sigue correspondiendo a su región?
+    avisos = huellas.comparar(N, e.regs, e.trans)
+    for carpeta in ("capitulos", "figuras"):
+        if (N.salida / carpeta).exists():
+            shutil.rmtree(N.salida / carpeta)
     indice = e.escribir_capitulos()
-    anexo = e.escribir_anexo()
-    (TRABAJO / "indice.json").write_text(json.dumps({"capitulos": indice, "anexo": anexo}, ensure_ascii=False,
-                                                    indent=1), encoding="utf-8")
-    (TRABAJO / "pendientes.txt").write_text("\n".join(e.pendientes), encoding="utf-8")
-    n, errores = aplicar_correcciones()
+    anexos = {a["nombre"]: e.escribir_anexo(a) for a in N.anexos}
+    (N.trabajo / "indice.json").write_text(json.dumps({"capitulos": indice, "anexos": anexos}, ensure_ascii=False,
+                                                      indent=1), encoding="utf-8")
+    (N.trabajo / "pendientes.txt").write_text("\n".join(e.pendientes), encoding="utf-8")
+    n, errores = aplicar_correcciones(N)
     print("correcciones aplicadas", n, *(["· ERRORES:"] + errores if errores else []))
     print("capítulos", len(indice), "· regiones sin transcribir", len(e.pendientes),
           "· transcripciones cargadas", len(e.trans))
+    if avisos:
+        print(f"ATENCIÓN: {len(avisos)} transcripciones no corresponden a su región:")
+        print("\n".join("  " + a for a in avisos))
+    return len(errores) + len(avisos)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(1 if main(norma_de_argumentos()) else 0)

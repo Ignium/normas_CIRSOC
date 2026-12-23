@@ -1,31 +1,63 @@
-"""Utilidades compartidas para procesar el PDF del CIRSOC 201-25."""
+"""Utilidades compartidas: configuración de cada norma y normalización de caracteres.
+
+Todos los scripts reciben la norma como primer argumento: python pipeline/<paso>.py cirsoc-201-25
+Los datos propios de cada norma están en normas/<norma>/norma.yaml, nunca en el código.
+"""
 import re
+import sys
 import unicodedata
 from pathlib import Path
 
+import yaml
+
 RAIZ = Path(__file__).resolve().parent.parent
-PDF = RAIZ / "res11-4.pdf"
-TRABAJO = RAIZ / "trabajo"
-SALIDA = RAIZ / "cirsoc-201-25"
-
-# Secciones del PDF (números de página 1-based, inclusive)
-SECCIONES = [
-    ("preliminares", 1, 14),
-    ("indice", 15, 32),
-    ("cuerpo", 33, 564),
-    ("anexo1", 565, 606),
-    ("bibliografia", 607, 626),
-    ("glosario", 627, 650),
-    ("conversion", 651, 654),
-    ("contratapa", 655, 657),
-]
 
 
-def seccion_de(pagina):
-    for nombre, a, b in SECCIONES:
-        if a <= pagina <= b:
-            return nombre
-    return "?"
+class Norma:
+    """Rutas y reglas de una norma. `trabajo` y `salida` se pueden redirigir (los usa comprobar.py)."""
+
+    def __init__(self, id_norma, trabajo=None, salida=None):
+        self.carpeta = RAIZ / "normas" / id_norma
+        config = self.carpeta / "norma.yaml"
+        if not config.exists():
+            disponibles = sorted(p.parent.name for p in (RAIZ / "normas").glob("*/norma.yaml"))
+            sys.exit(f"No existe {config}. Normas configuradas: {', '.join(disponibles) or 'ninguna'}")
+        self.id = id_norma
+        self.cfg = yaml.safe_load(config.read_text(encoding="utf-8"))
+        self.cita = self.cfg["cita"]
+        self.edicion = self.cfg["edicion"]
+        self.pdf = self.carpeta / "original.pdf"
+        self.manual = self.carpeta / "manual"
+        self.trabajo = Path(trabajo) if trabajo else self.carpeta / "trabajo"
+        self.salida = Path(salida) if salida else RAIZ / "salidas" / id_norma
+        self.secciones = self.cfg["secciones"]
+        self.anexos = [s for s in self.secciones if s["tipo"] == "anexo"]
+        self.maqueta = self.cfg["maqueta"]
+        num = self.cfg["numeracion"]
+        self.re_sello = re.compile(self.cfg["sello"]) if self.cfg.get("sello") else None
+        self.re_art_r = re.compile(num["articulo"])
+        self.re_art_c = re.compile(num["articulo_comentario"])
+        self.re_ecuacion = re.compile(r"\((" + num["ecuacion"] + r")\)\s*$")
+        self.re_titulo_figura = re.compile(r"^(Tabla|Figura)\s+" + num["titulo_figura"])
+        self.nombre_figura = num["nombre_figura"]
+
+    def seccion_de(self, pagina):
+        for s in self.secciones:
+            if s["desde"] <= pagina <= s["hasta"]:
+                return s
+        return {"nombre": "?", "tipo": "omitir"}
+
+    def con_contenido(self, pagina):
+        """La sección de la página si hay que procesarla; None si se omite."""
+        s = self.seccion_de(pagina)
+        return s if s["tipo"] != "omitir" and pagina >= s.get("contenido_desde", s["desde"]) else None
+
+
+def norma_de_argumentos():
+    """Norma indicada como primer argumento; la quita de sys.argv."""
+    if len(sys.argv) < 2:
+        sys.exit(f"Uso: python pipeline/{Path(sys.argv[0]).name} <norma>   (p. ej. cirsoc-201-25)")
+    return Norma(sys.argv.pop(1))
 
 
 # Codificación Adobe Symbol -> Unicode (glifos llegan como U+F0xx)
@@ -76,6 +108,3 @@ def normalizar_caracter(c, fuente):
 
 def normalizar_texto(t, fuente=""):
     return "".join(normalizar_caracter(c, fuente) for c in t)
-
-
-RE_SELLO = re.compile(r"IF-2025-136960277-APN-DNGPO#MOP|Página\s+\d+\s+de\s+656")

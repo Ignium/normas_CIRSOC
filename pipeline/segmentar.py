@@ -1,19 +1,15 @@
 """Paso 2: detecta regiones no textuales (tablas, figuras, ecuaciones complejas),
 arma los flujos de texto por columna, párrafos y nodos (capítulos/artículos).
 
-Entradas: trabajo/extraccion.json
+Entradas: trabajo/extraccion.json, manual/ajustes.json
 Salidas:  trabajo/regiones.json, trabajo/estructura.json
 """
 import json
 import re
 from collections import Counter
 
-from comun import TRABAJO
+from comun import norma_de_argumentos
 
-RE_EQNUM = re.compile(r"\((?:[A-Z]\.)?\d+(?:\.\d+)+[a-z]?\)\s*$")
-RE_CAPTION = re.compile(r"^(Tabla|Figura)\s+(C\s?)?([IVX]+\.)?\d+(\.\d+)*")
-RE_ART_R = re.compile(r"^((?:I\.)?\d+(?:\.\d+)*)\.?(?=\s|$)")
-RE_ART_C = re.compile(r"^C\s?(\d+(?:\.\d+)*)\.?(?=\s|$)")
 RE_LISTA = re.compile(r"^(\([a-z]{1,2}\)|\([ivx]+\)|[a-z]\)|•|-\s)")
 
 
@@ -44,8 +40,9 @@ def solapa_v(a, b, tol=0.5):
     return a["y0"] < b["y1"] - tol and a["y1"] > b["y0"] + tol
 
 
-def detectar_regiones(p):
+def detectar_regiones(p, N):
     """Devuelve lista de regiones {col, y0, y1, x0, x1, tipo, lineas(idx)}."""
+    RE_EQNUM, RE_CAPTION, RE_ART_R, RE_ART_C = N.re_ecuacion, N.re_titulo_figura, N.re_art_r, N.re_art_c
     L = p["lineas"]
     regiones = []
     for col in sorted({l["col"] for l in L}):
@@ -136,7 +133,7 @@ def detectar_regiones(p):
                 continue
             cerca = any(bb[1] - 70 <= t["y0"] <= bb[3] + 10 for t in titulos_tabla)
             continua = any("(continuaci" in l["t"].lower() for l in txt) or (bb[1] < 80 and not titulos_tabla)
-            if not (cerca or (continua and p["n"] > 106)):
+            if not (cerca or (continua and p["n"] >= N.maqueta["tablas_sin_titulo_desde"])):
                 continue
             prosa_dentro = [l for l in txt if dentro(l, bb) and es_prosa(l, M, derecha)]
             todas_dentro = [l for l in txt if dentro(l, bb)]
@@ -354,9 +351,8 @@ def num_tupla(s):
     return tuple(int(x) for x in s.split(".") if x.isdigit())
 
 
-def nodos(pars, prefijo_c):
+def nodos(pars, patron, prefijo_c=False):
     """Convierte párrafos en nodos numerados. prefijo_c: True si es columna Comentario."""
-    patron = RE_ART_C if prefijo_c else RE_ART_R
     res = []
     actual = {"num": None, "titulo": None, "tipo": "intro", "bloques": [], "pag": None}
     res.append(actual)
@@ -390,14 +386,14 @@ def nodos(pars, prefijo_c):
     return res
 
 
-def main():
-    paginas = json.loads((TRABAJO / "extraccion.json").read_text(encoding="utf-8"))
-    ajustes_f = TRABAJO / "ajustes.json"
+def main(N):
+    paginas = json.loads((N.trabajo / "extraccion.json").read_text(encoding="utf-8"))
+    ajustes_f = N.manual / "ajustes.json"
     ajustes = json.loads(ajustes_f.read_text(encoding="utf-8")) if ajustes_f.exists() else {}
     todas = []
     for p in paginas:
-        if p["sec"] == "cuerpo" or (p["sec"] == "anexo1" and p["n"] >= 569):
-            regs = detectar_regiones(p)
+        if N.con_contenido(p["n"]):
+            regs = detectar_regiones(p, N)
             for k, r in enumerate(regs):
                 r["id"] = f"p{p['n']:03d}{r['col']}{k + 1}"
                 r["pag"] = p["n"]
@@ -416,20 +412,22 @@ def main():
             todas.extend(regs)
         else:
             p["_regiones"] = []
-    (TRABAJO / "regiones.json").write_text(json.dumps(todas, ensure_ascii=False, indent=1), encoding="utf-8")
+    (N.trabajo / "regiones.json").write_text(json.dumps(todas, ensure_ascii=False, indent=1), encoding="utf-8")
     print("regiones", Counter(r["tipo"] for r in todas))
 
-    cuerpo = [p for p in paginas if p["sec"] == "cuerpo"]
-    anexo = [p for p in paginas if p["sec"] == "anexo1" and p["n"] >= 569]
+    cuerpo = [p for p in paginas if N.con_contenido(p["n"]) and N.seccion_de(p["n"])["tipo"] == "cuerpo"]
     estructura = {
-        "R": nodos(parrafos(flujo(cuerpo, ["R"]), RE_ART_R), False),
-        "C": nodos(parrafos(flujo(cuerpo, ["C"]), RE_ART_C), True),
-        "anexo1": nodos(parrafos(flujo(anexo, ["U"]), re.compile(r"^(I\.\d+(?:\.\d+)*)\.?(?=\s|$)")), False),
+        "R": nodos(parrafos(flujo(cuerpo, ["R"]), N.re_art_r), N.re_art_r),
+        "C": nodos(parrafos(flujo(cuerpo, ["C"]), N.re_art_c), N.re_art_c, True),
     }
+    for a in N.anexos:
+        pags = [p for p in paginas if N.con_contenido(p["n"]) is a]
+        # los párrafos se cortan con la numeración del anexo; los nodos, con la general
+        estructura[a["nombre"]] = nodos(parrafos(flujo(pags, ["U"]), re.compile(a["articulo"])), N.re_art_r)
     for k, v in estructura.items():
         print(k, "nodos", len(v), Counter(n["tipo"] for n in v))
-    (TRABAJO / "estructura.json").write_text(json.dumps(estructura, ensure_ascii=False, indent=1), encoding="utf-8")
+    (N.trabajo / "estructura.json").write_text(json.dumps(estructura, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    main(norma_de_argumentos())

@@ -1,30 +1,32 @@
 """Paso 1: extrae líneas de texto del PDF, separadas por columna, con sub/superíndices.
 
 Salida: trabajo/extraccion.json  (lista de páginas)
+El PDF se reparte entre varios procesos (buscar tablas es lo lento).
 """
 import json
+import os
 import re
-import sys
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
 
 import pymupdf
 
-from comun import PDF, TRABAJO, RE_SELLO, normalizar_texto, seccion_de
+from comun import Norma, norma_de_argumentos, normalizar_texto
 
-MARGEN_SUP = 46.0   # encabezado REGLAMENTO / COMENTARIO
-MARGEN_INF = 780.0  # pie "Reglamento CIRSOC 201-25   Cap. X - n"
+PROCESOS = min(4, max(1, (os.cpu_count() or 2) - 2))
+LOTE = 20  # páginas por tarea
 
 
-def limite_columnas(page_dict):
+def limite_columnas(page_dict, N):
     """Coordenada x que separa Reglamento (izq.) de Comentario (der.)."""
     for b in page_dict["blocks"]:
         if b["type"] != 0:
             continue
         for l in b["lines"]:
             t = "".join(s["text"] for s in l["spans"]).strip()
-            if t == "COMENTARIO" and l["bbox"][1] < MARGEN_SUP:
+            if t == "COMENTARIO" and l["bbox"][1] < N.maqueta["margen_sup"]:
                 centro = (l["bbox"][0] + l["bbox"][2]) / 2
-                return centro - 127.3
+                return centro - N.maqueta["comentario_a_limite"]
     return None
 
 
@@ -84,7 +86,7 @@ def prefijo_negrita(spans):
     return re.sub(r"\s+", " ", out).strip()
 
 
-def lineas_pagina(page, d, limite):
+def lineas_pagina(d, limite, N):
     """Agrupa los fragmentos de una página en líneas físicas por columna."""
     frag = []
     for b in d["blocks"]:
@@ -95,9 +97,9 @@ def lineas_pagina(page, d, limite):
                 continue
             x0, y0, x1, y1 = l["bbox"]
             txt_crudo = "".join(s["text"] for s in l["spans"])
-            if RE_SELLO.search(txt_crudo):
+            if N.re_sello and N.re_sello.search(txt_crudo):
                 continue
-            if y1 < MARGEN_SUP or y0 > MARGEN_INF:
+            if y1 < N.maqueta["margen_sup"] or y0 > N.maqueta["margen_inf"]:
                 continue
             if limite is None:
                 col = "U"
@@ -157,35 +159,49 @@ def lineas_pagina(page, d, limite):
     return res
 
 
-def main():
-    doc = pymupdf.open(PDF)
+def extraer_paginas(id_norma, desde, hasta):
+    """Extrae las páginas [desde, hasta] (desde 1). Corre en un proceso aparte."""
+    N = Norma(id_norma)
+    doc = pymupdf.open(N.pdf)
     paginas = []
-    for i, page in enumerate(doc):
-        n = i + 1
+    for n in range(desde, hasta + 1):
+        page = doc[n - 1]
         d = page.get_text("dict", flags=pymupdf.TEXT_PRESERVE_WHITESPACE)
-        sec = seccion_de(n)
-        limite = limite_columnas(d) if sec == "cuerpo" else None
-        lineas = lineas_pagina(page, d, limite)
+        sec = N.seccion_de(n)
+        limite = limite_columnas(d, N) if sec["tipo"] == "cuerpo" else None
+        lineas = lineas_pagina(d, limite, N)
         imagenes = [[round(v, 1) for v in i["bbox"]] for i in page.get_image_info()]
         tablas = []
-        if sec in ("cuerpo", "anexo1"):
+        if sec["tipo"] != "omitir":
             try:
                 tablas = [[round(v, 1) for v in t.bbox] for t in page.find_tables().tables]
             except Exception as e:  # noqa
-                print("find_tables falló en", n, e)
+                print("find_tables falló en", n, e, flush=True)
         fuentes = sorted({f[3].split("+")[-1] for f in page.get_fonts()})
-        if n % 50 == 0:
-            print("pág.", n, flush=True)
         paginas.append({
-            "n": n, "sec": sec, "limite": limite, "lineas": lineas,
+            "n": n, "sec": sec["nombre"], "limite": limite, "lineas": lineas,
             "imagenes": imagenes, "tablas": tablas,
             "matematica": any(("Cambria Math" in f or "MT Extra" in f) for f in fuentes),
         })
-    TRABAJO.mkdir(exist_ok=True)
-    (TRABAJO / "extraccion.json").write_text(json.dumps(paginas, ensure_ascii=False, indent=0),
-                                             encoding="utf-8")
+    return paginas
+
+
+def main(N):
+    with pymupdf.open(N.pdf) as doc:
+        total = len(doc)
+    desde = range(1, total + 1, LOTE)
+    hasta = [min(a + LOTE - 1, total) for a in desde]
+    paginas = []
+    with ProcessPoolExecutor(PROCESOS) as grupo:
+        for lote in grupo.map(extraer_paginas, [N.id] * len(hasta), desde, hasta):
+            paginas.extend(lote)
+            if len(paginas) % 100 == 0:
+                print("pág.", len(paginas), flush=True)
+    N.trabajo.mkdir(parents=True, exist_ok=True)
+    (N.trabajo / "extraccion.json").write_text(json.dumps(paginas, ensure_ascii=False, indent=0),
+                                               encoding="utf-8")
     print("páginas", len(paginas))
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main(norma_de_argumentos())

@@ -1,0 +1,105 @@
+# Datos y reglas propias del CIRSOC 201-25. El código común está en pipeline/.
+id: cirsoc-201-25
+cita: CIRSOC 201-25
+edicion: julio 2025
+archivo_original: res11-4.pdf   # nombre con que lo publica el Boletín Oficial; aquí es original.pdf
+
+# Texto sobreimpreso que se descarta al extraer (expresión regular)
+sello: 'IF-2025-136960277-APN-DNGPO#MOP|Página\s+\d+\s+de\s+656'
+
+# Páginas del PDF, desde 1, ambas inclusive.
+# tipo: cuerpo (dos columnas, Reglamento y Comentario) | anexo (una columna) | omitir
+secciones:
+  - {nombre: preliminares, tipo: omitir, desde: 1, hasta: 14}
+  - {nombre: indice, tipo: omitir, desde: 15, hasta: 32}
+  - {nombre: cuerpo, tipo: cuerpo, desde: 33, hasta: 564}
+  - nombre: anexo1
+    tipo: anexo
+    desde: 565
+    hasta: 606
+    contenido_desde: 569          # antes hay carátula e índice propios
+    articulo: '^(I\.\d+(?:\.\d+)*)\.?(?=\s|$)'
+    prefijo_capitulo: I.
+    archivo: anexo-I-soldadura.md
+    titulo: Anexo I. Anexo Local Argentino sobre Soldadura de Barras de Acero para Armaduras en Estructuras de Hormigón
+    encabezado: '*Parte del Reglamento CIRSOC 201-25 (julio 2025). Páginas del PDF original: 565–606.*'
+    indice:
+      nombre: Anexo I
+      titulo: Anexo Local Argentino sobre Soldadura de Barras de Acero para Armaduras
+      resumen: Metal de aporte, diseño de uniones soldadas, EPS, calificación de procedimientos y soldadores, inspección.
+  - {nombre: bibliografia, tipo: omitir, desde: 607, hasta: 626}
+  - {nombre: glosario, tipo: omitir, desde: 627, hasta: 650}
+  - {nombre: conversion, tipo: omitir, desde: 651, hasta: 654}
+  - {nombre: contratapa, tipo: omitir, desde: 655, hasta: 657}
+
+# Expresiones regulares de la numeración
+numeracion:
+  articulo: '^((?:I\.)?\d+(?:\.\d+)*)\.?(?=\s|$)'
+  articulo_comentario: '^C\s?(\d+(?:\.\d+)*)\.?(?=\s|$)'
+  ecuacion: '(?:[A-Z]\.)?\d+(?:\.\d+)+[a-z]?'               # va entre paréntesis
+  titulo_figura: '(?:C\s?)?(?:[IVX]+\.)?\d+(?:\.\d+)*'       # tras "Figura" o "Tabla"
+  nombre_figura: '(?:C\s?)?(?:I\.)?[\d.]+\d(?:\([a-z]+\))?'  # nombre del archivo de imagen
+
+maqueta:
+  margen_sup: 46.0          # encabezado REGLAMENTO / COMENTARIO
+  margen_inf: 780.0         # pie de página
+  comentario_a_limite: 127.3   # del centro del rótulo COMENTARIO a la división de columnas
+  tablas_sin_titulo_desde: 107 # antes de esta página no se aceptan tablas continuadas sin título
+
+# Archivos de apoyo que se arman a partir de un capítulo
+notacion:
+  capitulo: 2
+  desde: '## 2.2. Simbología general'
+  hasta: '## 2.3. Definiciones'
+  comentario: '**Comentario C 2.2.** Simbología general.'
+  titulo: Notación — CIRSOC 201-25 (artículo 2.2)
+  encabezado: >-
+    *Símbolos tal como los define el artículo 2.2 del Reglamento. Los subíndices se escriben con `_` (p. ej.
+    `A_{s,min}`, `f'_c`). Unidades SI (mm, MPa, N, N·mm). Fuente:
+    capitulos/cap-02-simbologia-general-y-definiciones.md.*
+definiciones:
+  capitulo: 2
+  desde: '## 2.3. Definiciones'
+  titulo: Definiciones — CIRSOC 201-25 (artículo 2.3)
+  encabezado: >-
+    *Términos definidos en el artículo 2.3, con su equivalente en inglés (ACI 318). Fuente:
+    capitulos/cap-02-simbologia-general-y-definiciones.md. Los bloques citados son Comentario (no vinculante).*
+
+indice:
+  encabezado:
+    - >-
+      Reglamento Argentino de Estructuras de Hormigón, edición julio 2025. Cada capítulo está en `capitulos/`.
+      Buscar primero aquí el capítulo y el artículo; luego abrir solo el archivo necesario.
+    - >-
+      Archivos de apoyo: `notacion.md` (símbolos, art. 2.2), `definiciones.md` (términos, art. 2.3), `fuente.md`
+      (datos de la edición).
+
+# Contenido de cada capítulo, para INDICE.md
+resumenes:
+  1: Alcance, interpretación, responsabilidades (Proyectista, Director de Obra, etc.), documentación técnica, ensayos, unidades.
+  2: Simbología general (lista de símbolos con unidades) y definiciones de términos. Ver también notacion.md y definiciones.md.
+  3: Normas IRAM, IRAM-IAS, ASTM, AWS y otras citadas en el Reglamento.
+  4: 'Requisitos generales de sistemas estructurales: materiales, cargas, camino de cargas, resistencia, servicio, durabilidad, sustentabilidad, integridad, resistencia al fuego.'
+  5: Cargas y combinaciones de carga para el estado límite último (U = 1,4D; 1,2D + 1,6L…), factores de carga, efectos del pretensado.
+  6: 'Análisis estructural: métodos permitidos, modelado, análisis elástico de primer y segundo orden, magnificación de momentos, redistribución, análisis inelástico y por elementos finitos.'
+  7: 'Losas en una dirección: límites de diseño (espesor mínimo), resistencia requerida y de diseño, armadura mínima, detallado.'
+  8: 'Losas en dos direcciones: espesor mínimo, método directo y del pórtico equivalente, punzonado, transferencia de momento a columnas, losas pretensadas, detallado.'
+  9: 'Vigas: dimensiones mínimas, flexión, corte, torsión, armadura mínima (A_s,min, A_v,min), vigas de gran altura, detallado de armaduras.'
+  10: 'Columnas: límites de diseño, resistencia (P_n,max), cuantías de armadura longitudinal (1 %–8 %), armadura transversal (estribos y zunchos), detallado.'
+  11: 'Tabiques (muros): espesor mínimo, método simplificado, método alternativo para tabiques esbeltos fuera del plano, armadura mínima, corte en el plano.'
+  12: 'Diafragmas: fuerzas en el plano, colectores, cordones, transferencia de corte, armadura mínima.'
+  13: 'Fundaciones: zapatas, cabezales, pilotes y fundaciones profundas, resistencia y detallado.'
+  14: 'Hormigón simple: alcance, límites, resistencia a flexión, axial, corte y aplastamiento.'
+  15: 'Nudos viga-columna y losa-columna: transferencia de fuerzas, armadura transversal en el nudo, resistencia a corte del nudo.'
+  16: 'Conexiones entre elementos: prefabricados, conexiones a fundaciones, corte horizontal en elementos compuestos, ménsulas cortas.'
+  17: 'Anclaje al hormigón: anclajes preinstalados y post-instalados; resistencia a tracción y corte (acero, arrancamiento, extracción, desprendimiento lateral, adherencia), interacción, distancias a borde, llaves de corte.'
+  18: 'Proyecto sismorresistente: NO cubierto; remite al INPRES-CIRSOC 103 Parte II (2026).'
+  19: 'Hormigón: propiedades de diseño (f''c, E_c, f_r, λ), requisitos de durabilidad, clases de exposición y requisitos de las mezclas, morteros de inyección.'
+  20: 'Armaduras de acero: propiedades (barras, alambres, mallas, cordones de pretensado), valores de diseño f_y, f_ps, durabilidad y recubrimientos mínimos, elementos embebidos.'
+  21: Factores de reducción de resistencia φ (Tabla 21.2.1), φ para momento y axial según ε_t (Tabla 21.2.2), extremos de elementos pretesados.
+  22: 'Resistencia de secciones: hipótesis de flexión y axial (bloque rectangular, β1), resistencia axial, corte en una y dos direcciones (V_c, v_c, punzonado), torsión, aplastamiento, corte por fricción.'
+  23: 'Método puntal-tensor: regiones-D, puntales, tensores y zonas nodales, β_s, β_c, β_n, armadura distribuida mínima, detallado de tensores y nodos de barra curva.'
+  24: 'Comportamiento en servicio: flechas admisibles y su cálculo (I_e, flechas diferidas), control de fisuración (separación de armaduras), armadura de contracción y temperatura, tensiones admisibles en pretensado (clases U, T, C).'
+  25: 'Detalles de armado: separaciones mínimas, ganchos y doblados, longitudes de anclaje (ℓ_d, ℓ_dh, ℓ_dt), empalmes, paquetes de barras, armadura transversal, zonas de anclaje de postesado.'
+  26: 'Documentos de construcción e inspección: información de proyecto y requisitos de cumplimiento, materiales, ejecución, tolerancias, inspección.'
+  27: 'Evaluación de la resistencia de estructuras existentes: evaluación analítica y por ensayo de carga, criterios de aceptación.'
