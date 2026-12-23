@@ -1,0 +1,24 @@
+# Entorno e intermedios
+.venv/
+__pycache__/
+*.pyc
+
+# Originales y paquetes (pesados; se obtienen del INTI o se regeneran)
+*.pdf
+*.zip
+
+# Copia instalada de las skills (la genera el pipeline)
+.claude/skills/
+
+# Salidas: cada norma tiene su propio repositorio
+/salidas/
+/cirsoc-201-25/
+
+# Intermedios regenerables
+/trabajo/debug/
+/trabajo/paginas/
+/trabajo/regiones/
+/trabajo/extraccion.json
+/trabajo/estructura.json
+/trabajo/regiones_prev.json
+/normas/*/trabajo/

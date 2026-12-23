@@ -1,0 +1,133 @@
+{
+ "p232R1": {
+  "y1": 182
+ },
+ "p240C1": {
+  "eliminar": true
+ },
+ "p287R1": {
+  "y0": 475,
+  "tipo": "ecuacion-simple"
+ },
+ "p343C1": {
+  "eliminar": true
+ },
+ "p358R1": {
+  "eliminar": true
+ },
+ "p360R1": {
+  "eliminar": true
+ },
+ "p362R2": {
+  "y1": 700
+ },
+ "p363R1": {
+  "y1": 667
+ },
+ "p363R2": {
+  "eliminar": true
+ },
+ "p398R1": {
+  "y1": 374
+ },
+ "p411R1": {
+  "y1": 760
+ },
+ "p326C1": {
+  "eliminar": true
+ },
+ "p339R3": {
+  "eliminar": true
+ },
+ "p384C1": {
+  "eliminar": true
+ },
+ "p441C2": {
+  "eliminar": true
+ },
+ "p323R1": {
+  "y0": 143,
+  "tipo": "ecuacion"
+ },
+ "p327R2": {
+  "y0": 276,
+  "y1": 304,
+  "tipo": "ecuacion"
+ },
+ "p332R1": {
+  "y0": 118,
+  "tipo": "ecuacion"
+ },
+ "p332R3": {
+  "y0": 338,
+  "tipo": "ecuacion"
+ },
+ "p340R3": {
+  "y0": 554,
+  "tipo": "ecuacion"
+ },
+ "p384R2": {
+  "y0": 366,
+  "tipo": "ecuacion"
+ },
+ "p407R3": {
+  "y0": 595,
+  "tipo": "ecuacion"
+ },
+ "p414R1": {
+  "y0": 50,
+  "y1": 84,
+  "tipo": "ecuacion"
+ },
+ "p425R1": {
+  "y0": 296,
+  "y1": 322,
+  "tipo": "ecuacion"
+ },
+ "p561R1": {
+  "y0": 103,
+  "tipo": "ecuacion"
+ },
+ "p561R2": {
+  "y0": 129,
+  "tipo": "ecuacion"
+ },
+ "p561R3": {
+  "y0": 152,
+  "tipo": "ecuacion"
+ },
+ "p439R1": {
+  "y0": 618,
+  "tipo": "ecuacion-simple"
+ },
+ "p477C1": {
+  "eliminar": true
+ },
+ "p504R1": {
+  "eliminar": true
+ },
+ "p529R1": {
+  "y0": 343
+ },
+ "p584U1": {
+  "eliminar": true
+ },
+ "p587U1": {
+  "eliminar": true
+ },
+ "p587U2": {
+  "eliminar": true
+ },
+ "p603U1": {
+  "y1": 245
+ },
+ "p603U2": {
+  "y0": 250
+ },
+ "p604U1": {
+  "y1": 330
+ },
+ "p604U2": {
+  "y0": 365
+ }
+}

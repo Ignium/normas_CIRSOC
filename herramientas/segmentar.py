@@ -1,0 +1,435 @@
+"""Paso 2: detecta regiones no textuales (tablas, figuras, ecuaciones complejas),
+arma los flujos de texto por columna, párrafos y nodos (capítulos/artículos).
+
+Entradas: trabajo/extraccion.json
+Salidas:  trabajo/regiones.json, trabajo/estructura.json
+"""
+import json
+import re
+from collections import Counter
+
+from comun import TRABAJO
+
+RE_EQNUM = re.compile(r"\((?:[A-Z]\.)?\d+(?:\.\d+)+[a-z]?\)\s*$")
+RE_CAPTION = re.compile(r"^(Tabla|Figura)\s+(C\s?)?([IVX]+\.)?\d+(\.\d+)*")
+RE_ART_R = re.compile(r"^((?:I\.)?\d+(?:\.\d+)*)\.?(?=\s|$)")
+RE_ART_C = re.compile(r"^C\s?(\d+(?:\.\d+)*)\.?(?=\s|$)")
+RE_LISTA = re.compile(r"^(\([a-z]{1,2}\)|\([ivx]+\)|[a-z]\)|•|-\s)")
+
+
+def margen_columna(lineas):
+    xs = Counter(round(l["x0"]) for l in lineas if l["t"])
+    if not xs:
+        return None
+    # margen = el x0 más frecuente entre los más a la izquierda
+    cand = sorted(xs.items(), key=lambda kv: (-kv[1], kv[0]))
+    m = cand[0][0]
+    for x, c in cand:
+        if x < m and c >= 3:
+            m = x
+    return m
+
+
+def es_prosa(l, M, derecha):
+    ancho = derecha - M
+    return l["t"] and abs(l["x0"] - M) <= 3.5 and (l["x1"] - l["x0"]) > 0.72 * ancho
+
+
+def dentro(l, bb, tol=3):
+    return (l["x0"] >= bb[0] - tol and l["x1"] <= bb[2] + tol and
+            l["y0"] >= bb[1] - tol and l["y1"] <= bb[3] + tol)
+
+
+def solapa_v(a, b, tol=0.5):
+    return a["y0"] < b["y1"] - tol and a["y1"] > b["y0"] + tol
+
+
+def detectar_regiones(p):
+    """Devuelve lista de regiones {col, y0, y1, x0, x1, tipo, lineas(idx)}."""
+    L = p["lineas"]
+    regiones = []
+    for col in sorted({l["col"] for l in L}):
+        idx = [i for i, l in enumerate(L) if l["col"] == col]
+        lin = [L[i] for i in idx]
+        txt = [l for l in lin if l["t"]]
+        if not txt:
+            continue
+        M = margen_columna(lin)
+        derecha = sorted(l["x1"] for l in txt)[int(len(txt) * 0.9)]
+        izquierda_col = min(l["x0"] for l in lin) - 4
+        marca = {}  # i -> tipo
+
+        def sospechosa(l):
+            if not l["t"]:
+                return False
+            if es_prosa(l, M, derecha) and not RE_EQNUM.search(l["t"]):
+                return False
+            if abs(l["x0"] - M) <= 3.5 and len(l["t"]) >= 25 and not RE_EQNUM.search(l["t"]) \
+                    and re.search(r"[a-záéíóúñ][a-záéíóúñ]+", l["t"]):
+                return False
+            if l["x0"] > M + 24:
+                return True
+            if "Cambria" in l["f"]:
+                return True
+            if any(solapa_v(l, o) for o in txt if o is not l):
+                return True
+            return len(l["t"]) < 25 and not RE_LISTA.match(l["t"]) and not l["neg"]
+
+        # anclas: imágenes
+        for bb in p.get("imagenes", []):
+            if bb[3] - bb[1] < 30 or bb[2] - bb[0] < 8:
+                continue  # imágenes mínimas (símbolos incrustados en el texto)
+            cx = (bb[0] + bb[2]) / 2
+            if col != "U":
+                col_img = "R" if cx < p["limite"] else "C"
+                if bb[0] < p["limite"] - 20 < p["limite"] + 20 < bb[2]:
+                    # imagen que cruza ambas columnas: va con la columna de su título
+                    for l in p["lineas"]:
+                        if l["t"].startswith("Figura") and l["neg"] and bb[1] < l["y0"] < bb[3] + 60:
+                            col_img = l["col"]
+                            break
+                if col_img != col:
+                    continue
+            regiones.append({"col": col, "x0": bb[0], "x1": bb[2], "y0": bb[1], "y1": bb[3],
+                             "tipo": "figura", "lin": []})
+            for i in idx:
+                if dentro(L[i], bb, 6):
+                    marca[i] = "figura"
+        # anclas: títulos de tabla/figura y ecuaciones
+        orden = sorted(idx, key=lambda i: (L[i]["y0"], L[i]["x0"]))
+        pos = {i: k for k, i in enumerate(orden)}
+        for i in orden:
+            l = L[i]
+            if not l["t"]:
+                continue
+            m = RE_CAPTION.match(l["t"])
+            if m and l["neg"] and pos[i] > 0:
+                ant = L[orden[pos[i] - 1]]
+                if ant["t"] and l["y0"] - ant["y1"] < 4 and es_prosa(ant, M, derecha) \
+                        and not re.search(r"[.:]\s*$", ant["t"]):
+                    m = None  # referencia dentro de un párrafo, no es un título
+            if m and l["neg"]:
+                tipo = m.group(1).lower()
+                marca[i] = tipo + "-titulo"
+                # continuación del título (líneas siguientes en negrita sin blanco)
+                k = pos[i] + 1
+                while k < len(orden) and L[orden[k]]["t"] and (L[orden[k]]["neg"] or "Italic" in L[orden[k]]["f"]) \
+                        and L[orden[k]]["y0"] - L[orden[k - 1]]["y1"] < 4 \
+                        and not RE_ART_R.match(L[orden[k]]["t"]) and not RE_ART_C.match(L[orden[k]]["t"]):
+                    marca[orden[k]] = tipo + "-titulo"
+                    k += 1
+                continue
+            if RE_EQNUM.search(l["t"]) and (l["x1"] - l["x0"]) > 40:
+                pre = l["t"][: l["t"].rfind("(")]
+                if re.search(r"(ecuaci[oó]n|art[ií]culo|Ec\.)\s*$", pre, re.I):
+                    continue
+                vecinos = [o for o in txt if o is not l and
+                           (solapa_v(o, l, -3) or abs(o["y0"] - l["y1"]) < 3 or abs(l["y0"] - o["y1"]) < 3)
+                           and sospechosa(o)]
+                compleja = bool(vecinos) or "^" in l["t"] or "√" in l["t"] or "Cambria" in l["f"]
+                marca[i] = "ecuacion" if compleja else "ecuacion-simple"
+        # anclas: tablas detectadas, solo si hay un título "Tabla ..." cerca
+        titulos_tabla = [L[i] for i in idx if marca.get(i) == "tabla-titulo"]
+        for bb in p.get("tablas", []):
+            cx = (bb[0] + bb[2]) / 2
+            if col != "U" and ((col == "R") != (cx < p["limite"])) and not (bb[0] < p["limite"] < bb[2]):
+                continue
+            cerca = any(bb[1] - 70 <= t["y0"] <= bb[3] + 10 for t in titulos_tabla)
+            continua = any("(continuaci" in l["t"].lower() for l in txt) or (bb[1] < 80 and not titulos_tabla)
+            if not (cerca or (continua and p["n"] > 106)):
+                continue
+            prosa_dentro = [l for l in txt if dentro(l, bb) and es_prosa(l, M, derecha)]
+            todas_dentro = [l for l in txt if dentro(l, bb)]
+            if len(prosa_dentro) >= 4 and len(prosa_dentro) > 0.4 * len(todas_dentro):
+                continue
+            for i in idx:
+                if dentro(L[i], bb):
+                    marca[i] = "tabla"
+        # expansión de anclas sobre líneas sospechosas contiguas
+        cambio = True
+        while cambio:
+            cambio = False
+            for k, i in enumerate(orden):
+                if i in marca and marca[i] not in ("ecuacion-simple",):
+                    t0 = marca[i]
+                    base = t0.replace("-titulo", "")
+                    for dk in (-1, 1):
+                        if (t0 == "tabla-titulo" and dk < 0) or (t0 == "figura-titulo" and dk > 0):
+                            continue
+                        kk = k + dk
+                        while 0 <= kk < len(orden) and not L[orden[kk]]["t"]:
+                            kk += dk
+                        if not (0 <= kk < len(orden)):
+                            continue
+                        j = orden[kk]
+                        if j in marca:
+                            continue
+                        lj = L[j]
+                        gap = (L[i]["y0"] - lj["y1"]) if dk < 0 else (lj["y0"] - L[i]["y1"])
+                        limite_gap = 40 if base in ("figura", "tabla") else 6
+                        if gap < limite_gap and sospechosa(lj):
+                            marca[j] = base
+                            cambio = True
+        # figuras sin texto: el título de figura con espacio vacío arriba
+        for i in orden:
+            if marca.get(i) == "figura-titulo":
+                k = pos[i] - 1
+                while k >= 0 and (not L[orden[k]]["t"] or orden[k] in marca):
+                    k -= 1
+                techo = L[orden[k]]["y1"] if k >= 0 else 50
+                if L[i]["y0"] - techo > 25:
+                    regiones.append({"col": col, "x0": izquierda_col, "x1": derecha + 4,
+                                     "y0": techo + 1, "y1": L[i]["y0"] - 1, "tipo": "figura", "lin": []})
+        # agrupar líneas marcadas consecutivas en regiones
+        grupo = []
+
+        def cerrar():
+            if not grupo:
+                return
+            tipos = Counter(marca[g] for g in grupo)
+            tipo = "tabla" if any(t.startswith("tabla") for t in tipos) else \
+                   "figura" if any(t.startswith("figura") for t in tipos) else \
+                   "ecuacion-simple" if set(tipos) == {"ecuacion-simple"} else "ecuacion"
+            ls = [L[g] for g in grupo]
+            regiones.append({"col": col, "x0": min(izquierda_col, min(l["x0"] for l in ls)),
+                             "x1": max(derecha + 4, max(l["x1"] for l in ls)),
+                             "y0": min(l["y0"] for l in ls), "y1": max(l["y1"] for l in ls),
+                             "tipo": tipo, "lin": list(grupo)})
+            grupo.clear()
+
+        for k, i in enumerate(orden):
+            if not L[i]["t"]:
+                continue
+            if i in marca:
+                if grupo and (marca[grupo[-1]] == "ecuacion-simple" or marca[i] == "ecuacion-simple"):
+                    cerrar()
+                if grupo:
+                    previo = L[grupo[-1]]
+                    gap = L[i]["y0"] - previo["y1"]
+                    if gap > 45:
+                        cerrar()
+                grupo.append(i)
+            else:
+                cerrar()
+        cerrar()
+    # fusionar regiones superpuestas de la misma columna
+    regiones.sort(key=lambda r: (r["col"], r["y0"]))
+    fus = []
+    for r in regiones:
+        if fus and fus[-1]["col"] == r["col"] and r["y0"] <= fus[-1]["y1"] + 14 \
+                and "ecuacion-simple" not in (r["tipo"], fus[-1]["tipo"]):
+            f = fus[-1]
+            f["y1"] = max(f["y1"], r["y1"]); f["y0"] = min(f["y0"], r["y0"])
+            f["x0"] = min(f["x0"], r["x0"]); f["x1"] = max(f["x1"], r["x1"])
+            f["lin"] += r["lin"]
+            if "tabla" in (f["tipo"], r["tipo"]):
+                f["tipo"] = "tabla"
+            elif "figura" in (f["tipo"], r["tipo"]):
+                f["tipo"] = "figura"
+        else:
+            fus.append(r)
+    # tablas de ancho completo (cruzan ambas columnas): absorben lo de la otra columna
+    if p.get("limite"):
+        for r in fus:
+            if r["tipo"] == "tabla" and r["col"] == "R" and r["x1"] > p["limite"] + 30:
+                for o in fus:
+                    if o is not r and o["col"] == "C" and o["y0"] >= r["y0"] - 2 and o["y1"] <= r["y1"] + 2:
+                        r["lin"] += o["lin"]
+                        o["_borrar"] = True
+                r["ancho"] = True
+                r["x1"] = max(r["x1"], max((l["x1"] for l in L if l["t"]), default=r["x1"]))
+                for i, l in enumerate(L):
+                    if l["t"] and l["col"] == "C" and l["y0"] >= r["y0"] - 1 and l["y1"] <= r["y1"] + 1 \
+                            and i not in r["lin"]:
+                        r["lin"].append(i)
+        fus = [r for r in fus if not r.get("_borrar")]
+    # cortar regiones que se tragaron el inicio de un artículo siguiente
+    for r in fus:
+        if r["tipo"] not in ("tabla", "figura") or len(r["lin"]) < 3:
+            continue
+        orden_r = sorted(r["lin"], key=lambda i: (L[i]["y0"], L[i]["x0"]))
+        for k in range(2, len(orden_r)):
+            l = L[orden_r[k]]
+            previo = L[orden_r[k - 1]]
+            if l["col"] == r["col"] and l["neg"] and "Italic" not in l["f"] and \
+                    (RE_ART_R.match(l["t"]) or RE_ART_C.match(l["t"])) and \
+                    re.match(r"^(C\s?)?\d+(\.\d+)+\.\s+\S", l["t"]) and l["y0"] - previo["y1"] > 6:
+                r["lin"] = orden_r[:k]
+                r["y1"] = previo["y1"] + 2
+                r["_cortada"] = True
+                break
+    # absorber líneas que caen dentro de regiones figura/tabla
+    for r in fus:
+        if r["tipo"] in ("figura", "tabla"):
+            for i, l in enumerate(L):
+                if (l["col"] == r["col"] or (r.get("ancho") and l["x0"] < r["x1"])) and l["t"] and i not in r["lin"] and \
+                        l["y0"] >= r["y0"] - 1 and l["y1"] <= r["y1"] + 1:
+                    r["lin"].append(i)
+    return fus
+
+
+def flujo(paginas, cols):
+    """Ítems en orden de lectura para las columnas dadas: líneas, regiones y saltos de página."""
+    items = []
+    for p in paginas:
+        for col in cols:
+            regs = [r for r in p["_regiones"] if r["col"] == col]
+            usadas = {i for r in p["_regiones"] for i in r["lin"]}
+            ent = []
+            for i, l in enumerate(p["lineas"]):
+                if l["col"] != col or i in usadas:
+                    continue
+                ent.append((l["y0"], 0, {"k": "lin", "pag": p["n"], **l}))
+            for r in regs:
+                ent.append((r["y0"], 1, {"k": "reg", "pag": p["n"], "id": r["id"], "tipo": r["tipo"]}))
+            ent.sort(key=lambda e: (e[0], e[1]))
+            items.append({"k": "pag", "pag": p["n"], "col": col})
+            items.extend(e[2] for e in ent)
+    return items
+
+
+def unir(a, b):
+    if not a:
+        return b
+    if a.endswith("-") and b[:1].islower() and len(a) > 1 and a[-2].isalpha():
+        return a[:-1] + b
+    return a + " " + b
+
+
+def parrafos(items, patron_art):
+    """Agrupa líneas en párrafos. Devuelve lista de dicts."""
+    out = []
+    actual = None
+    cerrado = True
+    previo_blanco = True
+    ult = None  # (página, y1) de la última línea con texto
+    for it in items:
+        if it["k"] == "pag":
+            if actual and re.search(r"[.:;]\s*$", actual["t"]):
+                cerrado = True
+            previo_blanco = cerrado
+            continue
+        if it["k"] == "reg":
+            out.append({"reg": it["id"], "tipo": it["tipo"], "pag": it["pag"]})
+            actual = None
+            cerrado = True
+            previo_blanco = True
+            continue
+        t = it["t"]
+        # "21.2...TÍTULO" / "C.21.2...TÍTULO": números con puntos de relleno
+        t = re.sub(r"^(C)?\.?(\d+(?:\.\d+)+)\.{2,}\s*",
+                   lambda m: ("C " if m.group(1) else "") + m.group(2) + ". ", t)
+        if not t:
+            cerrado = True
+            previo_blanco = True
+            ult = None
+            continue
+        # páginas sin líneas en blanco entre párrafos: un salto vertical claro equivale a una línea en blanco
+        if ult and ult[0] == it["pag"] and it["y0"] - ult[1] > 6:
+            cerrado = True
+            previo_blanco = True
+        ult = (it["pag"], it["y1"])
+        tras_titulo = bool(actual) and actual["negtodo"] and not cerrado
+        nuevo_art = bool(patron_art.match(t)) and it["neg"] and "Italic" not in it["f"] and (previo_blanco or tras_titulo)
+        nueva_lista = bool(RE_LISTA.match(t)) and (previo_blanco or (actual and re.search(r"[.:;]\s*$", actual["t"])))
+        if cerrado or actual is None or nuevo_art or nueva_lista:
+            actual = {"t": t, "pag": it["pag"], "neg": it["neg"], "negtodo": it["negtodo"],
+                      "prefneg": it["prefneg"], "f": it["f"], "inicio_art": nuevo_art,
+                      "x0": it["x0"]}
+            out.append(actual)
+            cerrado = False
+        else:
+            actual["t"] = unir(actual["t"], t)
+            # títulos que ocupan dos líneas
+            if actual["negtodo"] and it["negtodo"]:
+                actual["prefneg"] = unir(actual["prefneg"], it["prefneg"])
+            else:
+                actual["negtodo"] = False
+        previo_blanco = False
+    return out
+
+
+def num_tupla(s):
+    s = s.replace("I.", "")
+    return tuple(int(x) for x in s.split(".") if x.isdigit())
+
+
+def nodos(pars, prefijo_c):
+    """Convierte párrafos en nodos numerados. prefijo_c: True si es columna Comentario."""
+    patron = RE_ART_C if prefijo_c else RE_ART_R
+    res = []
+    actual = {"num": None, "titulo": None, "tipo": "intro", "bloques": [], "pag": None}
+    res.append(actual)
+    for p in pars:
+        if "reg" in p:
+            actual["bloques"].append(p)
+            continue
+        t = p["t"]
+        mcap = re.match(r"^CAP[ÍI]TULO\s+(\d+)\.?\s*(.*)$", t) if not prefijo_c else None
+        if mcap and p["neg"]:
+            actual = {"num": "cap" + mcap.group(1), "titulo": mcap.group(2).strip(), "tipo": "capitulo",
+                      "bloques": [], "pag": p["pag"]}
+            res.append(actual)
+            continue
+        m = patron.match(t) if p.get("inicio_art") else None
+        if m:
+            num = m.group(1)
+            resto = t[m.end():].strip()
+            es_titulo = p["negtodo"] and len(t) < 160 and not re.search(r"[.:]\s*$", resto or ".")
+            if not resto:
+                es_titulo = False
+            if es_titulo:
+                actual = {"num": num, "titulo": resto, "tipo": "titulo", "bloques": [], "pag": p["pag"]}
+            else:
+                actual = {"num": num, "titulo": None, "tipo": "articulo", "bloques": [], "pag": p["pag"]}
+                if resto:
+                    actual["bloques"].append({"t": resto, "pag": p["pag"]})
+            res.append(actual)
+            continue
+        actual["bloques"].append({"t": t, "pag": p["pag"], "negtodo": p["negtodo"]})
+    return res
+
+
+def main():
+    paginas = json.loads((TRABAJO / "extraccion.json").read_text(encoding="utf-8"))
+    ajustes_f = TRABAJO / "ajustes.json"
+    ajustes = json.loads(ajustes_f.read_text(encoding="utf-8")) if ajustes_f.exists() else {}
+    todas = []
+    for p in paginas:
+        if p["sec"] == "cuerpo" or (p["sec"] == "anexo1" and p["n"] >= 569):
+            regs = detectar_regiones(p)
+            for k, r in enumerate(regs):
+                r["id"] = f"p{p['n']:03d}{r['col']}{k + 1}"
+                r["pag"] = p["n"]
+                aj = ajustes.get(r["id"])
+                if aj:
+                    for k in ("x0", "y0", "x1", "y1", "tipo"):
+                        if k in aj:
+                            r[k] = aj[k]
+                    if any(k in aj for k in ("x0", "y0", "x1", "y1")):
+                        r["lin"] = [i for i, l in enumerate(p["lineas"])
+                                    if l["t"] and l["y0"] >= r["y0"] - 1 and l["y1"] <= r["y1"] + 1
+                                    and l["x0"] >= r["x0"] - 3 and l["x0"] < r["x1"]]
+                r["texto"] = "\n".join(p["lineas"][i]["t"] for i in sorted(r["lin"], key=lambda i: (p["lineas"][i]["y0"], p["lineas"][i]["x0"])))
+            regs = [r for r in regs if not ajustes.get(r["id"], {}).get("eliminar")]
+            p["_regiones"] = regs
+            todas.extend(regs)
+        else:
+            p["_regiones"] = []
+    (TRABAJO / "regiones.json").write_text(json.dumps(todas, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("regiones", Counter(r["tipo"] for r in todas))
+
+    cuerpo = [p for p in paginas if p["sec"] == "cuerpo"]
+    anexo = [p for p in paginas if p["sec"] == "anexo1" and p["n"] >= 569]
+    estructura = {
+        "R": nodos(parrafos(flujo(cuerpo, ["R"]), RE_ART_R), False),
+        "C": nodos(parrafos(flujo(cuerpo, ["C"]), RE_ART_C), True),
+        "anexo1": nodos(parrafos(flujo(anexo, ["U"]), re.compile(r"^(I\.\d+(?:\.\d+)*)\.?(?=\s|$)")), False),
+    }
+    for k, v in estructura.items():
+        print(k, "nodos", len(v), Counter(n["tipo"] for n in v))
+    (TRABAJO / "estructura.json").write_text(json.dumps(estructura, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

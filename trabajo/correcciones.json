@@ -1,0 +1,372 @@
+[
+ {
+  "archivo": "cap-07",
+  "contiene": "no debe exceder el valor de^s dado",
+  "buscar": "valor de^s dado",
+  "reemplazar": "valor de s dado"
+ },
+ {
+  "archivo": "cap-07",
+  "contiene": "al mayor entre d y ^{12}^d^b",
+  "buscar": "^{12}^d^b",
+  "reemplazar": "12d_b"
+ },
+ {
+  "archivo": "cap-09",
+  "contiene": "deben multiplicarse por (0,4 +^f^y 700^)·",
+  "buscar": "(0,4 +^f^y 700^)·",
+  "reemplazar": "$\\left(0{,}4 + \\dfrac{f_y}{700}\\right)$."
+ },
+ {
+  "archivo": "cap-09",
+  "contiene": "Total (^A^v^+^t s )",
+  "linea": "> $$ \\text{Total}\\left(\\frac{A_{v+t}}{s}\\right) = \\frac{A_v}{s} + 2\\,\\frac{A_t}{s} \\tag{C 9.5.4.3} $$"
+ },
+ {
+  "archivo": "cap-09",
+  "contiene": "0,062√f'_c^b^w (a)_{fyt}",
+  "linea": "(a) $0{,}062\\sqrt{f'_c}\\,\\dfrac{b_w}{f_{yt}}$"
+ },
+ {
+  "archivo": "cap-09",
+  "contiene": "(b) 0,35^b^w f_{yt}",
+  "linea": "(b) $0{,}35\\,\\dfrac{b_w}{f_{yt}}$"
+ },
+ {
+  "archivo": "cap-09",
+  "contiene": "0,42√f'c Acp At fyt",
+  "linea": "(a) $\\dfrac{0{,}42\\sqrt{f'_c}\\,A_{cp}}{f_y} - \\left(\\dfrac{A_t}{s}\\right) p_h\\,\\dfrac{f_{yt}}{f_y}$"
+ },
+ {
+  "archivo": "cap-09",
+  "contiene": "0,42√f'c Acp 0,175 bw fyt",
+  "linea": "(b) $\\dfrac{0{,}42\\sqrt{f'_c}\\,A_{cp}}{f_y} - \\left(\\dfrac{0{,}175\\,b_w}{f_{yt}}\\right) p_h\\,\\dfrac{f_{yt}}{f_y}$"
+ },
+ {
+  "archivo": "cap-10",
+  "contiene": "(a) 0,062√f'_c^b^w^s f_{yt}",
+  "linea": "(a) $0{,}062\\sqrt{f'_c}\\,\\dfrac{b_w s}{f_{yt}}$"
+ },
+ {
+  "archivo": "cap-10",
+  "contiene": "(b) 0,35^b^w^s f_{yt}",
+  "linea": "(b) $0{,}35\\,\\dfrac{b_w s}{f_{yt}}$"
+ },
+ {
+  "archivo": "cap-11",
+  "contiene": "A_{se,w} = A_s + (^P^u_{fy} )",
+  "linea": "> $$ A_{se,w} = A_s + \\left(\\frac{P_u}{f_y}\\right)\\left(\\frac{h/2}{d}\\right) $$"
+ },
+ {
+  "archivo": "cap-14",
+  "contiene": "v =^{V Q} I b",
+  "linea": "> $$ v = \\frac{V\\,Q}{I\\,b} $$"
+ },
+ {
+  "archivo": "cap-15",
+  "contiene": "^{[*]} λ debe ser 0,75",
+  "buscar": "^{[*]}",
+  "reemplazar": "⁽*⁾"
+ },
+ {
+  "archivo": "cap-16",
+  "contiene": "bw s (a) 0,062√f'_{cfy}",
+  "linea": "(a) $0{,}062\\sqrt{f'_c}\\,\\dfrac{b_w s}{f_y}$"
+ },
+ {
+  "archivo": "cap-16",
+  "contiene": "(b) 0,35^b^w^s f_y",
+  "linea": "(b) $0{,}35\\,\\dfrac{b_w s}{f_y}$"
+ },
+ {
+  "archivo": "cap-16",
+  "contiene": "(a) (0,2 - 0,07^a^v _d )",
+  "linea": "(a) $\\left(0{,}2 - 0{,}07\\,\\dfrac{a_v}{d}\\right) f'_c\\,b_w d$"
+ },
+ {
+  "archivo": "cap-16",
+  "contiene": "(b) (5,5 - 1,9^a^v _d )",
+  "linea": "(b) $\\left(5{,}5 - 1{,}9\\,\\dfrac{a_v}{d}\\right) b_w d$"
+ },
+ {
+  "archivo": "cap-17",
+  "contiene": "de tornillo o de sobreperforación en su base, ^Npn",
+  "buscar": "**17.6.3.** Resistencia al arrancamiento",
+  "reemplazar": "### 17.6.3. Resistencia al arrancamiento"
+ },
+ {
+  "archivo": "cap-17",
+  "contiene": "de tornillo o de sobreperforación en su base, ^Npn",
+  "buscar": ", ^Npn",
+  "reemplazar": ", N_{pn}"
+ },
+ {
+  "archivo": "cap-17",
+  "contiene": "V_{cp} ^o^Vcpg",
+  "buscar": "V_{cp} ^o^Vcpg",
+  "reemplazar": "V_{cp} o V_{cpg}"
+ },
+ {
+  "archivo": "cap-17",
+  "contiene": "0,2 (a) V_b = (0,6 (^ℓ^e",
+  "linea": null
+ },
+ {
+  "archivo": "cap-17",
+  "contiene": "se ha expresado como: ς ς (^Nua",
+  "buscar": "se ha expresado como: ς ς (^Nua + (^Vua ) ) ≤ 1,0 N_n V_n",
+  "reemplazar": "se ha expresado como: $\\left(\\dfrac{N_{ua}}{N_n}\\right)^{\\varsigma} + \\left(\\dfrac{V_{ua}}{V_n}\\right)^{\\varsigma} \\le 1{,}0$"
+ },
+ {
+  "archivo": "cap-08",
+  "contiene": "(c_1+d) d^3 = d (c_1+d)^3",
+  "linea": "> $$ J_c = \\frac{d\\,(c_1+d)^3}{6} + \\frac{(c_1+d)\\,d^3}{6} + \\frac{d\\,(c_2+d)(c_1+d)^2}{2} $$"
+ },
+ {
+  "archivo": "cap-19",
+  "contiene": "E_c = w_c^{1,5}0,043√f'_c",
+  "linea": "$$ E_c = w_c^{1{,}5}\\,0{,}043\\sqrt{f'_c} \\quad \\text{(en MPa)} \\tag{19.2.2.1.a} $$"
+ },
+ {
+  "archivo": "cap-19",
+  "contiene": "E_c = 4700√f'_c (en MPa)",
+  "linea": "$$ E_c = 4700\\sqrt{f'_c} \\quad \\text{(en MPa)} \\tag{19.2.2.1.b} $$"
+ },
+ {
+  "archivo": "cap-20",
+  "contiene": "f_{pu} f_y +^d [ρ_p (ρ - ρ')]",
+  "linea": "$$ \\left[\\rho_p\\,\\frac{f_{pu}}{f'_c} + \\frac{d}{d_p}\\,\\frac{f_y}{f'_c}\\,(\\rho - \\rho')\\right] $$"
+ },
+ {
+  "archivo": "cap-22",
+  "contiene": "**22.5.1.11.** Si^V^{u,x}",
+  "buscar": "Si^V^{u,x} _{φVn,x} > 0,5 y^V^{u,y}_{φVn,y} > 0,5",
+  "reemplazar": "Si $V_{u,x}/(\\phi V_{n,x}) > 0{,}5$ y $V_{u,y}/(\\phi V_{n,y}) > 0{,}5$"
+ },
+ {
+  "archivo": "cap-22",
+  "contiene": "= d_p (ℓ - 2 x) V_u d_p x (ℓ - x) (C 22.5.6.2)",
+  "linea": "> $$ \\frac{V_u\\,d_p}{M_u} = \\frac{d_p\\,(\\ell - 2x)}{x\\,(\\ell - x)} \\tag{C 22.5.6.2} $$"
+ },
+ {
+  "archivo": "cap-22",
+  "contiene": "V =^V^i^M^{cre} (C 22.5.6.3.1a)",
+  "linea": "> $$ V = \\frac{V_i\\,M_{cre}}{M_{max}} \\tag{C 22.5.6.3.1a} $$"
+ },
+ {
+  "archivo": "cap-22",
+  "contiene": "V = V − V (C 22.5.6.3.1b) i u d",
+  "linea": "> $$ V_i = V_u - V_d \\tag{C 22.5.6.3.1b} $$"
+ },
+ {
+  "archivo": "cap-22",
+  "contiene": "M = M − M (C 22.5.6.3.1c) max u d",
+  "linea": "> $$ M_{max} = M_u - M_d \\tag{C 22.5.6.3.1c} $$"
+ },
+ {
+  "archivo": "cap-22",
+  "contiene": "+^V^u^M^{ct} (C 22.5.6.3.1d)",
+  "linea": "> $$ V_{ci} = 0{,}05\\lambda\\sqrt{f'_c}\\,b_w d + \\frac{V_u\\,M_{ct}}{M_u} \\tag{C 22.5.6.3.1d} $$"
+ },
+ {
+  "archivo": "cap-22",
+  "contiene": "M_{ct} = (I/y_t)(0,5λ√f'_c + f_{pe}) (C 22.5.6.3.1e)",
+  "linea": "> $$ M_{ct} = (I/y_t)\\left(0{,}5\\lambda\\sqrt{f'_c} + f_{pe}\\right) \\tag{C 22.5.6.3.1e} $$"
+ },
+ {
+  "archivo": "cap-22",
+  "contiene": "A_v (V_u - φ V_c) (C 22.5.8.5)",
+  "linea": "> $$ \\frac{A_v}{s} = \\frac{(V_u - \\phi V_c)}{\\phi f_{yt}\\,d} \\tag{C 22.5.8.5} $$"
+ },
+ {
+  "archivo": "cap-22",
+  "contiene": "(b) v_c = 0,083 (1,5 +^α^s^d_{bo} )",
+  "linea": null
+ },
+ {
+  "archivo": "cap-22",
+  "contiene": "(^V^u b_w d) + (^T^u^p^h_2) 1,7 A_{oh}",
+  "linea": null
+ },
+ {
+  "archivo": "cap-22",
+  "contiene": "A_{vf} =^V^u φ f_y μ (C 22.9.4.2)",
+  "linea": "> $$ A_{vf} = \\frac{V_u}{\\phi f_y\\,\\mu} \\tag{C 22.9.4.2} $$"
+ },
+ {
+  "archivo": "cap-25",
+  "contiene": "(a) (^{0,24}^f^y^ψ^e^ψ^s^ψ^{cc}^ψ^r )",
+  "linea": "(a) $\\left(\\dfrac{0{,}24 f_y\\,\\psi_e\\,\\psi_s\\,\\psi_{cc}\\,\\psi_r}{\\lambda\\sqrt{f'_c}}\\right) d_b$"
+ },
+ {
+  "archivo": "cap-25",
+  "contiene": "f_y - 240 a) ( ) f_y",
+  "linea": "a) $\\left(\\dfrac{f_y - 240}{f_y}\\right)$"
+ },
+ {
+  "archivo": "cap-25",
+  "contiene": "b) (^5^d^b s^)",
+  "linea": "b) $\\left(\\dfrac{5d_b}{s}\\right)$"
+ },
+ {
+  "archivo": "cap-25",
+  "contiene": "T_{burst} = 0,25 Σ P_{pu}_(1-^h^{anc}",
+  "linea": "> $$ T_{burst} = 0{,}25\\,\\Sigma P_{pu}\\left(1 - \\frac{h_{anc}}{h}\\right) \\tag{C 25.9.4.3.1a} $$"
+ },
+ {
+  "archivo": "cap-25",
+  "contiene": "d_{burst} = 0,5 (h - 2 e_{anc}) (C 25.9.4.3.1b)",
+  "linea": "> $$ d_{burst} = 0{,}5\\,(h - 2e_{anc}) \\tag{C 25.9.4.3.1b} $$"
+ },
+ {
+  "archivo": "cap-09",
+  "contiene": "mayor ^{que} 0,29^√^{f'}^c^b^w^d",
+  "buscar": "mayor ^{que} 0,29^√^{f'}^c^b^w^d",
+  "reemplazar": "mayor que $0{,}29\\sqrt{f'_c}\\,b_w d$"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "A_{st} área total de la armadura longitudinal no tesa, incluyendo las barras, alambres o",
+  "linea": "A_{st} área total de la armadura longitudinal no tesa, incluyendo las barras, alambres o perfiles de acero, y excluyendo la armadura pretensada, en mm^2"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "perfiles de acero, y excluyendo la armadura pretensada, en mm^2",
+  "linea": null,
+  "exacta": true
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "I_g momento de inercia de la sección total o bruta del elemento de hormigón, con",
+  "linea": "I_g momento de inercia de la sección total o bruta del elemento de hormigón, con respecto al eje baricéntrico, sin considerar la armadura, en mm^4"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "respecto al eje baricéntrico, sin considerar la armadura, en mm^4",
+  "linea": null,
+  "exacta": true
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "φ_p factor de reducción de resistencia para el momento en un elemento pretesado en la",
+  "linea": "φ_p factor de reducción de resistencia para el momento en un elemento pretesado en la sección transversal, más cercana al extremo del elemento, donde todos los cordones están totalmente anclados"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "sección transversal, más cercana al extremo del elemento, donde todos los cordones están totalmente anclados",
+  "linea": null,
+  "exacta": true
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "humedad y asentamientos diferenciales o sus combinaciones",
+  "linea": null,
+  "exacta": true
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "T solicitaciones de coacción y efectos provenientes",
+  "buscar": "contracción, cambios de",
+  "reemplazar": "contracción, cambios de humedad y asentamientos diferenciales o sus combinaciones"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "raíz cuadrada de la resistencia especificada √f'_c a la",
+  "linea": "√f'_c raíz cuadrada de la resistencia especificada a la compresión del hormigón, en MPa"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "raíz cuadrada de la resistencia especificada √f'_{ci} a la",
+  "linea": "√f'_{ci} raíz cuadrada de la resistencia especificada a la compresión del hormigón en el momento de aplicar el tesado inicial, en MPa"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "INPRES-CIRSOC 103-2018 Reglamento Argentino \"Construcciones en General\".",
+  "exacta": true,
+  "linea": "INPRES-CIRSOC 103-2018 Reglamento Argentino para Construcciones Sismorresistentes. Parte I: \"Construcciones en General\"."
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "INPRES-CIRSOC 103-2021 Reglamento Argentino \"Construcciones de Hormigón\".",
+  "exacta": true,
+  "linea": "INPRES-CIRSOC 103-2021 Reglamento Argentino para Construcciones Sismorresistentes. Parte II: \"Construcciones de Hormigón\"."
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "INPRES-CIRSOC 103-2018 Reglamento Argentino \"Construcciones de Mampostería”.",
+  "exacta": true,
+  "linea": "INPRES-CIRSOC 103-2018 Reglamento Argentino para Construcciones Sismorresistentes. Parte III: \"Construcciones de Mampostería\"."
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "INPRES-CIRSOC 103-2005 Reglamento Argentino \"Construcciones de Acero \".",
+  "exacta": true,
+  "linea": "INPRES-CIRSOC 103-2005 Reglamento Argentino para Construcciones Sismorresistentes. Parte IV: \"Construcciones de Acero\"."
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "normas de aplicación. para Construcciones Sismorresistentes. Parte I:",
+  "buscar": " para Construcciones Sismorresistentes. Parte I:",
+  "reemplazar": ""
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "> para Construcciones Sismorresistentes. Parte II:",
+  "exacta": true,
+  "linea": null
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "> para Construcciones Sismorresistentes. Parte III:",
+  "exacta": true,
+  "linea": null
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "> para Construcciones Sismorresistentes, Parte IV:",
+  "exacta": true,
+  "linea": null
+ },
+ {
+  "archivo": "cap-08",
+  "contiene": "Distancia a cada lado de la columna o",
+  "exacta": true,
+  "linea": null
+ },
+ {
+  "archivo": "cap-08",
+  "contiene": "γ_f para losas de dos direcciones no pretensadas",
+  "exacta": true,
+  "linea": null
+ },
+ {
+  "archivo": "cap-09",
+  "contiene": "Tipo de viga A_{v,min} / s",
+  "exacta": true,
+  "linea": null
+ },
+ {
+  "archivo": "cap-11",
+  "contiene": "M_a Δ_s",
+  "exacta": true,
+  "linea": null
+ },
+ {
+  "archivo": "cap-22",
+  "contiene": "f'c, MPa β1",
+  "exacta": true,
+  "linea": null
+ },
+ {
+  "archivo": "cap-22",
+  "contiene": "Tipo de elemento T_{th}",
+  "exacta": true,
+  "linea": null
+ },
+ {
+  "archivo": "cap-23",
+  "contiene": "Configuración de la zona nodal β_n",
+  "exacta": true,
+  "linea": null
+ }
+]
