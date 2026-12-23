@@ -43,7 +43,14 @@ class Norma:
         self.re_art_r = re.compile(num["articulo"])
         self.re_art_c = re.compile(num["articulo_comentario"])
         self.re_ecuacion = re.compile(r"\((" + num["ecuacion"] + r")\)\s*$")
-        self.re_titulo_figura = re.compile(r"^(Tabla|Figura)\s+" + num["titulo_figura"])
+        # opcional: ecuaciones numeradas sin paréntesis ("C 1.5-1")
+        sin_par = num.get("ecuacion_sin_parentesis")
+        self.re_ecuacion_sin = re.compile(r"\s(" + sin_par + r")\s*$") if sin_par else None
+        # si antes del número dice esto, el renglón cita la ecuación y no la define
+        self.re_cita_ecuacion = re.compile(num.get("cita_ecuacion", r"(ecuaci[oó]n|art[ií]culo|Ec\.)\s*$"), re.I)
+        self.re_capitulo = re.compile(num.get("capitulo", r"^CAP[ÍI]TULO\s+(\d+)\.?\s*(.*)$"))
+        self.re_parte = re.compile(num["parte"]) if num.get("parte") else None  # "PARTE 1: ..." dentro de un capítulo
+        self.re_titulo_figura = re.compile(r"^(Tabla|Figura)\s+" + num["titulo_figura"] + num.get("tras_titulo_figura", ""))
         self.nombre_figura = num["nombre_figura"]
 
     def complementos(self):
@@ -56,10 +63,24 @@ class Norma:
                 return s
         return {"nombre": "?", "tipo": "omitir"}
 
+    def numero_ecuacion(self, t):
+        """(número, texto anterior) si el renglón termina con un número de ecuación; None si no."""
+        m = self.re_ecuacion.search(t) or (self.re_ecuacion_sin and self.re_ecuacion_sin.search(t))
+        return (m.group(1), t[: m.start()]) if m else None
+
+    def lamina(self, pagina):
+        """Datos de la lámina si la página es una sola figura o tabla con sus notas (`laminas` en norma.yaml)."""
+        return next((x for x in self.cfg.get("laminas", []) if x["desde"] <= pagina <= x["hasta"]), None)
+
     def con_contenido(self, pagina):
         """La sección de la página si hay que procesarla; None si se omite."""
         s = self.seccion_de(pagina)
         return s if s["tipo"] != "omitir" and pagina >= s.get("contenido_desde", s["desde"]) else None
+
+
+def clave_numero(num):
+    """Clave para ordenar numeraciones con letras: 2.10 va después de 2.9, y B.1 después de los capítulos."""
+    return tuple((0, int(x)) if x.isdigit() else (1, x) for x in re.findall(r"\d+|[A-Z]", num))
 
 
 def catalogo():

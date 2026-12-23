@@ -1,0 +1,125 @@
+# Datos y reglas propias del CIRSOC 102-25. El código común está en pipeline/.
+id: cirsoc-102-25
+cita: CIRSOC 102-25
+edicion: julio 2025
+
+# Páginas del PDF, desde 1, ambas inclusive.
+# tipo: cuerpo (dos columnas, Reglamento y Comentario) | anexo (una columna) | omitir
+secciones:
+  - {nombre: preliminares, tipo: omitir, desde: 1, hasta: 12}
+  - {nombre: indice, tipo: omitir, desde: 13, hasta: 18}
+  - {nombre: cuerpo, tipo: cuerpo, desde: 19, hasta: 236}
+  - {nombre: caratula-apendices, tipo: omitir, desde: 237, hasta: 238}
+  - {nombre: apendices, tipo: cuerpo, desde: 239, hasta: 262}
+  - {nombre: caratula-anexos, tipo: omitir, desde: 263, hasta: 264}
+  - nombre: anexo1
+    tipo: anexo
+    desde: 265
+    hasta: 274
+    articulo: '^(I\.\d+(?:\.\d+)*)\.?(?=\s|$)'
+    prefijo_capitulo: I.
+    archivo: anexo-I-coeficientes-de-fuerza.md
+    titulo: Anexo I. Coeficientes de fuerza para estructuras o elementos estructurales con sección transversal uniforme
+    encabezado: '*Parte del Reglamento CIRSOC 102-25 (julio 2025). Páginas del PDF original: 265–274.*'
+    indice:
+      nombre: Anexo I
+      titulo: Coeficientes de fuerza para estructuras o elementos estructurales con sección transversal uniforme
+      resumen: Coeficientes de fuerza C_f, C_fx y C_fy de prismas, perfiles estructurales, tirantes, cables y tuberías; corrección por esbeltez.
+  - nombre: referencia-cruzada
+    tipo: anexo
+    desde: 275
+    hasta: 276
+    articulo: '^(?!)'
+    prefijo_capitulo: ''
+    archivo: referencia-cruzada-2005-2025.md
+    titulo: Referencia cruzada de prescripciones de CIRSOC 102-2005 a CIRSOC 102-2025
+    encabezado: '*Parte del Reglamento CIRSOC 102-25 (julio 2025). Páginas del PDF original: 275–276.*'
+    indice:
+      nombre: Tabla
+      titulo: Referencia cruzada de prescripciones de CIRSOC 102-2005 a CIRSOC 102-2025
+      resumen: En qué artículo, figura o tabla de 2025 está cada prescripción de la edición 2005.
+  - {nombre: glosario, tipo: omitir, desde: 277, hasta: 280}
+  - {nombre: bibliografia, tipo: omitir, desde: 281, hasta: 291}
+  - {nombre: contratapa, tipo: omitir, desde: 292, hasta: 292}
+
+# Expresiones regulares de la numeración
+numeracion:
+  capitulo: '^(?:CAPÍTULO|APÉNDICE)\s+([1-9A-C])\b[\s.-]*(.*)$'
+  parte: '^PARTE\s+(\d+)\s*:\s*(.*)$'                        # agrupa artículos dentro de los capítulos 2 y 5
+  articulo: '^((?:[ABCI]|\d+)(?:\.\d+)+)\.?(?=\s|$)'
+  articulo_comentario: '^C\s?((?:[ABC]|\d+)(?:\.\d+)+)\.?(?=\s|$)'
+  ecuacion: '(?:C\s?)?(?:A?[ABC]\.)?\d+(?:\.\d+)*-\d+[a-z]?|I\.\d+'   # entre paréntesis
+  ecuacion_sin_parentesis: 'C\s?\d+(?:\.\d+)*-\d+(?:\.\d+|[a-z])?'     # las del Comentario
+  cita_ecuacion: '(ecuaci[oó]n|expresi[oó]n|expresiones|art[ií]culo|figuras?|tablas?|Ec\.|(?-i:\b[yoóa])|,)\s*$'  # antes del número: es una cita
+  titulo_figura: '(?:C\s?)?(?:A?[ABC]\.|I\.)?\d+(?:\.\d+)*(?:-\d+)?[A-G]?'
+  tras_titulo_figura: '(?:\s?\([a-z]\))?(?:\s*\([Cc]ont\.\))?\.\s+\S'   # sin esto es una cita que empieza renglón
+  citas:                                                                # cómo se cita cada cosa, para verificar.py
+    articulo: '(?:C\s?)?(?:[ABCI]\.)?\d+(?:\.\d+)*(?![\d-])'
+    figura: '(?:C\s?)?(?:A?[ABC]\.)?\d+(?:\.\d+)*-\d+(?:[A-G]\b)?|I\.\d[AB]?'
+    ecuacion: '(?:C\s?)?(?:A?[ABC]\.)?\d+(?:\.\d+)*-\d+(?:[a-z]\b)?|I\.\d'
+    capitulo: '(?:\d+|[ABC])'
+  siglas: [SPRFV, C&R]                                                  # en los títulos en mayúsculas
+  nombre_figura: '(?:C\s?)?(?:A?[ABC]\.|I\.)?\d+(?:\.\d+)*(?:-\d+)?[A-G]?'
+
+# Páginas ocupadas por una sola figura o tabla con su notación y sus notas: se transcriben enteras.
+# columna C: es del Comentario
+laminas:
+  - {desde: 104, hasta: 111}
+  - {desde: 112, hasta: 112, columna: C}
+  - {desde: 113, hasta: 114}
+  - {desde: 139, hasta: 152}
+  - {desde: 184, hasta: 216}
+  - {desde: 217, hasta: 221, tipo: tabla}
+  - {desde: 222, hasta: 226, columna: C}
+  - {desde: 247, hasta: 247, columna: C}
+  - {desde: 258, hasta: 259}
+  - {desde: 260, hasta: 262, columna: C}
+  - {desde: 266, hasta: 268, tipo: tabla}
+  - {desde: 270, hasta: 276, tipo: tabla}
+
+maqueta:
+  margen_sup: 46.0             # encabezado REGLAMENTO / COMENTARIO
+  margen_inf: 780.0            # pie de página
+  comentario_a_limite: 127.3   # del centro del rótulo COMENTARIO a la división de columnas
+  tablas_sin_titulo_desde: 999
+  ancho_columna: 241           # columnas justificadas con sangría francesa: separa ítems sin renglón en blanco
+
+notacion:
+  capitulo: 1
+  desde: "## 1.3. Simbología\n\nLos siguientes símbolos se aplican en el presente Reglamento."
+  hasta: '## 1.4. Generalidades'
+  comentario: '**Comentario C 1.3.** Simbología. En estos Comentarios se utilizan los siguientes símbolos y notaciones adicionales.'
+  titulo: Notación — CIRSOC 102-25 (artículo 1.3)
+  encabezado: >-
+    *Símbolos tal como los define el artículo 1.3 del Reglamento. Los subíndices se escriben con `_` (p. ej.
+    `K_{zt}`, `(GC_{pi})`). Unidades SI (m, m/s, N, N/m²). Los artículos que usan otros símbolos los definen allí mismo.
+    Fuente: capitulos/cap-01-cargas-de-viento-requisitos-generales.md.*
+definiciones:
+  capitulo: 1
+  desde: '## 1.2. Definiciones'
+  hasta: '## 1.3. Simbología'
+  titulo: Definiciones — CIRSOC 102-25 (artículo 1.2)
+  encabezado: >-
+    *Términos definidos en el artículo 1.2. Fuente: capitulos/cap-01-cargas-de-viento-requisitos-generales.md. Los
+    bloques citados son Comentario (no vinculante).*
+
+indice:
+  encabezado:
+    - >-
+      Reglamento Argentino de Acción del Viento sobre las Construcciones, edición julio 2025. Cada capítulo está en
+      `capitulos/`. Buscar primero aquí el capítulo y el artículo; luego abrir solo el archivo necesario.
+    - >-
+      Archivos de apoyo: `notacion.md` (símbolos, art. 1.3), `definiciones.md` (términos, art. 1.2), `fuente.md`
+      (datos de la edición).
+
+# Contenido de cada capítulo, para INDICE.md
+resumenes:
+  1: 'Parámetros comunes a todos los procedimientos: mapas de velocidad básica V por categoría de riesgo y tabla de ciudades, direccionalidad K_d, exposición B/C/D, factor topográfico K_zt, factor de efecto de ráfaga G y G_f, clasificación de cerramiento, presión interna (GC_pi), altitud K_e, K_z y presión dinámica q_z, categorías de riesgo.'
+  2: 'SPRFV de edificios, procedimiento direccional: coeficientes C_p de paredes y cubiertas, edificios abiertos (C_N), cúpulas y cubiertas abovedadas, voladizos, parapetos, casos de carga con torsión, carga mínima. Parte 2: procedimiento simplificado para diafragma simple con h ≤ 10 m.'
+  3: 'Procedimiento envolvente: no contemplado en el cuerpo del Reglamento; remite al Apéndice C.'
+  4: 'SPRFV de otras estructuras y accesorios: carteles y paredes libres, chimeneas, tanques, torres y estructuras reticuladas (C_f), equipos sobre techos, silos, paneles solares en techos y sobre el terreno.'
+  5: 'Componentes y revestimientos (C&R): coeficientes (GC_p) por zona y área efectiva para paredes y cubiertas, edificios de más de 20 m, edificios abiertos, parapetos, voladizos, aleros, silos, solados y procedimiento simplificado con presiones tabuladas.'
+  6: 'Túnel de viento: cuándo corresponde, condiciones de ensayo, respuesta dinámica, límites de reducción de las cargas, revisión por pares.'
+  A: En blanco para futuras previsiones.
+  B: 'Combinaciones de carga con viento para resistencia (1,0W) y servicio (W_a); límites orientativos de flechas y distorsiones y mapa de velocidades de servicio (Comentario).'
+  C: 'Procedimiento envolvente para el SPRFV de edificios de baja altura: coeficientes (GC_pf), casos de carga básicos y torsionales, parapetos.'

@@ -31,8 +31,8 @@ def notacion(N):
             if l:
                 (com if es_com else reg).append(l)
             continue
-        m = re.match(r"(\S+(?: / \S+)?)\s+(.*)", l)
-        if m and not l.startswith("*") and not l.startswith("!"):
+        m = re.match(r"((?:[^\s,]+_[^\s,]+, )+[^\s,]+_[^\s,]+|\S+(?: / \S+)?)\s+(.*)", l)  # también «K_1, K_2, K_3 multiplicadores…»
+        if m and not l.startswith(("*", "!", "Nota ")):
             item = f"- **{m.group(1)}** — {m.group(2)}"
         else:
             item = l
@@ -76,7 +76,8 @@ def indice(N):
         out.append(f"| {i['nombre']} | {i['titulo']} | `capitulos/{a['archivo']}` | {i['resumen']} |")
     out += ["", "## Secciones por capítulo", ""]
     for c in ind["capitulos"]:
-        out += [f"### Capítulo {c['num']}. {c['titulo']} — `capitulos/{c['archivo']}`", ""]
+        rotulo = "Capítulo" if isinstance(c["num"], int) else "Apéndice"
+        out += [f"### {rotulo} {c['num']}. {c['titulo']}".rstrip(". ") + f" — `capitulos/{c['archivo']}`", ""]
         out += [f"- {num}. {tit}" for num, tit in c["secciones"]]
         out.append("")
     for a in N.anexos:

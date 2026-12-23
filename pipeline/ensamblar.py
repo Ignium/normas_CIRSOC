@@ -13,7 +13,7 @@ from collections import defaultdict
 import pymupdf
 
 import huellas
-from comun import norma_de_argumentos
+from comun import clave_numero, norma_de_argumentos
 
 RE_SEP = re.compile(r"^===\s*(p\d{3}[RCU]\d+)\s*$", re.M)
 
@@ -33,6 +33,8 @@ def cargar_transcripciones(N):
 
 def limpiar(t):
     t = t.replace("­", "")
+    t = re.sub(r"_(\w)_([\u0300-\u036f])", r"_\1\2", t)      # V̅_z_̅ -> V̅_z̅
+    t = re.sub(r"\^\(\^(\w)\^\)", r"^{(\1)}", t)          # K_{10}^(^1^) -> K_{10}^{(1)}
     for _ in range(3):
         t = re.sub(r"([_^])\{([^{}]*)\}\1\{([^{}]*)\}", r"\1{\2\3}", t)
         t = re.sub(r"_([\w,'])_\{([^{}]*)\}", r"_{\1\2}", t)
@@ -55,15 +57,22 @@ def slug(s):
     return s[:50].rstrip("-")
 
 
-def num_tupla(s):
-    return tuple(int(x) for x in re.findall(r"\d+", s))
+SIGLAS_NORMA = []  # numeracion.siglas de la norma en curso
 
 
 def titulo_bonito(t):
     """'LÍMITES DE LA ARMADURA' -> 'Límites de la armadura' (solo si está todo en mayúsculas)."""
     t = t.strip().rstrip(".")
-    if t.upper() == t and any(c.isalpha() for c in t):
-        t = t.capitalize()
+    # «ALTURA MENOR QUE 10 m»: las unidades y los símbolos junto a un signo no cuentan como minúsculas
+    simbolo = r"\b[A-Za-z]\b(?=\s*[≤<>=/])|(?<=\d )(?:m|mm)\b" if SIGLAS_NORMA else r"(?!)"
+    sin = re.sub(simbolo, "", t)
+    if sin.upper() == sin and any(c.isalpha() for c in sin):
+        guardados = re.findall(simbolo, t)
+        t = re.sub(simbolo, "\0", t).capitalize()
+        for s in guardados:
+            t = t.replace("\0", s, 1)
+        for sig in SIGLAS_NORMA:
+            t = re.sub(rf"\b{re.escape(sig.lower())}\b", sig, t)
         # siglas y nombres propios frecuentes
         for sig in ("ACI", "IRAM", "CIRSOC", "INPRES", "ASTM", "AWS", "ASCE", "INTI", "IAS", "SEI", "PCI",
                     "EPS", "JPC", "RCP", "ICI", "SMAW", "GMAW", "FCAW"):
@@ -80,6 +89,7 @@ class Ensamblador:
         self.est = json.loads((N.trabajo / "estructura.json").read_text(encoding="utf-8"))
         self.regs = {r["id"]: r for r in json.loads((N.trabajo / "regiones.json").read_text(encoding="utf-8"))}
         self.trans = cargar_transcripciones(N)
+        SIGLAS_NORMA[:] = N.cfg["numeracion"].get("siglas", [])
         self.pendientes = []
         self.doc = pymupdf.open(N.pdf)
         self.figuras_guardadas = set()
@@ -128,15 +138,15 @@ class Ensamblador:
 
     def ecuacion_simple(self, texto):
         t = limpiar(" ".join(texto.splitlines()))
-        m = self.N.re_ecuacion.search(t)
-        if not m:
+        hallado = self.N.numero_ecuacion(t)
+        if not hallado:
             return f"$$ {t} $$"
-        eq = t[: m.start()].strip()
+        numero, eq = hallado[0], hallado[1].strip()
         etiqueta = ""
         ml = re.match(r"^(\([a-z]{1,2}\)|[a-z]\))\s*(.*)$", eq)
         if ml:
             etiqueta, eq = ml.group(1) + " ", ml.group(2)
-        return f"{etiqueta}$$ {eq} \\tag{{{m.group(1)}}} $$"
+        return f"{etiqueta}$$ {eq} \\tag{{{numero}}} $$"
 
     # ---------- bloques ----------
     def bloques_md(self, bloques, prefijo=""):
@@ -160,8 +170,9 @@ class Ensamblador:
         actual = None
         for n in R:
             if n["tipo"] == "capitulo":
-                actual = {"num": int(n["num"][3:]), "titulo": n["titulo"], "nodos": [], "intro": n["bloques"],
-                          "pag": n["pag"]}
+                num = n["num"][3:]
+                actual = {"num": int(num) if num.isdigit() else num, "titulo": n["titulo"], "nodos": [],
+                          "intro": n["bloques"], "pag": n["pag"], "laminas": n.get("laminas", [])}
                 caps.append(actual)
             elif n["tipo"] == "intro":
                 continue
@@ -171,6 +182,8 @@ class Ensamblador:
         com = defaultdict(list)
         ultimo = None
         for n in C:
+            if n["tipo"] == "parte":
+                n["num"] = f"parte@{n['pag']}"
             if n["num"] is None:
                 if ultimo:
                     ultimo["bloques"].extend(n["bloques"])
@@ -178,15 +191,18 @@ class Ensamblador:
             com[n["num"]].append(n)
             ultimo = n
         for cap in caps:
-            nums_r = [n["num"] for n in cap["nodos"]]
+            nums_r = [n["num"] for n in cap["nodos"] if n["num"]]
             asignados = defaultdict(list)
-            propios = [k for k in com if num_tupla(k)[:1] == (cap["num"],)]
-            for k in sorted(propios, key=num_tupla):
+            for n in cap["nodos"]:
+                if n["tipo"] == "parte" and com.get(f"parte@{n['pag']}"):
+                    asignados[f"parte@{n['pag']}"] = com[f"parte@{n['pag']}"]
+            propios = [k for k in com if not k.startswith("parte@") and clave_numero(k)[:1] == clave_numero(str(cap["num"]))]
+            for k in sorted(propios, key=clave_numero):
                 if k in nums_r:
                     asignados[k].extend(com[k])
                 else:
-                    previos = [x for x in nums_r if num_tupla(x) <= num_tupla(k)]
-                    destino = max(previos, key=num_tupla) if previos else (nums_r[0] if nums_r else None)
+                    previos = [x for x in nums_r if clave_numero(x) <= clave_numero(k)]
+                    destino = max(previos, key=clave_numero) if previos else (nums_r[0] if nums_r else None)
                     if destino:
                         asignados[destino].extend(com[k])
             cap["comentarios"] = asignados
@@ -194,6 +210,12 @@ class Ensamblador:
 
     def nodo_md(self, n, comentarios):
         num = n["num"]
+        if n["tipo"] == "parte":
+            out = [f"## Parte {n['parte']}. {titulo_bonito(n['titulo'])}"] + self.bloques_md(n["bloques"])
+            cuerpo = [b for c in comentarios for b in self.bloques_md(c["bloques"], prefijo="> ")]
+            if cuerpo:
+                out.append("\n>\n".join([f"> **Comentario (Parte {n['parte']}).**"] + cuerpo))
+            return "\n\n".join(out)
         prof = num.count(".") + 1
         out = []
         if n["tipo"] == "titulo":
@@ -228,19 +250,26 @@ class Ensamblador:
         (SALIDA / "capitulos").mkdir(parents=True, exist_ok=True)
         indice = []
         for cap in caps:
-            nombre = f"cap-{cap['num']:02d}-{slug(titulo_bonito(cap['titulo']))}.md"
-            pags = [n["pag"] for n in cap["nodos"] if n.get("pag")]
-            partes = [f"# Capítulo {cap['num']}. {titulo_bonito(cap['titulo'])}",
+            es_cap = isinstance(cap["num"], int)
+            nombre = f"cap-{cap['num']:02d}" if es_cap else f"apendice-{cap['num']}"
+            nombre = f"{nombre}-{slug(titulo_bonito(cap['titulo']))}".rstrip("-") + ".md"
+            rotulo = f"{'Capítulo' if es_cap else 'Apéndice'} {cap['num']}. {titulo_bonito(cap['titulo'])}".strip()
+            pags = [n["pag"] for n in cap["nodos"] if n.get("pag")] + [self.regs[r]["pag"] for r in cap["laminas"]]
+            partes = [f"# {rotulo}",
                       f"*Reglamento {self.N.cita} ({self.N.edicion}). Texto del Reglamento (vinculante) seguido, "
                       f"en bloques citados, del Comentario (no vinculante). Páginas del PDF original: "
                       f"{cap['pag']}–{max(pags) if pags else cap['pag']}.*"]
             partes.extend(self.bloques_md(cap["intro"]))
             for n in cap["nodos"]:
-                partes.append(self.nodo_md(n, cap["comentarios"].get(n["num"], [])))
+                partes.append(self.nodo_md(n, cap["comentarios"].get(n["num"] or f"parte@{n['pag']}", [])))
+            if cap["laminas"]:
+                partes.append(f"## Figuras y tablas del final del {'capítulo' if es_cap else 'apéndice'}")
+                partes += [self.region_md(r, "> " if self.regs[r]["col"] == "C" else "") for r in cap["laminas"]]
             (SALIDA / "capitulos" / nombre).write_text("\n\n".join(p for p in partes if p) + "\n", encoding="utf-8")
             indice.append({"num": cap["num"], "titulo": titulo_bonito(cap["titulo"]), "archivo": nombre,
-                           "secciones": [(n["num"], titulo_bonito(n["titulo"])) for n in cap["nodos"]
-                                         if n["tipo"] == "titulo" and n["num"].count(".") <= 1]})
+                           "secciones": [(n["num"] or f"Parte {n['parte']}", titulo_bonito(n["titulo"]))
+                                         for n in cap["nodos"] if n["tipo"] == "parte"
+                                         or n["tipo"] == "titulo" and n["num"].count(".") <= 1]})
         return indice
 
     def escribir_anexo(self, a):

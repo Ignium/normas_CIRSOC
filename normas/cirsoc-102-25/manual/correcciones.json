@@ -1,0 +1,172 @@
+[
+ {
+  "archivo": "cap-02",
+  "contiene": "•",
+  "exacta": true,
+  "linea": null
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "c)",
+  "exacta": true,
+  "linea": null
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "• Las cargas de diseño para viento y sismo consideradas cuando se evalúan estas",
+  "buscar": "• Las cargas",
+  "reemplazar": "Las cargas"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "• Las cargas de diseño para viento y sismo consideradas cuando se evalúa esta",
+  "buscar": "• Las cargas",
+  "reemplazar": "Las cargas"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "> V̅_z",
+  "exacta": true,
+  "linea": null
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "IV. la velocidad reducida",
+  "buscar": "_{n1Bmin} > 5",
+  "reemplazar": "$\\dfrac{\\bar V_{\\bar z}}{n_1 B_{min}} > 5$"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "El ancho efectivo mínimo B_{min}",
+  "buscar": "(∑h_i B_i) ∑h_i ⁄",
+  "reemplazar": "$(\\sum h_i B_i)/\\sum h_i$"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "Donde para V_{100}/V_{50}",
+  "buscar": "(V_{100} V_{50} ⁄ )√W_{LF} reemplaza",
+  "reemplazar": "$(V_{100}/V_{50})\\sqrt{W_{LF}}$ reemplaza"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "(V_{100}/V_{50})\\sqrt{W_{LF}}$ reemplaza",
+  "buscar": "al √W_{LF} usado",
+  "reemplazar": "al $\\sqrt{W_{LF}}$ usado"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "(V_{100}/V_{50})\\sqrt{W_{LF}}$ reemplaza",
+  "buscar": "W_{LF}(V_{100} V_{50} ⁄ )^2",
+  "reemplazar": "$W_{LF}(V_{100}/V_{50})^2$"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "para el período de retorno de Taños",
+  "buscar": "de Taños",
+  "reemplazar": "de T años"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "coeficiente de fuerza medio en la dirección del viento h",
+  "buscar": "viento h",
+  "reemplazar": "viento"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "m_1 masa modal",
+  "buscar": "m_1= ∫μ(z) ϕ^2 (z) dz 0",
+  "reemplazar": "$m_1 = \\int_0^h \\mu(z)\\,\\phi^2(z)\\,dz$"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "donde K_e= ρ_z ρ_0 ⁄",
+  "buscar": "K_e= ρ_z ρ_0 ⁄",
+  "reemplazar": "$K_e = \\rho_z/\\rho_0$"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "es decir que en el exponente del lado derecho",
+  "buscar": "x_0⁽²⁾ = c_3 × 10^-^(^K^{10}^d^{- 2,3};",
+  "reemplazar": "$x_0^{(2)} = c_3 \\times 10^{-\\left(K_{10d}^{(1)} - K_{10}^{(1)}\\right)^2 - 2{,}3}$;"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "C_f = {1,563",
+  "linea": "> $$ C_f = \\{1{,}563 + 0{,}008542\\ln(x) - 0{,}06148y + 0{,}009011[\\ln(x)]^2 - 0{,}2603y^2 - 0{,}08393y[\\ln(x)]\\}/0{,}85 $$"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "x = B/s y = s/h",
+  "linea": "> x = B/s; y = s/h"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "(GC_{gnestático}) Coeficiente",
+  "buscar": "(GC_{gnestático})",
+  "reemplazar": "$(GC_{gn_{estático}})$"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "(GC_{gmestático}) Coeficiente",
+  "buscar": "(GC_{gmestático})",
+  "reemplazar": "$(GC_{gm_{estático}})$"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "(GC_{gndinámico}) Coeficiente",
+  "buscar": "(GC_{gndinámico})",
+  "reemplazar": "$(GC_{gn_{dinámico}})$"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "(GC_{gmdinámico}) Coeficiente",
+  "buscar": "(GC_{gmdinámico})",
+  "reemplazar": "$(GC_{gm_{dinámico}})$"
+ },
+ {
+  "archivo": "cap-05",
+  "contiene": "**Comentario C 5.10.2.**",
+  "buscar": "_(_α_)",
+  "reemplazar": "(α)"
+ },
+ {
+  "archivo": "cap-06",
+  "contiene": "Estas Zonas se refieren a aquellas",
+  "buscar": "5.3-5A-B,",
+  "reemplazar": "5.3-5A-B, 5.3-6, 5.4-1, 5.5-1, 5.5-2, 5.5-3."
+ },
+ {
+  "archivo": "cap-06",
+  "contiene": "5.3-6, 5.4-1, 5.5-1, 5.5-2, 5.5-3.",
+  "linea": null,
+  "exacta": true
+ },
+ {
+  "archivo": "apendice-C",
+  "contiene": "Paso 2: Determinar la velocidad básica de viento",
+  "linea": null
+ },
+ {
+  "archivo": "anexo-I",
+  "contiene": "ANEXO I - COEFICIENTES DE FUERZA",
+  "linea": null
+ },
+ {
+  "archivo": "anexo-I",
+  "contiene": "α la inversa del exponente α",
+  "buscar": "α la inversa",
+  "reemplazar": "α̂ la inversa"
+ },
+ {
+  "archivo": "anexo-I",
+  "contiene": "exposición definida en el artículo 5.6.3.2.",
+  "buscar": "artículo 5.6.3.2.",
+  "reemplazar": "artículo 5.6.3.2 [sic]. *Nota de transcripción:* el original remite a los artículos 5.6.3.2 (exposición) y 5.8 (factor de efecto de ráfaga), que en esta edición no tratan esos temas; la exposición está en el artículo 1.7 y el factor de efecto de ráfaga en el artículo 1.9."
+ },
+ {
+  "archivo": "anexo-I",
+  "contiene": "G el factor de efecto de ráfaga del artículo 5.8.",
+  "buscar": "artículo 5.8.",
+  "reemplazar": "artículo 5.8 [sic]."
+ }
+]

@@ -100,12 +100,18 @@ class Verificador:
         todo = "\n".join(self.md.values())
         articulos = {n["num"] for k, ns in self.estructura.items() for n in ns if n["num"]}
         articulos |= {a.rsplit(".", k)[0] for a in list(articulos) for k in range(1, a.count(".") + 1)}
+        articulos |= {"C" + a for a in articulos}  # «artículo C 1.9» es su Comentario
         capitulos = {n["num"][3:] for n in self.estructura["R"] if n["tipo"] == "capitulo"}
+        # cómo se escribe cada número al citarlo; la norma puede cambiarlo en numeracion.citas
+        cita = {"articulo": r"(?:I\.)?" + NUM, "figura": r"(?:C\s?)?(?:I\.)?" + NUM,
+                "ecuacion": r"(?:C\s?)?(?:I\.)?" + NUM + r"[a-z]?", "capitulo": r"\d+",
+                **self.N.cfg["numeracion"].get("citas", {})}
         sin = lambda s: re.sub(r"\s+", "", s).rstrip(".")
         numero = self.N.cfg["numeracion"]["titulo_figura"]
         titulos = defaultdict(set)
         for m in re.finditer(r"\*\*(Tabla|Figura)s?\s+(" + numero + r")", todo):
             titulos[m.group(1)].add(sin(m.group(2)))
+            titulos[m.group(1)].add(re.sub(r"(?<=\d)[A-Z]$", "", sin(m.group(2))))  # «Figuras 1.5-1 A-D»
         ecuaciones = {sin(t) for t in re.findall(r"\\tag\{([^}]*)\}", todo)}
         # ecuaciones numeradas dentro de una tabla
         ecuaciones |= {sin(e) for l in todo.splitlines() if l.lstrip("> ").startswith("|")
@@ -115,11 +121,11 @@ class Verificador:
                            r"\*?(ACI|CIRSOC|INPRES|ASCE|AISC|IRAM|ASTM|AWS|PCI|Reglamento|Norma|Código|edición|IBC|fib)")
         previa = re.compile(r"(?:ACI|CIRSOC|ASCE|AISC|AWS|LRFD)[^.;]{0,45}$")
         original = re.sub(r"\s+", "", "|".join(l["t"] for p in self.paginas.values() for l in p["lineas"])).lower()
-        buscar = [("artículo", re.compile(r"(?:art[ií]culos?|arts?\.)\s+((?:I\.)?" + NUM + ")", re.I), articulos),
-                  ("capítulo", re.compile(r"cap[ií]tulos?\s+(\d+)\b(?!\.\d)", re.I), capitulos),
-                  ("tabla", re.compile(r"(?<!\*)Tablas?\s+((?:C\s?)?(?:I\.)?" + NUM + ")"), titulos["Tabla"]),
-                  ("figura", re.compile(r"(?<!\*)Figuras?\s+((?:C\s?)?(?:I\.)?" + NUM + ")"), titulos["Figura"]),
-                  ("ecuación", re.compile(r"(?:ecuaci[oó]n|expresi[oó]n|ec\.)\s+\(?((?:C\s?)?(?:I\.)?" + NUM + r"[a-z]?)\)?", re.I), ecuaciones)]
+        buscar = [("artículo", re.compile(r"(?:art[ií]culos?|arts?\.)\s+(" + cita["articulo"] + ")", re.I), articulos),
+                  ("capítulo", re.compile(r"(?:cap[ií]tulos?|ap[eé]ndices?)\s+(" + cita["capitulo"] + r")\b(?!\.\d)", re.I), capitulos),
+                  ("tabla", re.compile(r"(?<!\*)Tablas?\s+(" + cita["figura"] + ")"), titulos["Tabla"]),
+                  ("figura", re.compile(r"(?<!\*)Figuras?\s+(" + cita["figura"] + ")"), titulos["Figura"]),
+                  ("ecuación", re.compile(r"(?:ecuaci[oó]n|expresi[oó]n|ec\.)\s+\(?(" + cita["ecuacion"] + r")\)?", re.I), ecuaciones)]
         faltan = defaultdict(list)
         for nombre, texto in self.md.items():
             for k, linea in enumerate(texto.splitlines(), 1):
@@ -192,7 +198,9 @@ class Verificador:
         nodos = [(k, n) for k, ns in self.estructura.items() for n in ns]
         partes = []
         for k, n in nodos:
-            num = (n["num"] or "").replace("cap", "CAPÍTULO ")
+            num = re.sub("^cap", "APÉNDICE " if re.match("cap[A-Z]", n["num"] or "") else "CAPÍTULO ", n["num"] or "")
+            if n["tipo"] == "parte" and "parte" in n:
+                num = f"PARTE {n['parte']}"
             partes.append(("C " if k == "C" else "") + num + " " + (n["titulo"] or "") + " "
                           + " ".join(b.get("t", "\n") for b in n["bloques"]))
         armado = plano(" ".join(partes))

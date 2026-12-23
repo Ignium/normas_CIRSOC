@@ -1,0 +1,14 @@
+# Hallazgos de verificar.py revisados contra el PDF y aceptados
+- {control: numeros, clave: p160C11, motivo: 'Exponentes de m² en el encabezado, que el PDF repite en cada columna; en la transcripción van una sola vez. Los demás números coinciden.'}
+- {control: numeros, clave: p160C12, motivo: 'Exponentes de m² en el encabezado, que el PDF repite en cada columna; en la transcripción van una sola vez. Los demás números coinciden.'}
+- {control: numeros, clave: p161C11, motivo: 'Exponentes de m² en el encabezado, que el PDF repite en cada columna; en la transcripción van una sola vez. Los demás números coinciden.'}
+- {control: numeros, clave: p161C12, motivo: 'Exponentes de m² en el encabezado, que el PDF repite en cada columna; en la transcripción van una sola vez. Los demás números coinciden.'}
+- {control: numeros, clave: p161C13, motivo: 'Exponentes de m² en el encabezado, que el PDF repite en cada columna; en la transcripción van una sola vez. Los demás números coinciden.'}
+- {control: numeros, clave: p162C11, motivo: 'Exponentes de m² en el encabezado, que el PDF repite en cada columna; en la transcripción van una sola vez. Los demás números coinciden.'}
+- {control: numeros, clave: p162C12, motivo: 'Exponentes de m² en el encabezado, que el PDF repite en cada columna; en la transcripción van una sola vez. Los demás números coinciden.'}
+- {control: numeros, clave: p162C13, motivo: 'Exponentes de m² en el encabezado, que el PDF repite en cada columna; en la transcripción van una sola vez. Los demás números coinciden.'}
+- {control: numeros, clave: p176C11, motivo: 'Exponentes de m² en el encabezado, que el PDF repite en cada columna; en la transcripción van una sola vez. Los demás números coinciden.'}
+- {control: numeros, clave: p176C12, motivo: 'Exponentes de m² en el encabezado, que el PDF repite en cada columna; en la transcripción van una sola vez. Los demás números coinciden.'}
+- {control: numeros, clave: p176C13, motivo: 'Exponentes de m² en el encabezado, que el PDF repite en cada columna; en la transcripción van una sola vez. Los demás números coinciden.'}
+- {control: numeros, clave: p176C14, motivo: 'Exponentes de m² en el encabezado, que el PDF repite en cada columna; en la transcripción van una sola vez. Los demás números coinciden.'}
+- {control: numeros, clave: p275U1, motivo: 'El título de la tabla en el PDF («de CIRSOC 102-2005 a CIRSOC 102-2025») es el título del archivo.'}
