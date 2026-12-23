@@ -387,6 +387,9 @@ def nodos(pars, patron, prefijo_c=False):
 
 
 def main(N):
+    if N.es_libro:
+        import libro
+        return libro.segmentar(N)
     paginas = json.loads((N.trabajo / "extraccion.json").read_text(encoding="utf-8"))
     ajustes_f = N.manual / "ajustes.json"
     ajustes = json.loads(ajustes_f.read_text(encoding="utf-8")) if ajustes_f.exists() else {}

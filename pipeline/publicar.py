@@ -116,10 +116,11 @@ La vigencia depende de la jurisdicción: las resoluciones nacionales rigen para 
 def main(id_norma):
     N = Norma(id_norma)
     problema = revisar_encabezado(N.salida / "SKILL.md", N.id)
-    if not problema and comprobar.main(N):
-        problema = "la salida no coincide con lo que genera el pipeline"
-    if not problema and verificar.main(N):
-        problema = f"hay hallazgos sin revisar: ver {N.trabajo / 'verificacion.md'}"
+    for X in [N] + [Norma(c) for c in N.complementos()]:
+        if not problema and comprobar.main(X):
+            problema = f"la salida de {X.id} no coincide con lo que genera el pipeline"
+        if not problema and verificar.main(X):
+            problema = f"hay hallazgos sin revisar: ver {X.trabajo / 'verificacion.md'}"
     if problema:
         print(f"NO SE PUBLICÓ {N.id}: {problema}")
         return 1

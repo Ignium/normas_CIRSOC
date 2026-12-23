@@ -25,7 +25,7 @@ from collections import Counter, defaultdict
 import yaml
 
 import huellas
-from comun import norma_de_argumentos
+from comun import Norma, norma_de_argumentos
 from ensamblar import cargar_transcripciones, limpiar
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -249,9 +249,90 @@ class Verificador:
         return self
 
 
+class VerificadorLibro(Verificador):
+    """Ejemplos y manuales: sin artículos propios. Solo mira los capítulos marcados `listo`."""
+
+    def __init__(self, N):
+        import libro
+        self.N = N
+        rangos = [range(c["desde"], h) for c, h in libro.listos(N)]
+        leer = lambda f: json.loads((N.trabajo / f).read_text(encoding="utf-8"))
+        self.paginas = {p["n"]: p for p in leer("extraccion.json") if any(p["n"] in r for r in rangos)}
+        self.regiones = {r["id"]: r for r in leer("regiones.json") if r["pag"] in self.paginas}
+        self.trans = cargar_transcripciones(N)
+        self.md = {c["archivo"]: (N.salida / c["archivo"]).read_text(encoding="utf-8") for c, _ in libro.listos(N)}
+        self.hallazgos, self.del_original = [], []
+
+    def numeracion(self):
+        """Ejemplos correlativos y notas al pie con su llamada."""
+        for nombre, texto in self.md.items():
+            grupos = defaultdict(list)
+            romano = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10}
+            for num in re.findall(r"^#+ Ejemplo (\S+)$", texto, re.M):
+                padre, _, hijo = num.rpartition(".")
+                grupos[padre].append(romano.get(hijo) or int(re.sub(r"\D", "", hijo) or 0))
+            for padre, hs in grupos.items():
+                if hs != list(range(1, len(hs) + 1)):
+                    self.anotar("numeracion", f"Ejemplo {padre}", f"{nombre}: ejemplos {hs}")
+            notas = Counter(re.findall(r"^\[\^(\d+)\]:", texto, re.M))
+            llamadas = Counter(re.findall(r"(?m)(?<!^)\[\^(\d+)\]", texto))
+            for n in notas.keys() | llamadas.keys():
+                if notas[n] != 1 or not llamadas[n]:
+                    self.anotar("numeracion", f"{nombre[:6]}:nota {n}", f"{notas[n]} notas y {llamadas[n]} llamadas")
+
+    def referencia(self):
+        """Figuras y ejemplos del propio libro. Los artículos citados son de otra edición: no se controlan."""
+        todo = "\n".join(self.md.values())
+        ejemplos = set(re.findall(r"^#+ Ejemplo (\S+)$", todo, re.M))
+        titulos = {x.rstrip(".") for t in re.findall(r"\*\*(Figuras? .*?)\*\*", todo) for x in re.findall(r"\d+(?:\.\w+)+", t)}
+        prefijos = {c.split("-")[1].lstrip("0") for c in self.md if c.startswith("cap-")}
+        for clase, validos in (("Figura", titulos), ("Ejemplo", ejemplos)):
+            for num in sorted(set(re.findall(clase + r"s? (\d+(?:\.\w+)+)", todo))):
+                if num.split(".")[0] in prefijos and num not in validos and num.rpartition(".")[0] not in validos:
+                    self.anotar("referencia", f"{clase} {num}", "citada, pero no existe")
+
+    def figura(self):
+        # mismas reglas; las imágenes están en figuras/ junto a los capítulos
+        md, self.md = self.md, {k: t.replace("](figuras/", "](../figuras/") for k, t in self.md.items()}
+        super().figura()
+        self.md = md
+
+    def numeros(self):
+        """En las fórmulas dibujadas la coma decimal se extrae fuera de lugar (",0 33" por 0,33): si los números no
+        coinciden, alcanza con que estén todas sus cifras."""
+        previos = len(self.hallazgos)
+        super().numeros()
+        cifras = lambda t: Counter(re.findall(r"\d", t))
+        self.hallazgos[previos:] = [h for h in self.hallazgos[previos:] if self.regiones[h[1]]["tipo"] != "ecuacion"
+                                    or cifras(self.regiones[h[1]]["texto"]) - cifras(self.trans[h[1]])]
+
+    def texto(self):
+        salida = plano("\n".join(self.md.values()))
+        en_region, en_figura = defaultdict(set), defaultdict(set)
+        for r in self.regiones.values():
+            en_region[r["pag"]].update(r["lin"])
+            if r["tipo"] == "figura":
+                en_figura[r["pag"]].update(r["lin"])
+        for n, p in self.paginas.items():
+            for i, l in enumerate(p["lineas"]):
+                t = limpiar(l["t"])
+                for patron, nuevo in self.N.cfg.get("reemplazos", []):
+                    t = re.sub(patron, nuevo, t)
+                t = plano(t)
+                # dos epígrafes en un renglón pueden quedar en títulos separados
+                epigrafes = [plano(x) for x in re.findall(r"(?:Figura|Tabla) \S+", l["t"])]
+                if epigrafes and all(x in salida for x in epigrafes) and t.startswith(epigrafes[0]) \
+                        and ("".join(epigrafes) == t or t[len(epigrafes[0]):] in salida):  # o unido al párrafo de al lado
+                    continue
+                # un renglón de prosa dentro de una figura es del párrafo de al lado
+                prosa = i in en_figura[n] and len(re.findall(r"\b[a-záéíóúñ]{3,}\b", l["t"])) >= 4
+                if (prosa or i not in en_region[n]) and len(t) >= 2 and t not in salida:
+                    self.anotar("texto", f"p{n}:{t[:40]}", f"pág. {n}, se perdió: {l['t'][:110]}")
+
+
 def main(N, detalle=False):
     """Devuelve la cantidad de hallazgos sin aceptar."""
-    v = Verificador(N).ejecutar()
+    v = (VerificadorLibro if N.es_libro else Verificador)(N).ejecutar()
     out = [f"# Verificación de {N.cita}", "", "| Control | Sin revisar | Aceptados |", "|---|---|---|"]
     for c in CONTROLES:
         out.append(f"| {c} | {sum(h[0] == c for h in v.abiertos)} | {sum(h[0] == c for h in v.aceptados)} |")
@@ -274,4 +355,5 @@ def main(N, detalle=False):
 
 if __name__ == "__main__":
     norma = norma_de_argumentos()
-    sys.exit(1 if main(norma, "--detalle" in sys.argv[1:]) else 0)
+    detalle = "--detalle" in sys.argv[1:]
+    sys.exit(1 if sum([main(norma, detalle)] + [main(Norma(c), detalle) for c in norma.complementos()]) else 0)

@@ -1,0 +1,62 @@
+# Ejemplos de Aplicación del CIRSOC 201-2005 (complemento de la norma cirsoc-201-25).
+# tipo libro: capítulos corridos, sin artículos ni columna de Comentario. Lo procesa pipeline/libro.py.
+tipo: libro
+id: cirsoc-201-25/ejemplos-2005
+cita: Ejemplos de Aplicación del CIRSOC 201-2005
+edicion: agosto 2005
+pdfs:                       # se unen en este orden; las páginas se cuentan sobre el conjunto
+  - complementos/ejemplos-parte-1.pdf
+  - complementos/ejemplos-parte-2.pdf
+  - complementos/ejemplos-parte-3.pdf
+  - complementos/ejemplos-parte-4.pdf
+pagina_impresa: -12         # página impresa = página del conjunto - 12
+
+sello: 'Ejemplos de Aplicaci[oó]n del Reglamento CIRSOC 201-2005\.-'
+marcas_ocultas: ZWAdobe     # fuente invisible del conversor: B subíndice, P superíndice, U subrayado, TP…PT nota al pie
+fuente_ele: Mistral          # la l manuscrita de A_ℓ
+reemplazos:                 # [expresión regular, reemplazo] sobre el texto ya armado
+  - ["_\\{nfisura", "_{n fisura"]
+  - ["f_y _ℓ", "f_{yℓ}"]
+  - ["(?<![\\w}'])_\\{ℓ([^}\\s,])\\}", "ℓ_\\1"]          # ℓ como letra, no como subíndice
+  - ["(?<![\\w}'])_\\{ℓ,? ?([^}]+)\\}", "ℓ_{\\1}"]
+  - ["(?<![\\w}'])_ℓ", "ℓ"]
+  - ["(?<=\\w_\\{)([a-zA-Z]{1,2})(mín|máx)\\}", "\\1 \\2}"]
+  - ["�", "➔"]
+  - ["201- 2005", "201-2005"]
+  - ["N\\^o ", "N.º "]
+  - ["e\\^–\\^\\{\\(K ·_?\\^?\\{?_?ℓ\\}?\\^?\\{?px \\+\\}\\^∝\\^\\{p ·\\}\\^α\\^\\{px\\)\\}", "e^{–(K · ℓ_{px} + μ_p · α_{px})}"]
+  # diagramas de interacción: título y epígrafe antes de la imagen, y portadas de cada parte en un solo título
+  - ["\\*\\*DIAGRAMA DE INTERACCIÓN\\*\\*\\n\\n(!\\[\\][^\\n]+\\n\\n\\*Descripción[^\\n]+)\\n\\n\\*\\*DIAGRAMA ([IVX]+\\.\\d+)\\*\\*\\n\\n([^\\n]+(?:\\n[^\\n]+)*)", "#### Diagrama \\2\\n\\n\\3\\n\\n\\1"]
+  - ["## \\(parte i\\)\\n\\n## (.+)\\n\\n## Con (.+)\\n\\n## Flexión (.+)", "## Parte I. \\1 con \\2 flexión \\3"]
+  - ["## \\(parte ii\\)\\n\\n## (.+)\\n\\n## Con (.+)\\n\\n## Lados (.+)", "## Parte II. \\1 con \\2 lados \\3"]
+  - ["## \\(parte iii\\)\\n\\n## (.+)\\n\\n## Sometidas (.+)", "## Parte III. \\1 sometidas \\2"]
+  - ["∝", "μ"]                                              # la fuente Symbol trae mal codificada la μ
+  - ["(?<!L_)⋅", "×"]                                       # el signo × de la misma fuente
+  - ["L_⋅", "L_x"]                                          # subíndice x impreso con el signo ×
+  - ["(?m)^o (?=la condición [ab]\\))", "- "]
+  - ["\\[ (?=f')", "["]
+maqueta: {margen_sup: 40.0, margen_inf: 810.0}
+
+aviso: >-
+  > **Atención: edición 2005.** Estos ejemplos aplican el CIRSOC 201-**2005** (basado en ACI 318-02), reemplazado por
+  el CIRSOC 201-25. Los números de artículo citados son los de 2005 y no coinciden con los de 2025. También pueden
+  haber cambiado fórmulas, coeficientes y límites: verificar cada uno en el Reglamento vigente antes de usarlo.
+
+# listo: true cuando el capítulo está transcripto y revisado; solo esos se publican
+capitulos:
+  - {num: 1, listo: true, desde: 13, archivo: cap-01-combinacion-de-acciones.md, titulo: Combinación y mayoración de acciones}
+  - {num: 2, listo: true, desde: 19, archivo: cap-02-flexion-simple.md, titulo: Flexión simple}
+  - {num: 3, listo: true, desde: 57, archivo: cap-03-corte.md, titulo: Corte}
+  - {num: 4, listo: true, desde: 77, archivo: cap-04-torsion.md, titulo: Torsión en secciones no pretensadas}
+  - {num: 5, listo: true, desde: 91, archivo: cap-05-columnas-cortas.md, titulo: Columnas cortas simples y zunchadas}
+  - {num: 6, listo: true, desde: 113, archivo: cap-06-pandeo.md, titulo: Pandeo en estructuras con nudos no desplazables}
+  - {num: 7, listo: true, desde: 125, archivo: cap-07-bases.md, titulo: Bases de hormigón armado}
+  - {num: 8, listo: true, desde: 143, archivo: cap-08-tirantes.md, titulo: Tirantes no pretensados}
+  - {num: 9, listo: true, desde: 147, archivo: cap-09-anclajes-y-empalmes.md, titulo: Anclajes y empalmes por adherencia}
+  - {num: 10, listo: true, desde: 163, archivo: cap-10-pretensado-en-flexion.md, titulo: Pretensado en flexión}
+  - {num: 11, listo: true, desde: 193, archivo: cap-11-corte-en-pretensado.md, titulo: Corte en elementos pretensados}
+  - {num: 12, listo: true, desde: 203, archivo: cap-12-losas-en-dos-direcciones.md, titulo: Losas armadas en dos direcciones}
+  - {num: 13, listo: true, desde: 219, archivo: cap-13-modelos-de-bielas.md, titulo: Modelos de bielas}
+  - {num: 14, listo: true, desde: 251, archivo: diagramas-de-interaccion.md, titulo: Diagramas de interacción}
+  - {num: 15, listo: true, desde: 347, archivo: bibliografia.md, titulo: Bibliografía}
+fin: 347

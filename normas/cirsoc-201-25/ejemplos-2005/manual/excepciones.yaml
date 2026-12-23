@@ -1,0 +1,9 @@
+- control: texto
+  clave: "p40:mn402mm2106m2mm2420mpa1000knmn0366m0034m"
+  motivo: 'el original imprime "10-6" sin superíndice; se conserva y se señala con [sic] en correcciones.json'
+- control: numeros
+  clave: "p156U7"
+  motivo: 'el 9.B.5.4 es el epígrafe de la figura de al lado; está en la transcripción de p156U5'
+- control: numeros
+  clave: "p163U1"
+  motivo: 'la extracción lee "7,0" en las fórmulas dibujadas; el original dice 0,7, como en la transcripción'

@@ -95,10 +95,15 @@ class Ensamblador:
         if nombre in self.figuras_guardadas:
             nombre += "-" + r["id"]
         self.figuras_guardadas.add(nombre)
-        page = self.doc[r["pag"] - 1]
-        rect = pymupdf.Rect(r["x0"] - 4, r["y0"] - 4, r["x1"] + 4, r["y1"] + 4) & page.rect
-        page.get_pixmap(dpi=130, clip=rect).save(dest / f"{nombre}.jpg", jpg_quality=82)
+        self.recorte(self.doc, r, dest / f"{nombre}.jpg")
         return f"{nombre}.jpg"
+
+    @staticmethod
+    def recorte(doc, r, archivo):
+        archivo.parent.mkdir(parents=True, exist_ok=True)
+        page = doc[r["pag"] - 1]
+        rect = pymupdf.Rect(r["x0"] - 4, r["y0"] - 4, r["x1"] + 4, r["y1"] + 4) & page.rect
+        page.get_pixmap(dpi=130, clip=rect).save(archivo, jpg_quality=82)
 
     def region_md(self, rid, prefijo=""):
         r = self.regs[rid]
@@ -272,7 +277,7 @@ def aplicar_correcciones(N):
     errores = []
     n = 0
     for c in json.loads(f.read_text(encoding="utf-8")):
-        archivos = sorted((N.salida / "capitulos").glob(c["archivo"] + "*.md"))
+        archivos = sorted((N.salida if N.es_libro else N.salida / "capitulos").glob(c["archivo"] + "*.md"))
         hits = []
         for a in archivos:
             lineas = a.read_text(encoding="utf-8").split("\n")
@@ -298,6 +303,9 @@ def aplicar_correcciones(N):
 
 def main(N):
     """Devuelve la cantidad de errores (0 = todo bien)."""
+    if N.es_libro:
+        import libro
+        return libro.ensamblar(N)
     e = Ensamblador(N)
     # antes de borrar la salida anterior: ¿cada transcripción sigue correspondiendo a su región?
     avisos = huellas.comparar(N, e.regs, e.trans)

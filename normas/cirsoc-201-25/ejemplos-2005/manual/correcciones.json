@@ -1,0 +1,26 @@
+[
+ {
+  "archivo": "cap-02",
+  "contiene": "(402 mm^2 · 10-6 m^2",
+  "buscar": "10-6 m^2",
+  "reemplazar": "10-6 [sic: 10^{-6}] m^2"
+ },
+ {
+  "archivo": "cap-10",
+  "contiene": "tensionesdeformaciones",
+  "buscar": "tensionesdeformaciones",
+  "reemplazar": "tensiones-deformaciones"
+ },
+ {
+  "archivo": "cap-12",
+  "contiene": "perímetro crítico^1",
+  "buscar": "crítico^1",
+  "reemplazar": "crítico[^1]"
+ },
+ {
+  "archivo": "cap-13",
+  "contiene": "**Zona nodal 4 (tipo CCC):**",
+  "buscar": "**Zona nodal 4 (tipo CCC):**",
+  "reemplazar": "**e.4) Zona nodal 4 (tipo CCC):**"
+ }
+]

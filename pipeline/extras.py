@@ -88,6 +88,12 @@ def indice(N):
 
 
 def main(N):
+    if N.es_libro:
+        import libro
+        libro.indice(N)
+        for f in N.manual.glob("*.md"):
+            shutil.copyfile(f, N.salida / f.name)
+        return
     if "notacion" in N.cfg:
         print("símbolos:", notacion(N))
     if "definiciones" in N.cfg:

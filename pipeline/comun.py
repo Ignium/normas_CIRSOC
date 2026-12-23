@@ -24,22 +24,31 @@ class Norma:
             sys.exit(f"No existe {config}. Normas configuradas: {', '.join(disponibles) or 'ninguna'}")
         self.id = id_norma
         self.cfg = yaml.safe_load(config.read_text(encoding="utf-8"))
+        self.es_libro = self.cfg.get("tipo") == "libro"  # ejemplos y manuales: ver libro.py
         self.cita = self.cfg["cita"]
         self.edicion = self.cfg["edicion"]
         self.pdf = self.carpeta / "original.pdf"
         self.manual = self.carpeta / "manual"
         self.trabajo = Path(trabajo) if trabajo else self.carpeta / "trabajo"
         self.salida = Path(salida) if salida else RAIZ / "salidas" / id_norma
-        self.secciones = self.cfg["secciones"]
+        if self.cfg.get("pdfs"):
+            self.pdf = self.trabajo / "unido.pdf"
+        self.secciones = self.cfg.get("secciones", [])
         self.anexos = [s for s in self.secciones if s["tipo"] == "anexo"]
         self.maqueta = self.cfg["maqueta"]
-        num = self.cfg["numeracion"]
         self.re_sello = re.compile(self.cfg["sello"]) if self.cfg.get("sello") else None
+        if self.es_libro:
+            return
+        num = self.cfg["numeracion"]
         self.re_art_r = re.compile(num["articulo"])
         self.re_art_c = re.compile(num["articulo_comentario"])
         self.re_ecuacion = re.compile(r"\((" + num["ecuacion"] + r")\)\s*$")
         self.re_titulo_figura = re.compile(r"^(Tabla|Figura)\s+" + num["titulo_figura"])
         self.nombre_figura = num["nombre_figura"]
+
+    def complementos(self):
+        """Libros de ejemplos y manuales de la norma, cada uno con su propio norma.yaml."""
+        return [f"{self.id}/{f.parent.name}" for f in sorted(self.carpeta.glob("*/norma.yaml"))]
 
     def seccion_de(self, pagina):
         for s in self.secciones:

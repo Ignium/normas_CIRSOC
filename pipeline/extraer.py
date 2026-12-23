@@ -187,6 +187,9 @@ def extraer_paginas(id_norma, desde, hasta):
 
 
 def main(N):
+    if N.es_libro:
+        import libro
+        return libro.extraer(N)
     with pymupdf.open(N.pdf) as doc:
         total = len(doc)
     desde = range(1, total + 1, LOTE)

@@ -57,6 +57,14 @@ Desde la raíz, con `PYTHONUTF8=1 .venv/Scripts/python pipeline/<paso>.py <id>`:
 
 Los ejemplos y manuales oficiales se digitalizan junto con su norma. Si `edicion_usada` no coincide con la edición de la norma, el archivo tiene que abrir con un aviso visible: las fórmulas y los valores pueden haber cambiado.
 
+Cada uno tiene su carpeta `normas/<id>/<complemento>/` con su `norma.yaml` (`tipo: libro`) y su `manual/`, y se publica dentro de la skill de la norma, en `salidas/<id>/<complemento>/`. Modelo: `cirsoc-201-25/ejemplos-2005`. Los pasos son los mismos, con ese identificador (`pipeline/<paso>.py cirsoc-201-25/ejemplos-2005`); el código propio está en `libro.py`. Diferencias:
+
+- `capitulos` lista los capítulos; solo se ensamblan y controlan los que tienen `listo: true`. El aviso de edición sale de `aviso`.
+- `reemplazos` corrige restos sistemáticos de la extracción (expresiones regulares sobre el texto armado) y `fuente_ele` indica la fuente que dibuja la ℓ.
+- En `ajustes.json`, `orden` fija la altura a la que va una región en el texto, y `sin_texto` evita que una figura se quede con renglones del párrafo de al lado.
+- El texto y las cuentas de un renglón se extraen solos. Se transcriben figuras, tablas y fórmulas con raíces o fracciones.
+- Verificar los números de cada tabla rehaciendo el cálculo del ejemplo cuando se pueda: detecta valores en la celda equivocada.
+- `comprobar.py`, `verificar.py` y `publicar.py` de la norma incluyen sus complementos.
 ## Entorno
 
 `.venv` con Python y `requirements.txt`. En la consola de Windows hace falta `PYTHONUTF8=1`.

@@ -3,6 +3,7 @@ No modifica nada del proyecto. Ejecutar para cada norma terminada después de ca
 
 Uso: python pipeline/comprobar.py <norma>              desde la extracción guardada (segundos)
      python pipeline/comprobar.py <norma> --completo   repite también la extracción del PDF (minutos)
+Incluye los complementos de la norma (ejemplos y manuales).
 """
 import shutil
 import sys
@@ -22,9 +23,11 @@ def contenido(f):
     return datos.replace(b"\r\n", b"\n") if f.suffix in (".md", ".json") else datos
 
 
-def archivos(carpeta):
+def archivos(carpeta, omitir=()):
+    """Archivos de la salida, sin los de sus complementos (se comprueban aparte)."""
     return {f.relative_to(carpeta).as_posix(): f for f in carpeta.rglob("*")
-            if f.is_file() and ".git" not in f.relative_to(carpeta).parts}
+            if f.is_file() and ".git" not in f.relative_to(carpeta).parts
+            and f.relative_to(carpeta).parts[0] not in omitir}
 
 
 def main(N, completo=False):
@@ -38,11 +41,13 @@ def main(N, completo=False):
             if contenido(T.trabajo / "extraccion.json") != contenido(N.trabajo / "extraccion.json"):
                 diferencias.append("extraccion.json (intermedio): distinto")
         else:
+            T.pdf = N.pdf
             shutil.copyfile(N.trabajo / "extraccion.json", T.trabajo / "extraccion.json")
         segmentar.main(T)
         errores = ensamblar.main(T)
         extras.main(T)
-        nuevo, actual = archivos(T.salida), archivos(N.salida)
+        complementos = {c.split("/")[-1] for c in N.complementos()}
+        nuevo, actual = archivos(T.salida), archivos(N.salida, complementos)
         for nombre in sorted(nuevo.keys() | actual.keys()):
             if nombre not in nuevo:
                 diferencias.append(f"{nombre}: ya no se genera")
@@ -61,4 +66,5 @@ def main(N, completo=False):
 
 if __name__ == "__main__":
     norma = norma_de_argumentos()
-    sys.exit(main(norma, "--completo" in sys.argv[1:]))
+    completo = "--completo" in sys.argv[1:]
+    sys.exit(max([main(norma, completo)] + [main(Norma(c), completo) for c in norma.complementos()]))

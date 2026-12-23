@@ -17,6 +17,10 @@ Requisitos mínimos para los materiales, el diseño y el detallado de edificacio
 - En el texto corrido, los subíndices se escriben con `_` (`A_{v,min}`, `f'_c`, `ℓ_d`).
 - Las notas «[sic]» o «Nota de transcripción» señalan inconsistencias del documento original; no son parte del Reglamento.
 
+## Complemento: ejemplos de aplicación
+
+`ejemplos-2005/` contiene los *Ejemplos de Aplicación del Reglamento CIRSOC 201-2005* (INTI-CIRSOC, agosto 2005, 335 páginas). Corresponden a la edición anterior, basada en ACI 318-02: los artículos citados, las fórmulas y los coeficientes son los de 2005 y pueden diferir de los de 2025. No se incluyeron la portada ni los índices.
+
 ## No incluido en esta versión
 
 Portada, créditos y agradecimientos (págs. 1–14), índice general del PDF (reemplazado por INDICE.md), bibliografía, glosario inglés–español y tablas de conversión de unidades (págs. 607–654).

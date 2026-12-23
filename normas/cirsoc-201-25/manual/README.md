@@ -10,6 +10,7 @@ El Reglamento oficial es un PDF de 656 páginas. En el original, el texto obliga
 - **Ecuaciones en LaTeX**, con su número original (`\tag{22.5.5.1.3}`).
 - **Tablas en Markdown**, completas y con sus notas.
 - **Figuras como imagen** (`figuras/`), cada una con una descripción en texto.
+- **Ejemplos de aplicación** oficiales de la edición 2005 (`ejemplos-2005/`), resueltos paso a paso, con 90 diagramas de interacción.
 - **Archivos de apoyo**: un índice con el resumen y las secciones de cada capítulo, la notación (art. 2.2) y las definiciones (art. 2.3).
 
 ## Para qué sirve
@@ -31,6 +32,7 @@ El objetivo es que el Reglamento se pueda **consultar, buscar y citar con rapide
 | [`definiciones.md`](definiciones.md) | Definiciones de términos (art. 2.3) |
 | [`fuente.md`](fuente.md) | Datos de la edición, alcance, formato y qué partes no se incluyeron |
 | [`figuras/`](figuras/) | Figuras del Reglamento y del Comentario |
+| [`ejemplos-2005/`](ejemplos-2005/INDICE.md) | Ejemplos de Aplicación del CIRSOC 201-**2005** (335 páginas). Sus artículos y valores son los de 2005 |
 | [`SKILL.md`](SKILL.md) | Instrucciones para usar el repositorio como *skill* de Claude |
 
 ## Cómo leerlo
@@ -60,6 +62,8 @@ Claude lo usará al recibir consultas sobre diseño, cálculo o detallado de est
 ## Fuente
 
 Reglamento CIRSOC 201, edición julio 2025. INTI-CIRSOC, Secretaría de Obras Públicas. Documento oficial GDE IF-2025-136960277-APN-DNGPO#MOP. Ver [`fuente.md`](fuente.md).
+
+Ejemplos de Aplicación del Reglamento CIRSOC 201-2005, INTI-CIRSOC, agosto 2005.
 
 ## Advertencia
 
