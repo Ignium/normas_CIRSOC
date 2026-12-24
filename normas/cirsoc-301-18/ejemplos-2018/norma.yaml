@@ -1,0 +1,91 @@
+# Ejemplos de Aplicación del CIRSOC 301-2018 (complemento de la norma cirsoc-301-18, misma edición).
+# tipo libro: capítulos corridos, sin artículos ni columna de Comentario. Lo procesa pipeline/libro.py.
+tipo: libro
+id: cirsoc-301-18/ejemplos-2018
+cita: Ejemplos de Aplicación del CIRSOC 301-2018
+edicion: julio 2018
+pdfs:
+  - complementos/ejemplos-2018.pdf
+pagina_impresa: -10         # página impresa = página del PDF - 10
+
+formulas_dibujadas: true    # barras de fracción y raíces son trazos: juntan su fórmula y permiten borrador.py
+maqueta: {margen_sup: 70.0, margen_inf: 768.0}
+
+aviso: >-
+  > Ejemplos oficiales de la **misma edición** que el Reglamento (2018). Muestran el procedimiento, pero no son texto
+  reglamentario: citar el requisito desde el Reglamento. En las citas, las expresiones se escriben con guion
+  («Ec. (D.2-1)») y en el Reglamento con punto: (D.2.1).
+
+reemplazos:                 # [expresión regular, reemplazo] sobre el texto ya armado
+  - ["=+ ?•", "⇒"]   # flecha larga de la fuente de símbolos
+  - ["\\s?‾\\s?x", " x̄"]
+  - ["(?<![$\\w])([bth])(?:\\^c_([fw])|_([fw])\\^c)(?![\\w$])", "$\\1^c_\\2\\3$"]   # dimensiones del cubrejunta
+  - ["\\*\\*_{10,}[^\\n]*\\n\\n", ""]   # raya entre las dos partes del ejemplo 17
+  - ["0, 0082 x 800 = 6, 59", "0,0082 x 800 = 6,59"]
+  - ["= 37, 5 kN", "= 37,5 kN"]
+  - ["83 ,33", "83,33"]
+  - ["ala no esbelta • b_e", "ala no esbelta ⇒ b_e"]
+  - ["AISC,\\n- \\(2013\\)", "AISC, (2013)"]
+  - ["chapaen los", "chapa en los"]
+  - ["elcubrejunta", "el cubrejunta"]
+  - ["(?<=\\n)([^\\n*|$][^\\n]*\\b(?:la|el|por|de|se|mas|corrección))\\n\\n\\*\\*(?![A-Z]_)([^*\\n]+)\\*\\*", "\\1 \\2"]   # párrafo cortado por un renglón en negrita
+  - ["(Columna C_1)\\n\\n\\*\\*(con las [^*\\n]+)\\*\\*", "\\1 \\2"]
+  - ["\\*\\*([^*\\n]+\\bsuma de las)\\*\\*\\n\\n(?=[A-Z])", "\\1 "]
+  - ["(campo a)\\n\\n(?=tracción)", "\\1 "]
+  - ["(\\(B\\.2-\\d\\)) (?=1,2 D|Comb\\. \\d)", "\\1  \\n"]   # dos ítems en un mismo renglón
+  - ["(\\(Ej\\. ?\\d+-\\d\\)) (?=\\([bc]\\) (?:La|Estado))", "\\1\\n\\n"]
+  - ["VERIFICA (?=\\(1-b\\)|De \\(Ej|Se calcula)", "VERIFICA\n\n"]
+  - ["(Sección 7\\.\\d\\.1\\)) (?=\\(1\\))", "\\1\\n\\n"]
+  - ["(?<![\\w}$])(?:(?<=\\n)|(?<=\\*\\*))([SCDRAP]) (?=(?:e|on|ebido|onsiderando|esistenc|esist(?=\\.)|plicación|ara)\\b)", "\\1"]
+  - ["esistenc ia", "esistencia"]
+  - ["Tram o", "Tramo"]
+  - ["\\(1 \\) APOYO", "(1) APOYO"]
+  - ["\\(2 \\) TRA MO", "(2) TRAMO"]
+  - ["Verificación d los rigidi e zadores", "Verificación de los rigidizadores"]
+  - ["33 3,3", "333,3"]
+  - ["t ransversales", "transversales"]
+  - ["a rriostramiento", "arriostramiento"]
+  - ["arri ostrada", "arriostrada"]
+  - ["(?<=\\n)te nsor", "tensor"]
+  - ["pa ndeo", "pandeo"]
+  - ["IP N", "IPN"]
+  - ["especificaciones d el", "especificaciones del"]
+  - ["k L = 500/2 = 250 cm kL = 500 cm r ?= ?1,71 cm r = 7,2 cm_\\{yxyx\\}", "kL_y = 500/2 = 250 cm; kL_x = 500 cm; r_y = 1,71 cm; r_x = 7,2 cm"]   # subíndices en un renglón aparte
+  - ["69,4 = λ = \\(500/7,2\\) Manda pandeo alrededor de y-y_x", "69,4 = λ_x = (500/7,2) Manda pandeo alrededor de y-y"]
+  # erratas del original
+  - ["(?<=\\n)([^\\n]*90,25 = 2,4 x 1,75 x0,64x370 x 0,1[^\\n]*?)(?:  )?(?=\\n)", "\\1\\n\\n*Nota de transcripción:* 2,4 × 1,75 × 0,64 × 370 × 0,1 da 99,5; el valor 90,25 corresponde al diámetro real del bulón (1,587 cm).\\n"]
+  - ["(?<=\\n)([^\\n]*0,9 x 12,22 x 235 x 0,1 = 254,4 kN[^\\n]*?)(?:  )?(?=\\n)", "\\1\\n\\n*Nota de transcripción:* el área calculada antes es 12,12 cm² y con ella la cuenta da 256,3 kN; con 12,22 cm² da 258,4 kN.\\n"]
+  - ["(?<=\\n)([^\\n]*2x\\(4 \\+ 3 5 5 – 3,5x2\\)[^\\n]*?)(?:  )?(?=\\n)", "\\1\\n\\n*Nota de transcripción:* el original escribe «3 5 5»; es 3 x 5, como en la línea siguiente.\\n"]
+  - ["(?<=\\n)([^\\n]*0,9x1,905x9x23x\\(10\\^\\{-1\\}\\)[^\\n]*?)(?:  )?(?=\\n)", "\\1\\n\\n*Nota de transcripción:* el original escribe 23; el resultado corresponde a $F_y$ = 235 MPa.\\n"]
+  - ["(?<=\\n)([^\\n]*0,707 x 10 x 2 = 14,4 cm\\^2[^\\n]*?)(?:  )?(?=\\n)", "\\1\\n\\n*Nota de transcripción:* la cuenta da 14,14 cm².\\n"]
+  - ["(?<=\\n)([^\\n]*2,5 kN < 0,0042 Y_i = 0,97[^\\n]*?)(?:  )?(?=\\n)", "\\1\\n\\n*Nota de transcripción:* 2,5 kN es mayor que 0,97 kN; el original escribe «<».\\n"]
+  - ["(?<=\\n)([^\\n]*-2x\\(17,75-14,21\\)\\] x 0,25 = 14,085[^\\n]*?)(?:  )?(?=\\n)", "\\1\\n\\n*Nota de transcripción:* el resultado corresponde a sumar los dos términos del corchete, no a restarlos.\\n"]
+  - ["(?<=\\n)([^\\n]*= 602,2 kN < 600 kN = P_u VERIFICA[^\\n]*?)(?:  )?(?=\\n)", "\\1\\n\\n*Nota de transcripción:* 602,2 kN es mayor que 600 kN; el original escribe «<».\\n"]
+  - ["(?<=\\n)([^\\n]*^S_y = 2 108,8 cm\\^3|S_y = 2 108,8 cm\\^3[^\\n]*?)(?:  )?(?=\\n)", "\\1\\n\\n*Nota de transcripción:* más adelante el ejemplo usa $S_y$ = 2101,8 cm³, que es el valor de $I_y$/15.\\n"]
+  - ["(?<=\\n)([^\\n]*\\(47,5-2x0,635\\)/0,476 = 98,5[^\\n]*?)(?:  )?(?=\\n)", "\\1\\n\\n*Nota de transcripción:* la cuenta da 97,1.\\n"]
+  - ["(?<=\\n)([^\\n]*2,64 / 600 = \\(1/227\\)[^\\n]*?)(?:  )?(?=\\n)", "\\1\\n\\n*Nota de transcripción:* el renglón anterior indica 2,63 cm.\\n"]
+  - ["(?<=\\n)([^\\n]*28,65x1 – 38,78x1,045 = 11,88[^\\n]*?)(?:  )?(?=\\n)", "\\1\\n\\n*Nota de transcripción:* la cuenta da −11,88; el original omite el signo.\\n"]
+
+# listo: true cuando el capítulo está transcripto y revisado; solo esos se publican
+capitulos:
+  - {num: 1, numerado: false, listo: true, desde: 11, archivo: ejemplo-01.md, titulo: "Ejemplo 1. Miembro sometido a tracción. Unión abulonada a chapa de nudo"}
+  - {num: 2, numerado: false, listo: true, desde: 17, archivo: ejemplo-02.md, titulo: "Ejemplo 2. Miembro sometido a tracción. Unión soldada a chapa de nudo"}
+  - {num: 3, numerado: false, listo: true, desde: 21, archivo: ejemplo-03.md, titulo: "Ejemplo 3. Unión soldada sometida a corte y torsión"}
+  - {num: 4, numerado: false, listo: true, desde: 23, archivo: ejemplo-04.md, titulo: "Ejemplo 4. Miembro sometido a tracción con empalme. Unión abulonada tipo deslizamiento crítico"}
+  - {num: 5, numerado: false, listo: true, desde: 29, archivo: ejemplo-05.md, titulo: "Ejemplo 5. Empalme de viga laminada sujeto a flexión y corte. Unión abulonada tipo aplastamiento"}
+  - {num: 6, numerado: false, listo: true, desde: 37, archivo: ejemplo-06.md, titulo: "Ejemplo 6. Viga laminada flexada con platabanda de refuerzo soldada"}
+  - {num: 7, numerado: false, listo: true, desde: 43, archivo: ejemplo-07.md, titulo: "Ejemplo 7. Unión soldada sometida a corte y flexión"}
+  - {num: 8, numerado: false, listo: true, desde: 45, archivo: ejemplo-08.md, titulo: "Ejemplo 8. Unión abulonada sometida a corte y flexión"}
+  - {num: 9, numerado: false, listo: true, desde: 49, archivo: ejemplo-09.md, titulo: "Ejemplo 9. Solicitaciones requeridas en columnas de pórtico no arriostrado: análisis de primer orden y longitud efectiva"}
+  - {num: 10, numerado: false, listo: true, desde: 63, archivo: ejemplo-10.md, titulo: "Ejemplo 10. Columna sometida a compresión centrada"}
+  - {num: 11, numerado: false, listo: true, desde: 69, archivo: ejemplo-11.md, titulo: "Ejemplo 11. Columna armada del Grupo IV (con celosías) sometida a compresión axil y a flexo-compresión"}
+  - {num: 12, numerado: false, listo: true, desde: 79, archivo: ejemplo-12.md, titulo: "Ejemplo 12. Columna armada del Grupo V (con presillas) sometida a compresión axil"}
+  - {num: 13, numerado: false, listo: true, desde: 87, archivo: ejemplo-13.md, titulo: "Ejemplo 13. Columna armada del Grupo II (con forros intermedios) sometida a compresión axil, y a compresión y tracción axil"}
+  - {num: 14, numerado: false, listo: true, desde: 93, archivo: ejemplo-14.md, titulo: "Ejemplo 14. Dimensionamiento a flexión y a corte de vigas con secciones compactas, no compactas y esbeltas"}
+  - {num: 15, numerado: false, listo: true, desde: 113, archivo: ejemplo-15.md, titulo: "Ejemplo 15. Viga sometida a flexión y corte con rigidizadores y acción del campo a tracción"}
+  - {num: 16, numerado: false, listo: true, desde: 125, archivo: ejemplo-16.md, titulo: "Ejemplo 16. Viga columna sometida a flexión disimétrica y axil"}
+  - {num: 17, numerado: false, listo: true, desde: 135, archivo: ejemplo-17.md, titulo: "Ejemplo 17. Viga columna de sección cajón de doble simetría sometida a carga axil y momento flector en una dirección"}
+  - {num: 18, numerado: false, listo: true, desde: 143, archivo: ejemplo-18.md, titulo: "Ejemplo 18. Solicitaciones requeridas en columnas de pórtico no arriostrado por el Método de Análisis Directo (MAD)"}
+  - {num: 19, numerado: false, listo: true, desde: 151, archivo: ejemplo-19.md, titulo: "Ejemplo 19. Solicitaciones requeridas en columna de pórtico de un piso y cuatro tramos a nudos desplazables por el MAD y el MLE"}
+  - {num: 20, numerado: false, listo: true, desde: 159, archivo: bibliografia.md, titulo: Bibliografía}
+fin: 159

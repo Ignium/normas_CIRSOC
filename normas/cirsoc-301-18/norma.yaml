@@ -1,0 +1,164 @@
+# Datos y reglas propias del CIRSOC 301-2018. El código común está en pipeline/.
+id: cirsoc-301-18
+cita: CIRSOC 301-2018
+edicion: julio 2018
+
+# El Reglamento y los Comentarios son dos PDF de una columna. Se unen en este orden en trabajo/unido.pdf y las
+# páginas se cuentan sobre el conjunto: la página n de Comentarios es la n + 340.
+pdfs: [original.pdf, comentarios.pdf]
+comentario_desde: 341
+
+# Páginas del PDF unido, desde 1, ambas inclusive.
+# tipo: cuerpo (columna R, Reglamento; columna C, Comentario) | anexo (sin Comentario) | omitir
+secciones:
+  - {nombre: preliminares, tipo: omitir, desde: 1, hasta: 30}
+  - nombre: simbologia
+    tipo: anexo
+    desde: 31
+    hasta: 44
+    articulo: '^(?!)'
+    prefijo_capitulo: ''
+    archivo: simbologia.md
+    titulo: Simbología
+    encabezado: '*Parte del Reglamento CIRSOC 301-2018 (julio 2018). Páginas del PDF original: 31–44.*'
+    indice:
+      nombre: Simbología
+      titulo: Simbología
+      resumen: Símbolos con su unidad y la sección donde se definen. Ver también notacion.md.
+  - nombre: glosario
+    tipo: anexo
+    desde: 45
+    hasta: 54
+    articulo: '^(?!)'
+    prefijo_capitulo: ''
+    archivo: glosario.md
+    titulo: Glosario
+    encabezado: '*Parte del Reglamento CIRSOC 301-2018 (julio 2018). Páginas del PDF original: 45–54.*'
+    indice:
+      nombre: Glosario
+      titulo: Glosario
+      resumen: Definiciones de términos. Ver también definiciones.md.
+  - {nombre: cuerpo, tipo: cuerpo, columna: R, desde: 55, hasta: 326}
+  - nombre: anexo1
+    tipo: anexo
+    desde: 327
+    hasta: 338
+    articulo: '^(?!)'
+    prefijo_capitulo: ''
+    archivo: anexo-1-expresiones-en-funcion-de-E.md
+    titulo: Anexo 1. Expresiones contenidas en este Reglamento en función de E
+    encabezado: '*Parte del Reglamento CIRSOC 301-2018 (julio 2018). Páginas del PDF original: 327–338.*'
+    indice:
+      nombre: Anexo 1
+      titulo: Expresiones contenidas en este Reglamento en función de E
+      resumen: Las expresiones del Reglamento que dependen del módulo de elasticidad, escritas en función de E.
+  - {nombre: contratapa, tipo: omitir, desde: 339, hasta: 340}
+  # Comentarios. Su simbología y su glosario (págs. 25–48) son idénticos a los del Reglamento.
+  - {nombre: preliminares-comentarios, tipo: omitir, desde: 341, hasta: 388}
+  - {nombre: comentarios, tipo: cuerpo, columna: C, desde: 389, hasta: 646}
+  - {nombre: bibliografia, tipo: omitir, desde: 647, hasta: 673}
+  - {nombre: contratapa-comentarios, tipo: omitir, desde: 674, hasta: 676}
+
+# Expresiones regulares de la numeración
+numeracion:
+  siglas: [Te, MAD, MLE, IV, V]    # en los títulos, que el original escribe en mayúsculas
+  capitulos_con_letra: true      # capítulos A a N y apéndices 1 a 8
+  articulos_con_titulo: true     # y el índice que abre cada capítulo lleva solo el número en negrita
+  capitulo: '^(?:CAP[ÍI]TULO|AP[ÉE]NDICE)\s+([A-N1-8])\b[\s.:-]*(.*)$'
+  capitulo_comentario: '^COMENTARIOS\s+AL\s+(?:CAP[ÍI]TULO|AP[ÉE]NDICE)\s+([A-N1-8])\b[\s.:-]*(.*)$'
+  articulo: '^((?:[A-N]|[1-8])\.\d+(?:\.\d+)*(?:\.?\s?\([a-z]\))?)\.?(?=\s|$|(?<=\.)[A-ZÁÉÍÓÚ])'     # J.2.2 y J.2.2(a)
+  articulo_comentario: '^C\s?((?:[A-N]|[1-8])\.\d+(?:\.\d+)*(?:\.?\s?\([a-z]\))?)\.?(?=\s|$|(?<=\.)[A-ZÁÉÍÓÚ])'
+  ecuacion: '(?:C\s?-\s?)?(?:[A-N]\.\d+[.-]\d+|[1-8]\.\d+)[a-z]?'               # va entre paréntesis
+  cita_ecuacion: '(ecuaci[oó]n|ecuaciones|expresi[oó]n|expresiones|secci[oó]n|secciones|figuras?|tablas?|Ec\.|(?-i:\b[yoóa])|,)\s*$'
+  titulo_figura: '(?:C\s?-\s?)?(?:[A-N]\.)?\d+(?:[.-]\d+)*[a-z]?'
+  tras_titulo_figura: '\s*\.?\s*(?:\((?:continuación|\s*\*\s*)\)[.,]?\s*)?(?:[A-ZÁÉÍÓÚÑ(]|$)'   # si sigue en minúscula, es una cita
+  nombre_figura: '(?:C\s?-\s?)?(?:[A-N]\.)?\d+(?:[.-]\d+)*[a-z]?'
+  palabra_articulo: 'secci[oó]n(?:es)?|art[ií]culos?'
+  citas:
+    articulo: '(?:[A-N]|[1-8])\.\d+(?:\.\d+)*'
+    figura: '(?:C\s?-?\s?)?(?:[A-N]\.)?\d+[.-]\d+(?:\.\d+)*[a-z]?\b'
+    ecuacion: '(?:C\s?-\s?)?(?:[A-N]\.\d+[.-]\d+|[1-8]\.\d+)(?:[a-z]\b)?'
+    capitulo: '[A-N1-8]'
+
+# Restos sistemáticos de la extracción: [expresión regular, reemplazo] sobre cada párrafo
+reemplazos:
+  - ['\s*\.{8,}\s*', ' … ']                 # puntos de relleno hasta un valor
+  - ['(?<=[\w}]) \)', ')']                    # (L_r ) -> (L_r)
+  - ['(?<=\d)- (?=(?:19|20)\d\d\b)', '-']     # CIRSOC 101- 2005
+  - ['anchoespesor', 'ancho-espesor']         # compuestos cortados justo en el guion
+  - ['momentorotación', 'momento-rotación']
+  - ['\bT ubos\b', 'Tubos']
+
+# Páginas que son solo tablas y expresiones: se transcriben enteras.
+laminas:
+  - {desde: 279, hasta: 279, tipo: tabla}
+  - {desde: 280, hasta: 281, tipo: figura}
+  - {desde: 282, hasta: 283, tipo: tabla}
+  - {desde: 284, hasta: 284, tipo: figura}
+  - {desde: 285, hasta: 285, tipo: tabla}
+  - {desde: 286, hasta: 286, tipo: figura}
+  - {desde: 287, hasta: 287, tipo: tabla}
+  - {desde: 288, hasta: 288, tipo: figura}
+  - {desde: 289, hasta: 290, tipo: tabla}
+  - {desde: 291, hasta: 291, tipo: figura}
+  - {desde: 292, hasta: 292, tipo: tabla}
+  - {desde: 293, hasta: 293, tipo: figura}
+  - {desde: 327, hasta: 337, tipo: tabla}
+
+maqueta:
+  margen_sup: 60.0
+  margen_inf: 777.0            # pie de página; en los apéndices 6 a 8 está en 778
+  tablas_sin_titulo_desde: 999
+
+indice:
+  encabezado:
+    - >-
+      Reglamento Argentino de Estructuras de Acero para Edificios, edición julio 2018. Cada capítulo está en
+      `capitulos/`. Buscar primero aquí el capítulo y la sección; luego abrir solo el archivo necesario.
+    - >-
+      Los capítulos I y K no están desarrollados en el Reglamento. Los apéndices 1 a 8 son parte del Reglamento
+      (vinculantes) y sus secciones se numeran `n.n` sin letra.
+    - >-
+      Archivos de apoyo: `notacion.md` (símbolos y sección donde se definen), `definiciones.md` (glosario), `fuente.md`
+      (datos de la edición).
+
+notacion:
+  archivo: simbologia.md
+  desde: "están identificados con números.\n"
+  titulo: Notación — CIRSOC 301-2018 (Simbología)
+  encabezado: >-
+    *Símbolos tal como los define la Simbología del Reglamento. Entre paréntesis, la sección donde aparecen por primera
+    vez: los Capítulos se identifican con letras y los Apéndices (1 a 8) con números. Los
+    subíndices se escriben con `_` (p. ej. `A_{ef}`, `F_y`). Unidades del Reglamento: tensiones en MPa, longitudes en
+    cm, fuerzas en kN y momentos en kNm; por eso las expresiones llevan factores como (10)⁻¹ o (10)⁻³.
+    Fuente: capitulos/simbologia.md.*
+definiciones:
+  archivo: glosario.md
+  desde: "\nGLOSARIO\n"
+  titulo: Definiciones — CIRSOC 301-2018 (Glosario)
+  encabezado: '*Términos definidos en el Glosario del Reglamento. Fuente: capitulos/glosario.md.*'
+
+# Contenido de cada capítulo, para INDICE.md
+resumenes:
+  A: 'Campo de validez y exclusiones, aceros y normas IRAM-IAS de aplicación (F_y, F_u), propiedades del acero (E, G), bulones, consumibles de soldadura, reglamentos de referencia, documentación de proyecto y conforme a obra.'
+  B: 'Acciones y combinaciones (B.2), bases de proyecto por estados límite (φR_n), uniones simples, TR y PR, redistribución de momentos, clasificación de secciones y límites de esbeltez local λ_p y λ_r (Tablas B.4.1a y B.4.1b), área neta, propiedades de los miembros.'
+  C: 'Estabilidad y análisis: método de análisis directo (MAD), imperfecciones iniciales, cargas ficticias N_i, reducción de rigidez (0,8 y τ_b), efectos P-Δ y P-δ. Alternativas en los apéndices 7 y 8.'
+  D: 'Tracción: límites de esbeltez, fluencia en la sección bruta y rotura en la neta, área neta efectiva y coeficiente U, barras armadas, barras con perno, barras de ojo.'
+  E: 'Compresión: pandeo flexional (F_cr), torsional y flexotorsional, ángulos simples, barras armadas de los grupos I a V (celosías y presillas), elementos esbeltos (Q_s, Q_a).'
+  F: 'Flexión: C_b, plastificación, pandeo lateral-torsional (L_p, L_r), pandeo local de ala y alma según el tipo de sección (F.2 a F.12): doble Te, canales, almas no compactas y esbeltas, eje débil, cajón, tubos, Te, ángulos, barras macizas; requisitos dimensionales de vigas armadas y platabandas (F.13).'
+  G: 'Corte: almas con y sin rigidizadores (C_v, k_v), acción del campo a tracción, ángulos, tubos circulares, eje débil, interacción flexión-corte, aberturas en el alma.'
+  H: 'Solicitaciones combinadas: interacción flexión-axil (H.1.1), secciones asimétricas, torsión, rotura de alas con agujeros, barras armadas de los grupos IV y V en flexocompresión.'
+  I: 'No desarrollado en el Reglamento: remite al Capítulo I de ANSI/AISC 360-2010.'
+  J: 'Uniones: soldadura a tope, de filete y de tapón (tamaños mínimos y máximos, Tabla J.2.5), bulones (diámetros y agujeros, separaciones, pretensado, tracción, corte, combinación, deslizamiento crítico, aplastamiento), bloque de corte, chapas de relleno, empalmes, aplastamiento, bases de columnas y anclajes, alas y almas con fuerzas concentradas (J.10) y panel nodal.'
+  K: 'No desarrollado en el Reglamento: remite al CIRSOC 302-2005.'
+  L: 'Servicio: deformaciones y desplazamientos laterales límite, contraflechas, vibraciones, viento, dilatación, deslizamiento de uniones.'
+  M: 'Fabricación, pintura de taller y montaje: planos, corte térmico, tolerancias, ajuste de uniones comprimidas.'
+  N: 'Control (QC) y aseguramiento (QA) de la calidad: documentos, personal, tareas de inspección de soldaduras y bulones, ensayos no destructivos.'
+  1: 'Análisis inelástico: requisitos de ductilidad, longitud no arriostrada L_pd, análisis de segundo orden con fluencia.'
+  2: 'Acumulación de agua en techos planos: verificación simplificada y mejorada, ábacos con C_p, C_s y los índices de tensión.'
+  3: 'Fatiga: rango de tensión de diseño, categorías de detalle A a F con sus dibujos (Tabla 3.1), bulones traccionados.'
+  4: 'Incendio: objetivos, resistencia al fuego. El Comentario da la pérdida de resistencia del acero y del hormigón con la temperatura, la carga de fuego y las resistencias requeridas orientativas.'
+  5: 'Estructuras existentes: propiedades de los materiales, evaluación por análisis y por ensayo de carga, informe.'
+  6: 'Arriostramiento de columnas, vigas y vigas-columna: resistencia y rigidez requeridas para riostras relativas, nodales y torsionales.'
+  7: 'Métodos alternativos de estabilidad: longitud efectiva (factor k, nomogramas, k de barras de reticulado) y análisis de primer orden.'
+  8: 'Segundo orden aproximado: amplificación B_1 (P-δ) y B_2 (P-Δ), coeficiente C_m.'

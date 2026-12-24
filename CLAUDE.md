@@ -32,15 +32,16 @@ Convierte los PDF oficiales de los reglamentos CIRSOC e INPRES-CIRSOC a Markdown
 Desde la raíz, con `PYTHONUTF8=1 .venv/Scripts/python pipeline/<paso>.py <id>`:
 
 1. `descargar.py`: baja los PDF y releva el formato. Leer la `nota` de la norma en el catálogo.
-2. Crear `norma.yaml` a partir del de `cirsoc-201-25`. Revisar rangos de páginas, numeración de artículos, tablas, figuras y ecuaciones, y anexos.
+2. Crear `norma.yaml` a partir del de `cirsoc-201-25`, o del de `cirsoc-301-18` si el Reglamento y los Comentarios vienen en dos PDF de una columna. Revisar rangos de páginas, numeración de artículos, tablas, figuras y ecuaciones, y anexos.
 3. `extraer.py` (minutos) y `segmentar.py` (segundos). Mirar páginas de muestra con `recortar.py <id> --debug <págs>` (quedan en `trabajo/debug/`) y corregir `norma.yaml` o `ajustes.json` hasta que las regiones sean correctas. **Hacerlo antes de transcribir**: después, los identificadores no deberían moverse.
 4. `recortar.py`: guarda cada tabla, figura y ecuación en `trabajo/regiones/<región>.png`.
 5. Transcribir mirando cada imagen, en `manual/transcripciones/`. Hacer primero un capítulo y revisarlo con el usuario.
+   En los libros con `formulas_dibujadas`, `borrador.py` arma un primer borrador de las fórmulas; siempre hay que corregirlo mirando la imagen.
 6. `huellas.py`: registra a qué región corresponde cada transcripción. Si avisa que una cambió, revisarla y aceptarla con `--aceptar <región>`.
 7. Escribir `SKILL.md`, `README.md` y `fuente.md` en `manual/`.
 8. `ensamblar.py` y `extras.py`: generan la salida.
 9. `verificar.py`: el detalle queda en `trabajo/verificacion.md`. Resolver cada hallazgo mirando el PDF, corrigiendo o aceptándolo en `excepciones.yaml`.
-10. Comparar con el PDF todas las tablas y ecuaciones obligatorias. `verificar.py` solo controla que los números estén, no que estén en la celda correcta, y no controla las figuras.
+10. Comparar con el PDF todas las tablas y ecuaciones obligatorias. `verificar.py` solo controla que los números estén, no que estén en la celda correcta ni que sobren (un exponente agregado no lo detecta), y no controla las figuras.
 11. `publicar.py`: instala la skill y arma el zip, solo si los controles dan limpio. Actualizar `estado` en `catalogo.yaml` y ejecutar `publicar.py --indice`.
 
 `buscar_recorte.py <id> "texto"` recorta la zona del PDF donde aparece un texto.
@@ -62,6 +63,8 @@ Cada uno tiene su carpeta `normas/<id>/<complemento>/` con su `norma.yaml` (`tip
 - `capitulos` lista los capítulos; solo se ensamblan y controlan los que tienen `listo: true`. El aviso de edición sale de `aviso`.
 - `reemplazos` corrige restos sistemáticos de la extracción (expresiones regulares sobre el texto armado) y `fuente_ele` indica la fuente que dibuja la ℓ.
 - En `ajustes.json`, `orden` fija la altura a la que va una región en el texto, y `sin_texto` evita que una figura se quede con renglones del párrafo de al lado.
+- Por capítulo, `hasta` corta en una página (para digitalizar solo una parte del PDF) y `pagina_impresa` da la diferencia con la numeración impresa. Ver `cirsoc-301-18/ejemplos-2005`.
+- `formulas_dibujadas: true`: las fórmulas usan trazos en vez de texto para fracciones y raíces. `devolver_texto: true`: los renglones que quedan fuera de una figura achicada o eliminada vuelven al texto; sin esa clave se pierden.
 - El texto y las cuentas de un renglón se extraen solos. Se transcriben figuras, tablas y fórmulas con raíces o fracciones.
 - Verificar los números de cada tabla rehaciendo el cálculo del ejemplo cuando se pueda: detecta valores en la celda equivocada.
 - `comprobar.py`, `verificar.py` y `publicar.py` de la norma incluyen sus complementos.

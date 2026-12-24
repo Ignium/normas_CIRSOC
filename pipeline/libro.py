@@ -10,23 +10,13 @@ from concurrent.futures import ProcessPoolExecutor
 
 import pymupdf
 
-from extraer import LOTE, PROCESOS, lineas_pagina
+from extraer import LOTE, PROCESOS, lineas_pagina, unir_pdfs
 
 MIN_FIGURA = 32       # puntos: imágenes o dibujos más chicos son símbolos o subrayados
 PIEZAS = re.compile("[\uf0e6-\uf0ef\uf0f3-\uf0fe]")  # trozos de paréntesis y llaves grandes de la fuente Symbol
 
 
 # ---------- extracción ----------
-def unir_pdfs(N):
-    N.trabajo.mkdir(parents=True, exist_ok=True)
-    base = N.carpeta.parent
-    with pymupdf.open() as total:
-        for f in N.cfg["pdfs"]:
-            with pymupdf.open(base / f) as doc:
-                total.insert_pdf(doc, links=False)
-        total.save(N.pdf, garbage=3, deflate=True)
-
-
 def leer_marcas(d, fuente, ele=None):
     """Quita el texto de la fuente oculta. Las llamadas a nota (TP n PT) pasan a [^n] y la l manuscrita a _ℓ."""
     for b in d["blocks"]:
@@ -70,6 +60,54 @@ def juntar(rects, margen):
     return rects
 
 
+def separar_trazos(trazado):
+    """Un mismo trazo puede traer varias barras y raíces sueltas: deja una por trazo."""
+    out = []
+    for g in trazado:
+        grupos = []
+        if g["type"] == "s" and all(i[0] == "l" for i in g["items"]):
+            for i in g["items"]:
+                if grupos and abs(grupos[-1][-1][2] - i[1]) < 0.1:
+                    grupos[-1].append(i)
+                else:
+                    grupos.append([i])
+        if len(grupos) < 2:
+            out.append(g)
+            continue
+        for it in grupos:
+            r = pymupdf.Rect(it[0][1], it[0][1])
+            for i in it:
+                r |= pymupdf.Rect(i[1], i[1]) | pymupdf.Rect(i[2], i[2])
+            out.append({**g, "items": it, "rect": r})
+    return out
+
+
+def trazos_formula(trazado, renglones):
+    """Barras de fracción y raíces dibujadas por el editor de ecuaciones (norma.yaml: `formulas_dibujadas`).
+    Devuelve los números de los trazos y la lista [tipo, x0, y0, x1, y1]; en las raíces, la caja que abarcan."""
+    usados, out = set(), []
+    for k, g in enumerate(trazado):
+        it = g["items"]
+        if g["type"] != "s" or any(i[0] != "l" for i in it) or (g["width"] or 0) > 1.1:
+            continue
+        a, b = it[-1][1], it[-1][2]
+        plano_ = abs(a.y - b.y) < 0.5 and b.x - a.x > 3
+        sube = it[-2] if 2 <= len(it) <= 4 else None  # la V de la raíz puede venir en el mismo trazo
+        if sube and plano_ and sube[1].y > a.y + 4 and abs(sube[2].x - a.x) < 1 and (len(it) == 2 or sube[2].x - it[0][1].x < 12):
+            out.append(["raiz", sube[1].x, a.y, b.x, sube[1].y])
+            usados.add(k)
+        elif len(it) == 1 and plano_:
+            cerca = [r for r in renglones if r.x0 < b.x and r.x1 > a.x]
+            if any(-3 < a.y - r.y1 < 9 or r.y0 < a.y - 6 < r.y1 for r in cerca) and any(-3 < r.y0 - a.y < 9 or r.y0 < a.y + 6 < r.y1 for r in cerca):
+                out.append(["barra", a.x, a.y, b.x, a.y])
+                usados.add(k)
+        elif len(it) == 1 and abs(a.x - b.x) < 4 and abs(a.y - b.y) < 90:  # la V de la raíz
+            sig = next((h for h in trazado[k + 1:k + 3] if len(h["items"]) == 2), None)
+            if sig and abs(sig["items"][0][1].x - b.x) < 5:
+                usados.add(k)
+    return usados, out
+
+
 def extraer_pagina(page, N):
     d = page.get_text("dict", flags=pymupdf.TEXT_PRESERVE_WHITESPACE)
     if N.cfg.get("marcas_ocultas"):
@@ -83,18 +121,22 @@ def extraer_pagina(page, N):
                 s0.update(text=s0["text"].lstrip(), bbox=(x0, *s0["bbox"][1:]), origin=(x0, s0["origin"][1]))
                 l["bbox"] = (x0, *l["bbox"][1:])
     trazado = page.get_drawings()
+    if N.cfg.get("formulas_dibujadas"):
+        trazado = separar_trazos(trazado)
     # find_tables es lo más lento de la extracción: sin líneas dibujadas no hay tabla que buscar
     hay = sum(len(g["items"]) for g in trazado) >= 4
     tablas = [pymupdf.Rect(t.bbox) for t in page.find_tables().tables if t.row_count > 1 and t.col_count > 1] if hay else []
     grande = lambda r: r.width >= MIN_FIGURA and r.height >= MIN_FIGURA
-    dibujos = [r for r in page.cluster_drawings() if grande(r)]
+    renglones = [pymupdf.Rect(l["bbox"]) for b in d["blocks"] for l in b.get("lines", [])
+                 if "".join(s["text"] for s in l["spans"]).strip()]
+    propios, formula = trazos_formula(trazado, renglones) if N.cfg.get("formulas_dibujadas") else (set(), [])
+    dibujos = [r for r in (page.cluster_drawings(drawings=[g for k, g in enumerate(trazado) if k not in propios])
+                           if propios else page.cluster_drawings()) if grande(r)]
     tablas = [t for t in tablas if grande(t)]
     imagenes = [pymupdf.Rect(i["bbox"]) & page.rect for i in page.get_image_info()]
     figuras = juntar([r for r in imagenes if grande(r)] +
                      [r for r in dibujos if not any(abs(r & t) > 0.5 * abs(r) for t in tablas)], 6)
     # llaves sueltas de varias cuentas agrupadas como un solo dibujo: el texto corrido lo atraviesa
-    renglones = [pymupdf.Rect(l["bbox"]) for b in d["blocks"] for l in b.get("lines", [])
-                 if "".join(s["text"] for s in l["spans"]).strip()]
     figuras = [f for f in figuras if any(abs(f & i) > 0.5 * abs(f) for i in imagenes)
                or sum(l.x0 < f.x0 + 5 and l.x1 > f.x1 + 20 and f.y0 < (l.y0 + l.y1) / 2 < f.y1 for l in renglones) < 3]
     # una "tabla" casi toda dentro de una figura son líneas del dibujo
@@ -127,7 +169,7 @@ def extraer_pagina(page, N):
         if "lines" in b:
             b["lines"] = quedan
     lineas = lineas_pagina(d, None, N)
-    crudo = [(l["bbox"], "".join(s["text"] for s in l["spans"])) for b in d["blocks"] for l in b.get("lines", [])]
+    crudo = [(l["bbox"], "".join(s["text"] for s in l["spans"] if not (formula and "Wing" in s["font"]))) for b in d["blocks"] for l in b.get("lines", [])]
     for l in lineas:
         l["piezas"] = any(PIEZAS.search(t) or "√" in t or "\uf0d6" in t for bb, t in crudo
                           if bb[1] < l["y1"] - 2 and bb[3] > l["y0"] + 2) \
@@ -139,7 +181,12 @@ def extraer_pagina(page, N):
             r |= pymupdf.Rect(l["bbox"])
         propias = lineas_pagina({"blocks": [{"type": 0, "lines": dentro[k]}]}, None, N)
         regiones.append({"tipo": tipo, "caja": [round(v, 1) for v in r], "texto": "\n".join(l["t"] for l in propias if l["t"])})
-    return {"n": page.number + 1, "lineas": lineas, "regiones": regiones}
+        if N.cfg.get("devolver_texto"):
+            regiones[-1]["lineas"] = [l for l in propias if l["t"]]
+    pag = {"n": page.number + 1, "lineas": lineas, "regiones": regiones}
+    if N.cfg.get("formulas_dibujadas"):
+        pag["trazos"] = [t for t in formula if not any((z + (-3, -3, 3, 3)).contains(pymupdf.Point(t[1], t[2])) for _, z in zonas)]
+    return pag
 
 
 def extraer_lote(N, desde):
@@ -148,19 +195,22 @@ def extraer_lote(N, desde):
 
 
 def extraer(N):
-    unir_pdfs(N)
+    unir_pdfs(N, N.carpeta.parent)
     desde = range(N.cfg["capitulos"][0]["desde"], N.cfg["fin"] + 1, LOTE)
     paginas = []
     with ProcessPoolExecutor(PROCESOS) as grupo:
         for lote in grupo.map(extraer_lote, [N] * len(desde), desde):
             paginas += lote
+    if any("hasta" in c for c in N.cfg["capitulos"]):  # selección de páginas: el resto no se digitaliza
+        paginas = [p for p in paginas if any(c["desde"] <= p["n"] < h for c, h in rangos(N))]
     (N.trabajo / "extraccion.json").write_text(json.dumps(paginas, ensure_ascii=False, indent=0), encoding="utf-8")
     print("páginas", len(paginas))
 
 
 # ---------- segmentación ----------
-def formulas(lineas):
-    """Grupos de líneas que se pisan en vertical: fracciones, raíces, llaves. Devuelve listas de índices."""
+def formulas(lineas, trazos=()):
+    """Grupos de líneas que se pisan en vertical: fracciones, raíces, llaves. Devuelve listas de índices.
+    trazos: barras y raíces de la página; juntan lo que tienen arriba, abajo y adentro."""
     con_texto = [i for i, l in enumerate(lineas) if l["t"]]
     grupos = []
     for i in con_texto:
@@ -168,6 +218,12 @@ def formulas(lineas):
         pisa = [g for g in grupos if any(min(l["y1"], lineas[j]["y1"]) - max(l["y0"], lineas[j]["y0"]) > 4 for j in g)]
         nuevo = sorted({i}.union(*pisa)) if pisa else [i]
         grupos = [g for g in grupos if g not in pisa] + [nuevo]
+    for tipo, x0, y0, x1, y1 in trazos:
+        toca = lambda l: l["x0"] < x1 and l["x1"] > x0 and (
+            min(l["y1"], y1) - max(l["y0"], y0) > 2 if tipo == "raiz" else -5 < y0 - l["y1"] < 6 or -5 < l["y0"] - y0 < 6 or l["y0"] < y0 < l["y1"])
+        pisa = [g for g in grupos if any(toca(lineas[j]) for j in g)]
+        if len(pisa) > 1:
+            grupos = [g for g in grupos if g not in pisa] + [sorted({i for g in pisa for i in g})]
     return [g for g in grupos if len(g) > 1 or lineas[g[0]]["piezas"]]
 
 
@@ -187,21 +243,41 @@ def unir_formulas(regs):
         previa.update(x0=min(previa["x0"], r["x0"]), y0=min(previa["y0"], r["y0"]), x1=max(previa["x1"], r["x1"]),
                       y1=max(previa["y1"], r["y1"]), lin=sorted(set(previa["lin"]) | set(r["lin"])),
                       texto=previa["texto"] + "\n" + r["texto"], dibujada=True)
+        if r.get("lineas"):
+            previa["lineas"] = previa.get("lineas", []) + r["lineas"]
     for r in out:
         r.pop("dibujada", None)
     return out
+
+
+def devolver_texto(regs, ajustes, L):
+    """Los renglones que el detector dejó dentro de una figura y que su ajuste deja afuera (o los de una
+    figura eliminada) vuelven al texto: se agregan al final de L, para no mover los índices."""
+    devueltas = []
+    for r in regs:
+        aj, propias = ajustes.get(r["id"], {}), r.pop("lineas", [])
+        if not propias or not (aj.get("eliminar") or any(c in aj for c in ("x0", "y0", "x1", "y1"))):
+            continue
+        x0, y0, x1, y1 = (aj.get(c, r[c]) for c in ("x0", "y0", "x1", "y1"))
+        fuera = [l for l in propias if aj.get("eliminar") or not (
+            x0 - 3 <= (l["x0"] + l["x1"]) / 2 <= x1 + 3 and y0 - 1 <= (l["y0"] + l["y1"]) / 2 <= y1 + 1)]
+        r["texto"] = "\n".join(l["t"] for l in propias if l not in fuera)
+        r["propio"] = r["texto"]
+        devueltas += fuera
+    L += devueltas
+    return devueltas
 
 
 def segmentar(N):
     paginas = json.loads((N.trabajo / "extraccion.json").read_text(encoding="utf-8"))
     f = N.manual / "ajustes.json"
     ajustes = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
-    todas = []
+    todas, devueltas = [], {}
     for p in paginas:
         L = p["lineas"]
-        regs = [{"tipo": r["tipo"], "x0": r["caja"][0], "y0": r["caja"][1], "x1": r["caja"][2], "y1": r["caja"][3],
+        regs = [{**({"lineas": r["lineas"]} if "lineas" in r else {}), "tipo": r["tipo"], "x0": r["caja"][0], "y0": r["caja"][1], "x1": r["caja"][2], "y1": r["caja"][3],
                  "lin": [], "texto": r["texto"]} for r in p["regiones"]]
-        for g in formulas(L):
+        for g in formulas(L, p.get("trazos", ())):
             regs.append({"tipo": "ecuacion", "x0": min(L[i]["x0"] for i in g), "y0": min(L[i]["y0"] for i in g),
                          "x1": max(L[i]["x1"] for i in g), "y1": max(L[i]["y1"] for i in g), "lin": g,
                          "texto": "\n".join(L[i]["t"] for i in g)})
@@ -209,18 +285,29 @@ def segmentar(N):
         regs.sort(key=lambda r: (r["y0"], r["x0"]))
         for k, r in enumerate(regs, 1):
             r.update(id=f"p{p['n']:03d}U{k}", pag=p["n"], col="U")
+        if vuelven := devolver_texto(regs, ajustes, L):
+            devueltas[p["n"]] = vuelven
+        for r in regs:
             aj = ajustes.get(r["id"], {})
             if any(c in aj for c in ("x0", "y0", "x1", "y1")):
                 r.update({c: aj[c] for c in ("x0", "y0", "x1", "y1") if c in aj})
                 r["lin"] = [i for i, l in enumerate(L) if l["t"] and l["y0"] >= r["y0"] - 1 and l["y1"] <= r["y1"] + 1
                             and l["x0"] >= r["x0"] - 3 and l["x0"] < r["x1"]]
                 propio = next((q["texto"] for q in p["regiones"] if q["texto"] and q["texto"] == r["texto"]), "")
+                propio = r.pop("propio", propio)
                 r["texto"] = "\n".join([propio] * bool(propio) + [L[i]["t"] for i in r["lin"]])
             r["tipo"] = aj.get("tipo", r["tipo"])
             if aj.get("sin_texto"):  # la figura pisa renglones del párrafo de al lado: no se los queda
                 r["lin"], r["texto"] = [], ""
             if "orden" in aj:  # altura a la que va en el texto, si no es la de su borde superior
                 r["orden"] = aj["orden"]
+        for i in range(len(L) - len(vuelven), len(L)):  # renglones devueltos que son de otra región
+            x, y = (L[i]["x0"] + L[i]["x1"]) / 2, (L[i]["y0"] + L[i]["y1"]) / 2
+            for r in regs:
+                if r["x0"] - 2 <= x <= r["x1"] + 2 and r["y0"] - 2 <= y <= r["y1"] + 2 and i not in r["lin"] \
+                        and not ajustes.get(r["id"], {}).get("eliminar"):
+                    r["lin"].append(i)
+                    break
         # regiones que el detector no vio: "p061U51": {"nueva": "tabla", "x0": …}. Numerarlas desde 51
         for rid, aj in ajustes.items():
             if "nueva" in aj and rid.startswith(f"p{p['n']:03d}U"):
@@ -230,6 +317,8 @@ def segmentar(N):
                 regs.append({**r, "texto": "\n".join(L[i]["t"] for i in r["lin"])})
         todas += [r for r in regs if not ajustes.get(r["id"], {}).get("eliminar")]
     (N.trabajo / "regiones.json").write_text(json.dumps(todas, ensure_ascii=False, indent=1), encoding="utf-8")
+    if N.cfg.get("devolver_texto"):
+        (N.trabajo / "devueltas.json").write_text(json.dumps(devueltas, ensure_ascii=False, indent=1), encoding="utf-8")
     print("regiones", dict(Counter(r["tipo"] for r in todas)))
     return todas
 
@@ -352,6 +441,7 @@ class Armado:
         self.N = N
         self.paginas = json.loads((N.trabajo / "extraccion.json").read_text(encoding="utf-8"))
         self.regs = {r["id"]: r for r in json.loads((N.trabajo / "regiones.json").read_text(encoding="utf-8"))}
+        self.devueltas = json.loads((N.trabajo / "devueltas.json").read_text(encoding="utf-8")) if N.cfg.get("devolver_texto") else {}
         self.trans = cargar_transcripciones(N)
         self.avisos = []
         self.pendientes = []
@@ -376,7 +466,10 @@ class Armado:
 
     def pagina_md(self, p):
         """Bloques de la página en orden de lectura: [(texto, abierto)], y sus notas al pie."""
-        L = [dict(l, i=i) for i, l in enumerate(p["lineas"])]
+        vuelven = self.devueltas.get(str(p["n"]), [])
+        L = [dict(l, i=i) for i, l in enumerate(p["lineas"] + vuelven)]
+        if vuelven:
+            L.sort(key=lambda l: (round(l["y0"] / 4), l["x0"]))
         regs = [r for r in self.regs.values() if r["pag"] == p["n"]]
         usadas = {i for r in regs for i in r["lin"]}
         cuerpo, notas = notas_al_pie(L, self.avisos, p["n"], usadas)
@@ -486,7 +579,7 @@ class Armado:
         repetidas = [n for n, v in Counter(n for n, _ in notas).items() if v > 1]
         if repetidas:
             self.avisos.append(f"{c['archivo']}: notas repetidas {repetidas}")
-        d = self.N.cfg["pagina_impresa"]
+        d = c.get("pagina_impresa", self.N.cfg["pagina_impresa"])
         cab = [f"# {c['num']}. {c['titulo']}" if c.get("numerado", True) else f"# {c['titulo']}", self.N.cfg["aviso"],
                f"*{self.N.cita} ({self.N.edicion}), " + (
                    f"páginas {c['desde'] + d}–{hasta - 1 + d}.*" if hasta - 1 > c["desde"] else f"página {c['desde'] + d}.*")]
@@ -499,9 +592,14 @@ class Armado:
 
 def listos(N):
     """Capítulos terminados y página donde empieza el siguiente."""
+    return [(c, h) for c, h in rangos(N) if c.get("listo")]
+
+
+def rangos(N):
+    """Capítulos y página siguiente a la última: la de "hasta" o, si no está, donde empieza el próximo."""
     caps = N.cfg["capitulos"]
     fines = [c["desde"] for c in caps[1:]] + [N.cfg["fin"] + 1]
-    return [(c, h) for c, h in zip(caps, fines) if c.get("listo")]
+    return [(c, c["hasta"] + 1 if "hasta" in c else h) for c, h in zip(caps, fines)]
 
 
 def indice(N):

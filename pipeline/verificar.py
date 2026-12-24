@@ -89,11 +89,11 @@ class Verificador:
                     self.anotar("numeracion", num, f"fuera de orden: viene después de {ultimo[1]}, pág. {n['pag']}")
                 ultimo = (clave, num)
                 padre, _, hijo = num.rpartition(".")
-                hijos[padre].append(int(hijo))
+                hijos[padre].append(int(re.match(r"\d+", hijo).group()))  # J.2.2(a) cuenta como J.2.2
             for padre, hs in hijos.items():
                 for falta in sorted(set(range(1, max(hs))) - set(hs)):
                     num = f"{padre}.{falta}"
-                    if not any(v.startswith(num + ".") for v in vistos):
+                    if not any(v.startswith((num + ".", num + "(")) for v in vistos):
                         self.anotar("numeracion", num, "falta en la secuencia")
 
     def referencia(self):
@@ -121,7 +121,8 @@ class Verificador:
                            r"\*?(ACI|CIRSOC|INPRES|ASCE|AISC|IRAM|ASTM|AWS|PCI|Reglamento|Norma|Código|edición|IBC|fib)")
         previa = re.compile(r"(?:ACI|CIRSOC|ASCE|AISC|AWS|LRFD)[^.;]{0,45}$")
         original = re.sub(r"\s+", "", "|".join(l["t"] for p in self.paginas.values() for l in p["lineas"])).lower()
-        buscar = [("artículo", re.compile(r"(?:art[ií]culos?|arts?\.)\s+(" + cita["articulo"] + ")", re.I), articulos),
+        palabra = self.N.cfg["numeracion"].get("palabra_articulo", r"art[ií]culos?|arts?\.")  # o «Sección»
+        buscar = [("artículo", re.compile(r"(?:" + palabra + r")\s+(" + cita["articulo"] + ")", re.I), articulos),
                   ("capítulo", re.compile(r"(?:cap[ií]tulos?|ap[eé]ndices?)\s+(" + cita["capitulo"] + r")\b(?!\.\d)", re.I), capitulos),
                   ("tabla", re.compile(r"(?<!\*)Tablas?\s+(" + cita["figura"] + ")"), titulos["Tabla"]),
                   ("figura", re.compile(r"(?<!\*)Figuras?\s+(" + cita["figura"] + ")"), titulos["Figura"]),
@@ -141,7 +142,7 @@ class Verificador:
                         faltan[f"{clase} {num}"].append(f"{nombre}:{k}")
         for clave, donde in faltan.items():
             clase, num = clave.split(" ")
-            raiz = {"artículo": r"art(?:[ií]culo)?s?\.?", "capítulo": r"cap[ií]tulos?", "tabla": "tablas?", "figura": "figuras?",
+            raiz = {"artículo": rf"(?:{palabra}|art(?:[ií]culo)?s?\.?)", "capítulo": r"cap[ií]tulos?", "tabla": "tablas?", "figura": "figuras?",
                     "ecuación": r"(?:ecuaci[oó]n|expresi[oó]n|ec\.)"}[clase]
             igual = re.search(raiz + r"\|?\(?" + re.escape(num.lower()) + r"(?!\.?\d)", original)
             (self.anotar if not igual else self.informar)("referencia", clave, "no existe; citado en " + ", ".join(donde[:4]) + (" …" if len(donde) > 4 else ""))
@@ -198,10 +199,12 @@ class Verificador:
         nodos = [(k, n) for k, ns in self.estructura.items() for n in ns]
         partes = []
         for k, n in nodos:
-            num = re.sub("^cap", "APÉNDICE " if re.match("cap[A-Z]", n["num"] or "") else "CAPÍTULO ", n["num"] or "")
+            num = re.sub("^cap", "APÉNDICE " if self.N.es_apendice((n["num"] or "")[3:]) else "CAPÍTULO ", n["num"] or "")
+            if k == "C" and n["tipo"] == "capitulo":
+                partes.append("COMENTARIOS AL")
             if n["tipo"] == "parte" and "parte" in n:
                 num = f"PARTE {n['parte']}"
-            partes.append(("C " if k == "C" else "") + num + " " + (n["titulo"] or "") + " "
+            partes.append(("C " if k == "C" and n["tipo"] != "capitulo" else "") + num + " " + (n["titulo"] or "") + " "
                           + " ".join(b.get("t", "\n") for b in n["bloques"]))
         armado = plano(" ".join(partes))
         en_region = defaultdict(set)
@@ -239,7 +242,14 @@ class Verificador:
         for rid, r in self.regiones.items():
             if r["tipo"] in ("figura", "ecuacion-simple") or rid not in self.trans:
                 continue
-            falta = cifras(r["texto"]) - cifras(self.trans[rid])
+            hay = cifras(re.sub(r"(?<=\d)\\,(?=\d{3}(?!\d))", "", self.trans[rid]))
+            # en las fórmulas la coma decimal suele extraerse con espacios, "0 , 658", o detrás, "0 658,"; y los miles,
+            # con punto o espacio
+            texto = re.sub(r"(\d+)[ ^{}]*,[ ^{}]*(\d+)", lambda m: f"{m[1]},{m[2]}" if f"{m[1]},{m[2]}" in hay else m[0], r["texto"])
+            texto = re.sub(r"(\d+) (\d+),(?!\d)", lambda m: f"{m[1]},{m[2]}" if f"{m[1]},{m[2]}" in hay else m[0], texto)
+            texto = re.sub(r"\d{1,3}(?:[ ^{}]*[. ][ ^{}]*\d{3})+(?!\d)",
+                           lambda m: re.sub(r"\D", "", m[0]) if re.sub(r"\D", "", m[0]) in hay else m[0], texto)
+            falta = cifras(texto) - hay
             if falta:
                 self.anotar("numeros", rid, f"{r['tipo']}, pág. {r['pag']}: " +
                             ", ".join(x + (f" (×{c})" if c > 1 else "") for x, c in list(falta.items())[:12]))

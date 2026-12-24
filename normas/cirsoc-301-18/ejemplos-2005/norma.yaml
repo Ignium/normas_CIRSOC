@@ -1,0 +1,72 @@
+# Ejemplos de Aplicación del CIRSOC 301-2005 (complemento de la norma cirsoc-301-18, edición anterior).
+# Selección: solo lo que no está en los ejemplos de 2018. Quedan afuera los ejemplos 1 a 16 y 18 (actualizados en 2018)
+# y los diagramas de flujo 1 a 5 de la Parte II (resumen de los capítulos de 2005).
+# tipo libro: capítulos corridos, sin artículos ni columna de Comentario. Lo procesa pipeline/libro.py.
+tipo: libro
+id: cirsoc-301-18/ejemplos-2005
+cita: Ejemplos de Aplicación del CIRSOC 301-2005
+edicion: "2005"
+pdfs:                       # se unen en este orden; las páginas se cuentan sobre el conjunto (parte 2 = página + 153)
+  - complementos/ejemplos-2005-parte-1.pdf
+  - complementos/ejemplos-2005-parte-2.pdf
+pagina_impresa: -13         # página impresa = página del conjunto - 13; cada capítulo indica la suya
+
+formulas_dibujadas: true    # barras de fracción y raíces son trazos: juntan su fórmula y permiten borrador.py
+devolver_texto: true        # al achicar o eliminar una figura en ajustes.json, sus renglones vuelven al texto
+maqueta: {margen_sup: 70.0, margen_inf: 763.0}
+
+aviso: >-
+  > **Atención: edición 2005.** Estos ejemplos y tablas aplican el CIRSOC 301-**2005** (basado en AISC LRFD 1999),
+  reemplazado por el CIRSOC 301-2018. Los números de sección, tabla y ecuación citados son los de 2005 y no coinciden
+  con los de 2018. También cambiaron fórmulas, coeficientes y límites: verificar cada uno en el Reglamento vigente antes
+  de usarlo. En el Ejemplo 19 el factor de carga de viento es 1,3.
+
+# desde/hasta: solo se digitalizan esas páginas
+capitulos:
+  - {num: "17", numerado: false, listo: true, desde: 132, hasta: 144, pagina_impresa: -13, archivo: ejemplo-17-viga-carril.md, titulo: "Ejemplo 17. Viga carril de puente grúa. Sección doble te de simple simetría"}
+  - {num: "T", numerado: false, listo: true, desde: 167, hasta: 184, pagina_impresa: -88, archivo: tablas-auxiliares.md, titulo: "Tablas auxiliares 1 a 6"}
+  - {num: "19.1", numerado: false, listo: true, desde: 193, hasta: 200, pagina_impresa: -192, archivo: ejemplo-19-01-esquema-y-acciones.md, titulo: "Ejemplo 19 (nave con entrepiso), parte 1: esquema estructural y análisis de acciones"}
+  - {num: "19.2", numerado: false, listo: true, desde: 201, hasta: 212, pagina_impresa: -192, archivo: ejemplo-19-02-correas-de-techo.md, titulo: "Ejemplo 19 (nave con entrepiso), parte 2: correas de techo"}
+  - {num: "19.3", numerado: false, listo: true, desde: 213, hasta: 216, pagina_impresa: -192, archivo: ejemplo-19-03-vigas-secundarias.md, titulo: "Ejemplo 19 (nave con entrepiso), parte 3: vigas secundarias de entrepiso"}
+  - {num: "19.4", numerado: false, listo: true, desde: 217, hasta: 225, pagina_impresa: -192, archivo: ejemplo-19-04-acciones-portico-p2.md, titulo: "Ejemplo 19 (nave con entrepiso), parte 4: acciones en el pórtico P2"}
+  - {num: "19.5", numerado: false, listo: true, desde: 226, hasta: 230, pagina_impresa: -192, archivo: ejemplo-19-05-viga-vt3.md, titulo: "Ejemplo 19 (nave con entrepiso), parte 5: viga reticulada VT3"}
+  - {num: "19.6", numerado: false, listo: true, desde: 231, hasta: 236, pagina_impresa: -192, archivo: ejemplo-19-06-viga-ve5.md, titulo: "Ejemplo 19 (nave con entrepiso), parte 6: viga de entrepiso VE5"}
+  - {num: "19.7", numerado: false, listo: true, desde: 237, hasta: 248, pagina_impresa: -192, archivo: ejemplo-19-07-columna-c7-c9.md, titulo: "Ejemplo 19 (nave con entrepiso), parte 7: columna C7–C9"}
+  - {num: "19.8", numerado: false, listo: true, desde: 249, hasta: 258, pagina_impresa: -192, archivo: ejemplo-19-08-base-de-columna.md, titulo: "Ejemplo 19 (nave con entrepiso), parte 8: base de la columna C7–C9"}
+  - {num: "19.9", numerado: false, listo: true, desde: 259, hasta: 263, pagina_impresa: -192, archivo: ejemplo-19-09-columna-c5.md, titulo: "Ejemplo 19 (nave con entrepiso), parte 9: columna central biarticulada C5"}
+  - {num: "19.10", numerado: false, listo: true, desde: 264, hasta: 269, pagina_impresa: -192, archivo: ejemplo-19-10-columna-c10.md, titulo: "Ejemplo 19 (nave con entrepiso), parte 10: columna C10 del pórtico P3"}
+fin: 269
+
+# [expresión regular, reemplazo], sobre el texto ya armado
+reemplazos:
+  - ["(?m)^[\uf8eb-\uf8fe](?: [\uf8eb-\uf8fe])*(?:  )?\n\n?", ""]        # corchetes sueltos de una fórmula ya transcripta
+  - ["MPa \ufffd VERIFICA FATIGA ?", "MPa ⇒ VERIFICA FATIGA\n\n"]
+  # números que la extracción desarma, leídos en el PDF
+  - ["P_2 = ,0 75 ⋅ ,7 37 = ,5 53 kN", "P_2 = 0,75 ⋅ 7,37 = 5,53 kN"]
+  - ["P_3 = ,0 75 ⋅ ,7 78 = ,5 84 kN", "P_3 = 0,75 ⋅ 7,78 = 5,84 kN"]
+  - ["P_2 = 8,0 ⋅ ,7 37 = ,5 90 kN", "P_2 = 0,8 ⋅ 7,37 = 5,90 kN"]
+  - ["P_3 = 8,0 ⋅ ,7 78 = ,6 22 kN", "P_3 = 0,8 ⋅ 7,78 = 6,22 kN"]
+  - ["α = ,5 44 °", "α = 5,44°"]
+  - ["∑\\^Pu\\^=\\^\\{111\\}[^\\n]*", "\n\n∑P_u = 111,44 ⋅ 2 + 211 = 433,88 kN"]
+  - ["∑\\^Pei\\^=\\^\\{5453\\}[^\\n]*", "∑P_{ei} = 5453 ⋅ 2 = 10906 kN"]
+  - ["∑\\^Pei\\^=\\^\\{10906kN\\}", "∑P_{ei} = 10906 kN"]
+  - ["∑ P_u = 96, 37 \\+ 16, 67 \\+ 141, 76 = 254 8, kN", "∑P_u = 96,37 + 16,67 + 141,76 = 254,8 kN"]
+  - ["Z_u = ,0 54 ⋅ \\( 55 / 4 \\) ⋅ 47 \\+ 44, 08 = 393 1, kN", "Z_u = 0,54 ⋅ (55/4) ⋅ 47 + 44,08 = 393,1 kN"]
+  - [" • (?=VERIFICA|k=1|Q= )", " ⇒ "]
+  - ["de la placa d_b  \\nFigura 19-34\\)", "de la placa (Figura 19-34)"]
+  - ["(X_1 = 22 616 MPa)  \\n2\\n", "\\1\\n"]
+  # erratas del original
+  - ["F=9,70 / 5=1,82 kN", "F=9,70 [sic: M = 9,10] / 5=1,82 kN"]
+  - ["(L_b = 500 cm / 3 = 167 )m\\b", "\\1m [sic: cm]"]
+  - ["(longitud L_b=1,67 )cm", "\\1cm [sic: m]"]
+  - ["(λ_p =48,53) (< λ_b = 81,50 < λ_r = )220", "\\1 [sic: 48,63] \\g<2>220 [sic: 208,2]"]
+  - ["\\(3\\) 1,2 D \\+ 1,6 L \\+ L \\(A", "(3) 1,2 D + 1,6 L [sic: L_r] + L (A"]
+  - ["(M_1= 1,4\\. \\(-2,83\\) = -39,62 kN\\.m)", "\\1 [sic: -3,962]"]
+  - ["(\\(137,92\\) \\+ \\(9,11\\) \\+ 0,5\\. \\(-0,19\\) = )-190,02 kN\\.m", "\\1-190,02 kN.m [sic: la suma escrita da +190,02]"]
+  - ["\\(-1116,29\\)", "(-1116,29) [sic: -116,29]"]
+  - ["N_1= 1,4\\. \\(-19,45\\)", "N_1= 1,4. (-19,45) [sic: 19,45]"]
+  - ["(= 110,6 kN > N_u = 110,93 kN)", "\\1 [sic: es menor, por 0,3 %]"]
+  - ["(J = \\[\\(1,59\\)\\^3\\. 21\\] / 3 = 25,04 cm\\^4)", "\\1 [sic: la cuenta da 28,1]"]
+  - ["(= 130,3 kN\\.) < (P_\\{u1\\} = 124,8 kN)", "\\1 < [sic: >] \\2"]
+  - ["(= 126,9 MPa) > (f_v = 225,44 MPa)", "\\1 > [sic: <] \\2"]
+  - ["Por lo tanto S_\\{eff\\} = S_x = 121,2 cm\\^3", "Por lo tanto S_{eff} = S_x = 121,2 cm^3 [sic: 121,2 es S_y; en la cuenta siguiente se usa S_x = 273,4]"]

@@ -12,7 +12,9 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 def seccion_capitulo(N, c):
     """Texto del capítulo c['capitulo'] entre los encabezados c['desde'] y c['hasta'] (o hasta el final)."""
-    archivo = next((N.salida / "capitulos").glob(f"cap-{c['capitulo']:02d}-*.md"))
+    # la norma puede tener la simbología o el glosario fuera de los capítulos: entonces indica `archivo`
+    archivo = N.salida / "capitulos" / c["archivo"] if "archivo" in c else \
+        next((N.salida / "capitulos").glob(f"cap-{c['capitulo']:02d}-*.md"))
     sec = archivo.read_text(encoding="utf-8").split(c["desde"], 1)[1]
     return sec.split(c["hasta"], 1)[0] if c.get("hasta") else sec
 
@@ -23,8 +25,8 @@ def notacion(N):
     for linea in seccion_capitulo(N, c).splitlines():
         es_com = linea.startswith(">")
         l = linea.lstrip("> ").strip()
-        pre = c["comentario"] + " "
-        if l.startswith(pre):
+        pre = c.get("comentario", "") + " "
+        if pre != " " and l.startswith(pre):
             com.append(c["comentario"])
             l = l[len(pre):]
         if not l or l.startswith("**Comentario") or re.match(r"\*\*C \d", l):
@@ -76,7 +78,7 @@ def indice(N):
         out.append(f"| {i['nombre']} | {i['titulo']} | `capitulos/{a['archivo']}` | {i['resumen']} |")
     out += ["", "## Secciones por capítulo", ""]
     for c in ind["capitulos"]:
-        rotulo = "Capítulo" if isinstance(c["num"], int) else "Apéndice"
+        rotulo = "Capítulo" if not N.es_apendice(c["num"]) else "Apéndice"
         out += [f"### {rotulo} {c['num']}. {c['titulo']}".rstrip(". ") + f" — `capitulos/{c['archivo']}`", ""]
         out += [f"- {num}. {tit}" for num, tit in c["secciones"]]
         out.append("")

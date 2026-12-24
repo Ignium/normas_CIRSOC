@@ -48,7 +48,8 @@ def detectar_regiones(p, N):
     if lamina:  # la página entera es una sola región
         lin = [i for i, l in enumerate(p["lineas"]) if l["t"]]
         cajas = [p["lineas"][i] for i in lin] + [dict(zip(("x0", "y0", "x1", "y1"), b)) for b in p["imagenes"] + p["tablas"]]
-        return [{"col": lamina.get("columna", "R" if p["limite"] else "U"), "tipo": lamina.get("tipo", "figura"),
+        columna = N.seccion_de(p["n"]).get("columna", "R" if p["limite"] else "U")
+        return [{"col": lamina.get("columna", columna), "tipo": lamina.get("tipo", "figura"),
                  "x0": min(c["x0"] for c in cajas), "y0": min(c["y0"] for c in cajas),
                  "x1": max(c["x1"] for c in cajas), "y1": max(c["y1"] for c in cajas), "lin": lin, "lamina": True}]
     L = p["lineas"]
@@ -85,7 +86,7 @@ def detectar_regiones(p, N):
             if bb[3] - bb[1] < 30 or bb[2] - bb[0] < 8:
                 continue  # imágenes mínimas (símbolos incrustados en el texto)
             cx = (bb[0] + bb[2]) / 2
-            if col != "U":
+            if p["limite"]:
                 col_img = "R" if cx < p["limite"] else "C"
                 if bb[0] < p["limite"] - 20 < p["limite"] + 20 < bb[2]:
                     # imagen que cruza ambas columnas: va con la columna de su título
@@ -137,7 +138,7 @@ def detectar_regiones(p, N):
         titulos_tabla = [L[i] for i in idx if marca.get(i) == "tabla-titulo"]
         for bb in p.get("tablas", []):
             cx = (bb[0] + bb[2]) / 2
-            if col != "U" and ((col == "R") != (cx < p["limite"])) and not (bb[0] < p["limite"] < bb[2]):
+            if p["limite"] and ((col == "R") != (cx < p["limite"])) and not (bb[0] < p["limite"] < bb[2]):
                 continue
             cerca = any(bb[1] - 70 <= t["y0"] <= bb[3] + 10 for t in titulos_tabla)
             continua = any("(continuaci" in l["t"].lower() for l in txt) or (bb[1] < 80 and not titulos_tabla)
@@ -258,7 +259,7 @@ def detectar_regiones(p, N):
             previo = L[orden_r[k - 1]]
             if l["col"] == r["col"] and l["neg"] and "Italic" not in l["f"] and \
                     (RE_ART_R.match(l["t"]) or RE_ART_C.match(l["t"])) and \
-                    re.match(r"^(C\s?)?\d+(\.\d+)+\.\s+\S", l["t"]) and l["y0"] - previo["y1"] > 6:
+                    re.match(r"^(C\s?)?" + (r"[A-Z\d]" if N.capitulos_con_letra else r"\d+") + r"(\.\d+)+\.\s+\S", l["t"]) and l["y0"] - previo["y1"] > 6:
                 r["lin"] = orden_r[:k]
                 r["y1"] = previo["y1"] + 2
                 r["_cortada"] = True
@@ -291,7 +292,7 @@ def agregar_nuevas(p, regs, ajustes):
 
 def sangria(p, l, ancho):
     """Posición del renglón en su columna justificada: sangría y si termina antes del margen derecho."""
-    if l["col"] == "U":
+    if not p["limite"]:
         izq, der = min(x["x0"] for x in p["lineas"] if x["t"]), max(x["x1"] for x in p["lineas"] if x["t"])
     else:
         izq = p["limite"] + 7 if l["col"] == "C" else p["limite"] - 7 - ancho
@@ -368,18 +369,31 @@ def unir(a, b, numeros=False):
     return a + " " + b
 
 
-def parrafos(items, patron_art):
-    """Agrupa líneas en párrafos. Devuelve lista de dicts."""
+# renglón que define un símbolo: "A_g el área bruta…", "I_{yc}, I_{yt} los momentos…", "= 0,75 para…"
+SIMBOLO = r"(?:[^\W\d_yoeuYOEU]['*]?|[^\s,_]{1,3}_(?:\{[^}]*\}|\w+)['*]?)"
+RE_DEFINICION = re.compile(rf"^(?:= ?\d|(?!A l[ao]s?\b){SIMBOLO}(?:\s*[,;y]\s*{SIMBOLO})*\s+(?:el|la|los|las|=|1,0|menor|mayor|valor)(?=\s))")
+
+
+# palabra que no puede cerrar una oración: el renglón siguiente la continúa
+RE_ORACION_ABIERTA = re.compile(r"\b(?:secci[oó]n(?:es)?|cap[ií]tulos?|expresi[oó]n(?:es)?|tablas?|figuras?|y|o|e|a|de|del|en|con|"
+                                r"por|para|que|el|la|los|las|un|una|si|sin|se|al|según)$|,$", re.I)
+
+
+def parrafos(items, patron_art, con_titulo=False, patron_cap=None):
+    """Agrupa líneas en párrafos. Devuelve lista de dicts. con_titulo: ver Norma.articulos_con_titulo.
+    patron_cap: el encabezado de un capítulo siempre abre párrafo, aunque la página anterior termine sin punto."""
     out = []
     actual = None
     cerrado = True
     previo_blanco = True
     ult = None  # (página, y1) de la última línea con texto
+    pagina_nueva = False
     for it in items:
         if it["k"] == "pag":
             if actual and re.search(r"[.:;]\s*$", actual["t"]):
                 cerrado = True
             previo_blanco = cerrado
+            pagina_nueva = True
             continue
         if it["k"] == "reg":
             out.append({"reg": it["id"], "tipo": it["tipo"], "pag": it["pag"]})
@@ -401,9 +415,24 @@ def parrafos(items, patron_art):
             cerrado = True
             previo_blanco = True
         ult = (it["pag"], it["y1"])
+        # oración cortada por el cambio de página, aunque haya renglones en blanco al pie o al comienzo
+        if con_titulo and pagina_nueva and actual and not actual["negtodo"] and not actual["t"].startswith("- ") \
+                and not re.search(r"[.:;]\s*$", actual["t"]) and not RE_LISTA.match(t) and not RE_DEFINICION.match(t) \
+                and not re.match(r"(?:siendo|con|donde)\s*:", t) and (t[0].islower() or RE_ORACION_ABIERTA.search(actual["t"])):
+            cerrado = previo_blanco = False
+        pagina_nueva = False
         tras_titulo = bool(actual) and actual["negtodo"] and not cerrado
         nuevo_art = bool(patron_art.match(t)) and it["neg"] and "Italic" not in it["f"] and (previo_blanco or tras_titulo)
+        de_indice = con_titulo and it["neg"] and bool(patron_art.match(t)) \
+            and not patron_art.sub("", it["prefneg"], count=1).strip(" .") \
+            and not (actual and not cerrado and not actual["t"].startswith("- ") and RE_ORACION_ABIERTA.search(actual["t"]))
+        if de_indice:
+            nuevo_art, cerrado, t = False, True, "- " + t
+        if patron_cap and it["neg"] and patron_cap.match(t) or con_titulo and t.startswith("•"):
+            cerrado = True
         nueva_lista = bool(RE_LISTA.match(t)) and (previo_blanco or (actual and re.search(r"[.:;]\s*$", actual["t"])))
+        if con_titulo and actual and re.search(r"[.:;]\s*$", actual["t"]) and RE_DEFINICION.match(t):
+            cerrado = True
         if cerrado and "sang" in it and actual is not None and "sang" in actual and sigue_de_pagina(actual, it):
             cerrado = False
         otro_item = "sang" in it and actual is not None and "sang" in actual and item_nuevo(actual, it)
@@ -448,7 +477,8 @@ def nodos(pars, patron, N, prefijo_c=False):
             res.append(actual)
             continue
         t = p["t"]
-        mcap = N.re_capitulo.match(t) if not prefijo_c else None
+        re_cap = N.re_capitulo_c if prefijo_c else N.re_capitulo
+        mcap = re_cap.match(t) if re_cap else None
         if mcap and p["neg"]:
             actual = {"num": "cap" + mcap.group(1), "titulo": mcap.group(2).strip(), "tipo": "capitulo",
                       "bloques": [], "pag": p["pag"]}
@@ -460,11 +490,17 @@ def nodos(pars, patron, N, prefijo_c=False):
                       "bloques": [], "pag": p["pag"]}
             res.append(actual)
             continue
+        if prefijo_c and actual["tipo"] == "capitulo" and not actual["titulo"] and not actual["bloques"] \
+                and p["negtodo"] and t == t.upper():  # «COMENTARIOS AL CAPÍTULO B.» y el título en otro renglón
+            actual["titulo"] = t
+            continue
         m = patron.match(t) if p.get("inicio_art") else None
         if m:
-            num = m.group(1)
+            num = re.sub(r"[\s.]*\(", "(", m.group(1))  # «B.3.4.(a)» y «J.2.2(a)» se numeran igual
             resto = t[m.end():].strip()
             es_titulo = p["negtodo"] and len(t) < 160 and not re.search(r"[.:]\s*$", resto or ".")
+            if N.articulos_con_titulo:  # aunque tenga símbolos sin negrita: «8.2.1. Factor amplificador B_1 …»
+                es_titulo = len(t) < 250
             if not resto:
                 es_titulo = False
             if es_titulo:
@@ -518,8 +554,8 @@ def main(N):
             cabeceras_de_parte(p, N)
     ancho = N.maqueta.get("ancho_columna")  # solo si las columnas son justificadas y con sangría francesa
     estructura = {
-        "R": nodos(parrafos(flujo(cuerpo, ["R"], ancho), N.re_art_r), N.re_art_r, N),
-        "C": nodos(parrafos(flujo(cuerpo, ["C"], ancho), N.re_art_c), N.re_art_c, N, True),
+        "R": nodos(parrafos(flujo(cuerpo, ["R"], ancho), N.re_art_r, N.articulos_con_titulo, N.re_capitulo), N.re_art_r, N),
+        "C": nodos(parrafos(flujo(cuerpo, ["C"], ancho), N.re_art_c, N.articulos_con_titulo, N.re_capitulo_c), N.re_art_c, N, True),
     }
     # láminas (Reglamento y Comentario, en el orden del PDF): van al final de su capítulo
     capitulos = [n for n in estructura["R"] if n["tipo"] == "capitulo"]
@@ -529,7 +565,8 @@ def main(N):
     for a in N.anexos:
         pags = [p for p in paginas if N.con_contenido(p["n"]) is a]
         # los párrafos se cortan con la numeración del anexo; los nodos, con la general
-        estructura[a["nombre"]] = nodos(parrafos(flujo(pags, ["U"], ancho), re.compile(a["articulo"])), N.re_art_r, N)
+        estructura[a["nombre"]] = nodos(parrafos(flujo(pags, ["U"], ancho), re.compile(a["articulo"]), N.articulos_con_titulo),
+                                       N.re_art_r, N)
     for k, v in estructura.items():
         print(k, "nodos", len(v), Counter(n["tipo"] for n in v))
     (N.trabajo / "estructura.json").write_text(json.dumps(estructura, ensure_ascii=False, indent=1), encoding="utf-8")

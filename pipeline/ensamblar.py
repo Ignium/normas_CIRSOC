@@ -150,16 +150,31 @@ class Ensamblador:
 
     # ---------- bloques ----------
     def bloques_md(self, bloques, prefijo=""):
-        out = []
+        """Una transcripción que empieza con «<<» sigue el párrafo anterior, y una que termina con «>>» se une al siguiente:
+        son renglones con fórmulas de altura doble en medio de un párrafo."""
+        out, unir = [], False
+
+        def agregar(md):
+            nonlocal unir
+            cuerpo = md[len(prefijo):]
+            antes, unir = unir or cuerpo.startswith("<<"), cuerpo.endswith(">>")
+            cuerpo = re.sub(r"^<<\s*|\s*>>$", "", cuerpo)
+            if antes and out:
+                out[-1] += " " + cuerpo
+            else:
+                out.append(prefijo + cuerpo)
+
         for b in bloques:
             if "reg" in b:
                 md = self.region_md(b["reg"], prefijo)
                 if md:
-                    out.append(md)
+                    agregar(md)
             else:
                 t = limpiar(b["t"])
+                for patron, nuevo in self.N.cfg.get("reemplazos", []):
+                    t = re.sub(patron, nuevo, t)
                 if t:
-                    out.append(prefijo + t)
+                    agregar(prefijo + t)
         return out
 
     # ---------- capítulos ----------
@@ -184,6 +199,8 @@ class Ensamblador:
         for n in C:
             if n["tipo"] == "parte":
                 n["num"] = f"parte@{n['pag']}"
+            if n["tipo"] == "capitulo":
+                n["titulo"] = None
             if n["num"] is None:
                 if ultimo:
                     ultimo["bloques"].extend(n["bloques"])
@@ -196,7 +213,8 @@ class Ensamblador:
             for n in cap["nodos"]:
                 if n["tipo"] == "parte" and com.get(f"parte@{n['pag']}"):
                     asignados[f"parte@{n['pag']}"] = com[f"parte@{n['pag']}"]
-            propios = [k for k in com if not k.startswith("parte@") and clave_numero(k)[:1] == clave_numero(str(cap["num"]))]
+            asignados["cap"] = com.get(f"cap{cap['num']}", [])
+            propios = [k for k in com if not k.startswith(("parte@", "cap")) and clave_numero(k)[:1] == clave_numero(str(cap["num"]))]
             for k in sorted(propios, key=clave_numero):
                 if k in nums_r:
                     asignados[k].extend(com[k])
@@ -216,7 +234,7 @@ class Ensamblador:
             if cuerpo:
                 out.append("\n>\n".join([f"> **Comentario (Parte {n['parte']}).**"] + cuerpo))
             return "\n\n".join(out)
-        prof = num.count(".") + 1
+        prof = num.count(".") + num.count("(") + 1
         out = []
         if n["tipo"] == "titulo":
             nivel = min(6, prof)
@@ -244,22 +262,33 @@ class Ensamblador:
             out.append("\n>\n".join(cuerpo))
         return "\n\n".join(out)
 
+    def paginas_comentario(self, cap):
+        """Páginas del Comentario en su propio PDF, si está separado del Reglamento (`comentario_desde`)."""
+        antes = self.N.cfg.get("comentario_desde")
+        pags = [c["pag"] - antes + 1 for cs in cap["comentarios"].values() for c in cs] if antes else []
+        return f"; del PDF de Comentarios: {min(pags)}–{max(pags)}" if pags else ""
+
     def escribir_capitulos(self):
         caps = self.capitulos()
         SALIDA = self.N.salida
         (SALIDA / "capitulos").mkdir(parents=True, exist_ok=True)
         indice = []
         for cap in caps:
-            es_cap = isinstance(cap["num"], int)
-            nombre = f"cap-{cap['num']:02d}" if es_cap else f"apendice-{cap['num']}"
+            es_cap = not self.N.es_apendice(cap["num"])
+            num = f"{cap['num']:02d}" if es_cap and isinstance(cap["num"], int) else cap["num"]
+            nombre = f"cap-{num}" if es_cap else f"apendice-{num}"
             nombre = f"{nombre}-{slug(titulo_bonito(cap['titulo']))}".rstrip("-") + ".md"
             rotulo = f"{'Capítulo' if es_cap else 'Apéndice'} {cap['num']}. {titulo_bonito(cap['titulo'])}".strip()
             pags = [n["pag"] for n in cap["nodos"] if n.get("pag")] + [self.regs[r]["pag"] for r in cap["laminas"]]
             partes = [f"# {rotulo}",
                       f"*Reglamento {self.N.cita} ({self.N.edicion}). Texto del Reglamento (vinculante) seguido, "
                       f"en bloques citados, del Comentario (no vinculante). Páginas del PDF original: "
-                      f"{cap['pag']}–{max(pags) if pags else cap['pag']}.*"]
+                      f"{cap['pag']}–{max(pags) if pags else cap['pag']}{self.paginas_comentario(cap)}.*"]
             partes.extend(self.bloques_md(cap["intro"]))
+            general = [b for c in cap["comentarios"]["cap"] for b in self.bloques_md(c["bloques"], prefijo="> ")]
+            if general:
+                partes.append("\n>\n".join([f"> **Comentario general {'del Capítulo' if es_cap else 'del Apéndice'} "
+                                            f"{cap['num']}.**"] + general))
             for n in cap["nodos"]:
                 partes.append(self.nodo_md(n, cap["comentarios"].get(n["num"] or f"parte@{n['pag']}", [])))
             if cap["laminas"]:
@@ -279,7 +308,8 @@ class Ensamblador:
         secciones = []
         for n in nodos:
             if n["tipo"] == "capitulo":
-                partes.append(f"## Capítulo {pre}{n['num'][3:]}. {titulo_bonito(n['titulo'])}")
+                rotulo = "Apéndice" if self.N.capitulos_con_letra and self.N.es_apendice(n["num"][3:]) else "Capítulo"
+                partes.append(f"## {rotulo} {pre}{n['num'][3:]}. {titulo_bonito(n['titulo'])}".rstrip(". "))
                 secciones.append((f"{pre}{n['num'][3:]}", titulo_bonito(n["titulo"])))
                 partes.extend(self.bloques_md(n["bloques"]))
             elif n["tipo"] == "intro":
@@ -324,6 +354,9 @@ def aplicar_correcciones(N):
             else:
                 lineas[i] = c["linea"]
         else:
+            if c["buscar"] not in lineas[i]:
+                errores.append(f"{c['contiene'][:50]!r}: el renglón no contiene {c['buscar'][:50]!r}")
+                continue
             lineas[i] = lineas[i].replace(c["buscar"], c["reemplazar"])
         a.write_text("\n".join(lineas), encoding="utf-8")
         n += 1

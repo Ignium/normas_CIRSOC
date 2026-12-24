@@ -17,6 +17,16 @@ PROCESOS = min(4, max(1, (os.cpu_count() or 2) - 2))
 LOTE = 20  # páginas por tarea
 
 
+def unir_pdfs(N, base):
+    """Une los PDF de `pdfs` (norma.yaml) en trabajo/unido.pdf. Las páginas se cuentan sobre el conjunto."""
+    N.trabajo.mkdir(parents=True, exist_ok=True)
+    with pymupdf.open() as total:
+        for f in N.cfg["pdfs"]:
+            with pymupdf.open(base / f) as doc:
+                total.insert_pdf(doc, links=False)
+        total.save(N.pdf, garbage=3, deflate=True)
+
+
 def limite_columnas(page_dict, N):
     """Coordenada x que separa Reglamento (izq.) de Comentario (der.)."""
     for b in page_dict["blocks"]:
@@ -86,8 +96,9 @@ def prefijo_negrita(spans):
     return re.sub(r"\s+", " ", out).strip()
 
 
-def lineas_pagina(d, limite, N):
-    """Agrupa los fragmentos de una página en líneas físicas por columna."""
+def lineas_pagina(d, limite, N, columna="U"):
+    """Agrupa los fragmentos de una página en líneas físicas por columna. `columna` es la de las páginas que
+    tienen una sola: U, o bien R o C si el Reglamento y el Comentario están en PDF separados."""
     frag = []
     for b in d["blocks"]:
         if b["type"] != 0:
@@ -102,7 +113,7 @@ def lineas_pagina(d, limite, N):
             if y1 < N.maqueta["margen_sup"] or y0 > N.maqueta["margen_inf"]:
                 continue
             if limite is None:
-                col = "U"
+                col = columna
             else:
                 col = "R" if x0 < limite - 3 else "C"
             negrita = any(("Bold" in s["font"]) for s in l["spans"] if s["text"].strip())
@@ -168,8 +179,9 @@ def extraer_paginas(id_norma, desde, hasta):
         page = doc[n - 1]
         d = page.get_text("dict", flags=pymupdf.TEXT_PRESERVE_WHITESPACE)
         sec = N.seccion_de(n)
-        limite = limite_columnas(d, N) if sec["tipo"] == "cuerpo" else None
-        lineas = lineas_pagina(d, limite, N)
+        columna = sec.get("columna", "U")
+        limite = limite_columnas(d, N) if sec["tipo"] == "cuerpo" and columna == "U" else None
+        lineas = lineas_pagina(d, limite, N, columna)
         imagenes = [[round(v, 1) for v in i["bbox"]] for i in page.get_image_info()]
         tablas = []
         if sec["tipo"] != "omitir":
@@ -190,6 +202,8 @@ def main(N):
     if N.es_libro:
         import libro
         return libro.extraer(N)
+    if N.cfg.get("pdfs"):
+        unir_pdfs(N, N.carpeta)
     with pymupdf.open(N.pdf) as doc:
         total = len(doc)
     desde = range(1, total + 1, LOTE)

@@ -1,0 +1,178 @@
+[
+ {
+  "archivo": "cap-B",
+  "contiene": "> β.σ_{ln (R/Q)}",
+  "exacta": true,
+  "linea": "> $$ \\beta \\cdot \\sigma_{\\ln(R/Q)} $$"
+ },
+ {
+  "archivo": "cap-B",
+  "contiene": "σ_{ln (R/Q}",
+  "buscar": "σ_{ln (R/Q}_)",
+  "reemplazar": "$\\sigma_{\\ln(R/Q)}$"
+ },
+ {
+  "archivo": "cap-B",
+  "contiene": "V_R = σ_R / R_m V_Q",
+  "linea": "> $$ V_R = \\sigma_R / R_m \\qquad V_Q = \\sigma_Q / Q_m $$"
+ },
+ {
+  "archivo": "cap-B",
+  "contiene": "0,15 φ_c A_g F_y",
+  "linea": "$$ 0{,}15\\,\\phi_c\\,A_g\\,F_y\\,(10^{-1}) $$"
+ },
+ {
+  "archivo": "cap-B",
+  "contiene": "S_{ser} ≤ S_{lím}",
+  "linea": "$$ S_{ser} \\le S_{lím} $$"
+ },
+ {
+  "archivo": "cap-B",
+  "contiene": "k_c (h/t_w = 5,70 E / F",
+  "linea": null
+ },
+ {
+  "archivo": "cap-B",
+  "contiene": "es posible obtener un k_c < 0,42",
+  "buscar": "es posible obtener un k_c < 0,42 aplicando la expresión de k_c. Si h/t_w > 5,70 E / F se usará en la expresión para determinar y",
+  "reemplazar": "es posible obtener un k_c < 0,42 aplicando la expresión de k_c. Si $h/t_w > 5{,}70\\sqrt{E/F_y}$ se usará en la expresión para determinar $k_c$ ($h/t_w = 5{,}70\\sqrt{E/F_y}$), que corresponde al límite igual a 0,35."
+ },
+ {
+  "archivo": "simbologia",
+  "contiene": "x excentricidad de la unión",
+  "buscar": "x excentricidad",
+  "reemplazar": "$\\bar{x}$ excentricidad"
+ },
+ {
+  "archivo": "simbologia",
+  "contiene": "r_o radio de giro polar",
+  "buscar": "r_o radio",
+  "reemplazar": "$\\bar{r}_o$ radio"
+ },
+ {
+  "archivo": "cap-D",
+  "contiene": "x la excentricidad de la unión",
+  "buscar": "x la excentricidad",
+  "reemplazar": "$\\bar{x}$ la excentricidad"
+ },
+ {
+  "archivo": "cap-D",
+  "contiene": "siendo: Para L ≥ 2 w",
+  "buscar": "siendo: Para L ≥ 2 w … U = 1,0 Para 2 w > L ≥ 1,5 w … U = 0,87 Para 1,5 w > L ≥ w … U = 0,75",
+  "reemplazar": "siendo:\n\n- Para L ≥ 2 w: U = 1,0\n- Para 2 w > L ≥ 1,5 w: U = 0,87\n- Para 1,5 w > L ≥ w: U = 0,75"
+ },
+ {
+  "archivo": "cap-E",
+  "contiene": "_or el radio de giro polar",
+  "buscar": "_or el radio",
+  "reemplazar": "$\\bar{r}_o$ el radio"
+ },
+ {
+  "archivo": "cap-E",
+  "contiene": "^a la mayor esbeltez",
+  "buscar": "^a la mayor esbeltez de una barra componente. _ir",
+  "reemplazar": "$\\dfrac{a}{r_i}$ la mayor esbeltez de una barra componente."
+ },
+ {
+  "archivo": "cap-E",
+  "contiene": "λ_1 =^a _ir",
+  "buscar": "λ_1 =^a _ir a la distancia",
+  "reemplazar": "$\\lambda_1 = \\dfrac{a}{r_i}$\n\na la distancia"
+ },
+ {
+  "archivo": "cap-F",
+  "contiene": "λ la esbeltez del ala: para doble Te",
+  "buscar": "(b_f /2_{tf})",
+  "reemplazar": "(b_f / 2t_f)"
+ },
+ {
+  "archivo": "cap-F",
+  "contiene": "λ la esbeltez del ala = (b_f /2_{tf})",
+  "buscar": "(b_f /2_{tf})",
+  "reemplazar": "(b_f / 2t_f)"
+ },
+ {
+  "archivo": "cap-G",
+  "contiene": "A_w = b_f t_f (h/t_w) = b/t_f",
+  "buscar": "A_w = b_f t_f (h/t_w) = b/t_f k_v = 1,2",
+  "reemplazar": "A_w = b_f t_f\n\n(h/t_w) = b/t_f\n\nk_v = 1,2"
+ },
+ {
+  "archivo": "cap-H",
+  "contiene": "= al valor que resulte",
+  "buscar": "de primer orden. = al valor",
+  "reemplazar": "de primer orden.\n\n= al valor"
+ },
+ {
+  "archivo": "cap-J",
+  "contiene": "U_{bs} = 1,0 si la tensión",
+  "buscar": "es uniforme = 0,5",
+  "reemplazar": "es uniforme\n\nU_{bs} = 0,5"
+ },
+ {
+  "archivo": "apendice-5",
+  "contiene": "R 0,95 para ensayos",
+  "buscar": "en MPa. R 0,95 para ensayos sobre probetas tomadas del alma. R 1,00",
+  "reemplazar": "en MPa.\n>\n> R = 0,95 para ensayos sobre probetas tomadas del alma.\n>\n> R = 1,00"
+ },
+ {
+  "archivo": "apendice-6",
+  "contiene": "P_f la fuerza de compresión en el ala",
+  "buscar": "en kN. = π^2. E. I_{yc} .(10)^{-1} / L_b^2 I_{yc} el momento",
+  "reemplazar": "en kN. P_f = π^2 E I_{yc} (10)^{-1} / L_b^2\n>\n> I_{yc} el momento"
+ },
+ {
+  "archivo": "apendice-6",
+  "contiene": "= 1 + (M_S / M_L)^2 M_S el",
+  "buscar": "^2 M_S el",
+  "reemplazar": "^2\n>\n> M_S el"
+ },
+ {
+  "archivo": "apendice-7",
+  "contiene": "subíndices que hacen referencia",
+  "buscar": "considerada. ∑ la",
+  "reemplazar": "considerada.\n>\n> ∑ la"
+ },
+ {
+  "archivo": "cap-C",
+  "contiene": "Resulta (P_u / P_y) = 1960",
+  "buscar": "= 0,5 luego τ_b = 1 E = 0,80x200000MPa = 160.000 MPa G =",
+  "reemplazar": "= 0,5 luego τ_b = 1\n>\n> E = 0,80x200000MPa = 160.000 MPa\n>\n> G ="
+ },
+ {
+  "archivo": "cap-C",
+  "contiene": "Δ_{2ºorden} = 5,65 cm",
+  "buscar": "Δ_{2ºorden} = 5,65 cm Factor de Amplificación de desplazamiento lateral = 3,83 Factor de Amplificación del Momento en la base = 3,32 Momento de Primer Orden = 10,37 kNx457cmx0,02 = 47,4 kNm Momento de 2º Orden = M_u= 47,4x3,32 = 157,4 kNm Verificación de la expresión de interacción: (P_u / φ_cP_n) + (8/9)(M_u /φ_b M_n) = 1,00",
+  "reemplazar": "- $\\Delta_{2ºorden}$ = 5,65 cm\n> - Factor de Amplificación de desplazamiento lateral = 3,83\n> - Factor de Amplificación del Momento en la base = 3,32\n> - Momento de Primer Orden = 10,37 kN x 457 cm x 0,02 [sic] = 47,4 kNm\n> - Momento de 2º Orden = M_u = 47,4 x 3,32 = 157,4 kNm\n> - Verificación de la expresión de interacción: (P_u / φ_c P_n) + (8/9)(M_u / φ_b M_n) = 1,00"
+ },
+ {
+  "archivo": "cap-C",
+  "contiene": "Δ_{1ºorden} = 1,47 cm",
+  "buscar": "Δ_{1ºorden} = 1,47 cm Momento de Primer Orden = 10,37 kNx457cmx0,02 = 47,4 kNm Amplificador de Segundo Orden = 1/[1-P_u / (HL/Δ_{1ºorden})] = 2,55 M_{u(P-}_Δ_) = 2,55xM_{1ºorden} = 2,55x47,4 = 121 kNm Verificación de la expresión de interacción: (P_u / φ_cP_n) + (8/9)( M_{u(P-}_Δ_) /φ_b M_n) = 0,91",
+  "reemplazar": "- $\\Delta_{1ºorden}$ = 1,47 cm\n> - Momento de Primer Orden = 10,37 kN x 457 cm x 0,02 [sic] = 47,4 kNm\n> - Amplificador de Segundo Orden = $1/[1 - P_u/(HL/\\Delta_{1ºorden})]$ = 2,55\n> - $M_{u(P-\\Delta)} = 2{,}55 \\times M_{1ºorden} = 2{,}55 \\times 47{,}4$ = 121 kNm\n> - Verificación de la expresión de interacción: $(P_u/\\phi_c P_n) + (8/9)(M_{u(P-\\Delta)}/\\phi_b M_n)$ = 0,91\n>\n> *Nota de transcripción:* 10,37 kN x 457 cm = 47,4 kNm resulta con el factor 0,01 (cm a m), no con 0,02."
+ },
+ {
+  "archivo": "cap-I",
+  "contiene": ".",
+  "exacta": true,
+  "linea": null
+ },
+ {
+  "archivo": "cap-F",
+  "contiene": "cuando λ ≤ 0 7,. El pandeo",
+  "buscar": "λ ≤ 0 7,. El pandeo",
+  "reemplazar": "λ̄ ≤ 0,7. El pandeo"
+ },
+ {
+  "archivo": "cap-F",
+  "contiene": "para el valor λ ≥ 1, 24 y",
+  "buscar": "λ ≥ 1, 24 y",
+  "reemplazar": "λ̄ ≥ 1,24 y"
+ },
+ {
+  "archivo": "cap-E",
+  "contiene": "φ_c = 0, 85",
+  "buscar": "0, 85",
+  "reemplazar": "0,85"
+ }
+]

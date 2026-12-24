@@ -34,6 +34,8 @@ class Norma:
         if self.cfg.get("pdfs"):
             self.pdf = self.trabajo / "unido.pdf"
         self.secciones = self.cfg.get("secciones", [])
+        # capítulos A, B… y apéndices 1, 2… (CIRSOC 301); lo habitual es al revés
+        self.capitulos_con_letra = self.cfg.get("numeracion", {}).get("capitulos_con_letra", False)
         self.anexos = [s for s in self.secciones if s["tipo"] == "anexo"]
         self.maqueta = self.cfg["maqueta"]
         self.re_sello = re.compile(self.cfg["sello"]) if self.cfg.get("sello") else None
@@ -41,6 +43,8 @@ class Norma:
             return
         num = self.cfg["numeracion"]
         self.re_art_r = re.compile(num["articulo"])
+        # los artículos siempre tienen título en negrita; si solo el número va en negrita, es un índice de secciones
+        self.articulos_con_titulo = num.get("articulos_con_titulo", False)
         self.re_art_c = re.compile(num["articulo_comentario"])
         self.re_ecuacion = re.compile(r"\((" + num["ecuacion"] + r")\)\s*$")
         # opcional: ecuaciones numeradas sin paréntesis ("C 1.5-1")
@@ -49,6 +53,8 @@ class Norma:
         # si antes del número dice esto, el renglón cita la ecuación y no la define
         self.re_cita_ecuacion = re.compile(num.get("cita_ecuacion", r"(ecuaci[oó]n|art[ií]culo|Ec\.)\s*$"), re.I)
         self.re_capitulo = re.compile(num.get("capitulo", r"^CAP[ÍI]TULO\s+(\d+)\.?\s*(.*)$"))
+        # opcional: «COMENTARIOS AL CAPÍTULO B» abre los comentarios generales del capítulo
+        self.re_capitulo_c = re.compile(num["capitulo_comentario"]) if num.get("capitulo_comentario") else None
         self.re_parte = re.compile(num["parte"]) if num.get("parte") else None  # "PARTE 1: ..." dentro de un capítulo
         self.re_titulo_figura = re.compile(r"^(Tabla|Figura)\s+" + num["titulo_figura"] + num.get("tras_titulo_figura", ""))
         self.nombre_figura = num["nombre_figura"]
@@ -56,6 +62,10 @@ class Norma:
     def complementos(self):
         """Libros de ejemplos y manuales de la norma, cada uno con su propio norma.yaml."""
         return [f"{self.id}/{f.parent.name}" for f in sorted(self.carpeta.glob("*/norma.yaml"))]
+
+    def es_apendice(self, num):
+        """¿El capítulo `num` es un apéndice? Sale de si va con letra o con número."""
+        return str(num).isdigit() == self.capitulos_con_letra
 
     def seccion_de(self, pagina):
         for s in self.secciones:
@@ -79,8 +89,9 @@ class Norma:
 
 
 def clave_numero(num):
-    """Clave para ordenar numeraciones con letras: 2.10 va después de 2.9, y B.1 después de los capítulos."""
-    return tuple((0, int(x)) if x.isdigit() else (1, x) for x in re.findall(r"\d+|[A-Z]", num))
+    """Clave para ordenar numeraciones con letras: 2.10 va después de 2.9, y B.1 después de los capítulos.
+    También admite incisos numerados como artículos: J.2.2(a) va después de J.2.2."""
+    return tuple((0, int(x)) if x.isdigit() else (1, x) for x in re.findall(r"\d+|[A-Z]|(?<=\()[a-z]", num))
 
 
 def catalogo():

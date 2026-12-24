@@ -1,0 +1,2 @@
+# Hallazgos de verificar.py revisados contra el PDF
+- {control: texto, clave: "p254:seobtieneelanchocolaborantedelaplacadb", motivo: "«d_b» es un rótulo de la figura de al lado; el renglón está completo"}

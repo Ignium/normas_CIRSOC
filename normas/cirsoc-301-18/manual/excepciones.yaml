@@ -1,0 +1,19 @@
+# Hallazgos de verificar.py revisados contra el PDF
+- {control: numeros, clave: p105R1, motivo: "exponentes y subíndices sueltos"}
+- {control: numeros, clave: p156R2, motivo: "exponentes y subíndices sueltos"}
+- {control: numeros, clave: p192R1, motivo: "los ceros son de «60⁰», grados, escritos como 60º"}
+- {control: numeros, clave: p292R1, motivo: "10¹⁰ extraído como 1010"}
+- {control: numeros, clave: p327U1, motivo: "números partidos o desordenados por la extracción; están todas las cifras, comparadas una por una"}
+- {control: numeros, clave: p329U1, motivo: "números partidos o desordenados por la extracción; están todas las cifras, comparadas una por una"}
+- {control: numeros, clave: p330U1, motivo: "números partidos o desordenados por la extracción; están todas las cifras, comparadas una por una"}
+- {control: numeros, clave: p331U1, motivo: "números partidos o desordenados por la extracción; están todas las cifras, comparadas una por una"}
+- {control: numeros, clave: p332U1, motivo: "números partidos o desordenados por la extracción; están todas las cifras, comparadas una por una"}
+- {control: numeros, clave: p334U1, motivo: "números partidos o desordenados por la extracción; están todas las cifras, comparadas una por una"}
+- {control: numeros, clave: p335U1, motivo: "números partidos o desordenados por la extracción; están todas las cifras, comparadas una por una"}
+- {control: numeros, clave: p336U1, motivo: "números partidos o desordenados por la extracción; están todas las cifras, comparadas una por una"}
+- {control: numeros, clave: p337U1, motivo: "números partidos o desordenados por la extracción; están todas las cifras, comparadas una por una"}
+- {control: numeros, clave: p467C82, motivo: "números partidos o desordenados por la extracción; están todas las cifras, comparadas una por una"}
+- {control: numeros, clave: p471C1, motivo: "números partidos o desordenados por la extracción; están todas las cifras, comparadas una por una"}
+- {control: numeros, clave: p485C81, motivo: "números partidos o desordenados por la extracción; están todas las cifras, comparadas una por una"}
+- {control: numeros, clave: p632C81, motivo: "números partidos o desordenados por la extracción; están todas las cifras, comparadas una por una"}
+- {control: referencia, clave: "tabla CF.1.1", motivo: "es la Tabla C-F.1.1; así lo escribe el original («Tabla C F.1.1.»)"}
