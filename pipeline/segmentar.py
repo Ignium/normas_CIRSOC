@@ -41,6 +41,14 @@ def solapa_v(a, b, tol=0.5):
     return a["y0"] < b["y1"] - tol and a["y1"] > b["y0"] + tol
 
 
+def en_otra_columna(p, col, bb):
+    """Con el Comentario en recuadros de fondo gris, ¿la caja está en la otra columna?"""
+    if p.get("franjas") is None:
+        return False
+    y = (bb[1] + bb[3]) / 2
+    return (col == "C") != any(a <= y <= b for a, b in p["franjas"])
+
+
 def detectar_regiones(p, N):
     """Devuelve lista de regiones {col, y0, y1, x0, x1, tipo, lineas(idx)}."""
     RE_CAPTION, RE_ART_R, RE_ART_C = N.re_titulo_figura, N.re_art_r, N.re_art_c
@@ -54,14 +62,18 @@ def detectar_regiones(p, N):
                  "x1": max(c["x1"] for c in cajas), "y1": max(c["y1"] for c in cajas), "lin": lin, "lamina": True}]
     L = p["lineas"]
     regiones = []
+    # opcional: separación entre los rótulos de una misma figura; con ella, la figura llega hasta el renglón anterior
+    salto = N.maqueta.get("salto_figura")
     for col in sorted({l["col"] for l in L}):
         idx = [i for i, l in enumerate(L) if l["col"] == col]
         lin = [L[i] for i in idx]
         txt = [l for l in lin if l["t"]]
         if not txt:
             continue
-        M = margen_columna(lin)
-        derecha = sorted(l["x1"] for l in txt)[int(len(txt) * 0.9)]
+        ancho_texto = [l for l in L if l["t"]] if salto else txt  # Reglamento y Comentario comparten los márgenes
+        M = margen_columna(L if salto else lin)
+        derecha = sorted(l["x1"] for l in ancho_texto)[int(len(ancho_texto) * 0.9)]
+        cuerpo = Counter(l["tam"] for l in ancho_texto if es_prosa(l, M, derecha)).most_common(1) if salto else []
         izquierda_col = min(l["x0"] for l in lin) - 4
         marca = {}  # i -> tipo
 
@@ -75,6 +87,8 @@ def detectar_regiones(p, N):
                 return False
             if l["x0"] > M + 24:
                 return True
+            if cuerpo and l["tam"] < cuerpo[0][0] - 0.4:
+                return True  # los rótulos de las figuras son más chicos que el texto
             if "Cambria" in l["f"]:
                 return True
             if any(solapa_v(l, o) for o in txt if o is not l):
@@ -85,6 +99,8 @@ def detectar_regiones(p, N):
         for bb in p.get("imagenes", []):
             if bb[3] - bb[1] < 30 or bb[2] - bb[0] < 8:
                 continue  # imágenes mínimas (símbolos incrustados en el texto)
+            if en_otra_columna(p, col, bb):
+                continue
             cx = (bb[0] + bb[2]) / 2
             if p["limite"]:
                 col_img = "R" if cx < p["limite"] else "C"
@@ -125,7 +141,7 @@ def detectar_regiones(p, N):
                     marca[orden[k]] = tipo + "-titulo"
                     k += 1
                 continue
-            if N.numero_ecuacion(l["t"]) and (l["x1"] - l["x0"]) > 40:
+            if N.numero_ecuacion(l["t"]) and (l["x1"] - l["x0"] > 40 or salto and l["x0"] > M + 200):
                 pre = N.numero_ecuacion(l["t"])[1]
                 if N.re_cita_ecuacion.search(pre):
                     continue
@@ -138,6 +154,8 @@ def detectar_regiones(p, N):
         titulos_tabla = [L[i] for i in idx if marca.get(i) == "tabla-titulo"]
         for bb in p.get("tablas", []):
             cx = (bb[0] + bb[2]) / 2
+            if en_otra_columna(p, col, bb):
+                continue
             if p["limite"] and ((col == "R") != (cx < p["limite"])) and not (bb[0] < p["limite"] < bb[2]):
                 continue
             cerca = any(bb[1] - 70 <= t["y0"] <= bb[3] + 10 for t in titulos_tabla)
@@ -172,7 +190,7 @@ def detectar_regiones(p, N):
                             continue
                         lj = L[j]
                         gap = (L[i]["y0"] - lj["y1"]) if dk < 0 else (lj["y0"] - L[i]["y1"])
-                        limite_gap = 40 if base in ("figura", "tabla") else 6
+                        limite_gap = salto if salto and base == "figura" else 40 if base in ("figura", "tabla") else 6
                         if gap < limite_gap and sospechosa(lj):
                             marca[j] = base
                             cambio = True
@@ -180,9 +198,14 @@ def detectar_regiones(p, N):
         for i in orden:
             if marca.get(i) == "figura-titulo":
                 k = pos[i] - 1
-                while k >= 0 and (not L[orden[k]]["t"] or orden[k] in marca):
+                while k >= 0 and (not L[orden[k]]["t"] or (marca[orden[k]] == "figura" if salto and orden[k] in marca
+                                                           else orden[k] in marca)):
                     k -= 1
                 techo = L[orden[k]]["y1"] if k >= 0 else 50
+                if p.get("franjas") is not None:  # la figura no pasa del borde del recuadro gris
+                    y = L[i]["y0"]
+                    techo = max([techo] + ([a for a, b in p["franjas"] if a <= y <= b] if col == "C" else
+                                           [b for a, b in p["franjas"] if b <= y]))
                 if L[i]["y0"] - techo > 25:
                     regiones.append({"col": col, "x0": izquierda_col, "x1": derecha + 4,
                                      "y0": techo + 1, "y1": L[i]["y0"] - 1, "tipo": "figura", "lin": []})
@@ -209,10 +232,13 @@ def detectar_regiones(p, N):
             if i in marca:
                 if grupo and (marca[grupo[-1]] == "ecuacion-simple" or marca[i] == "ecuacion-simple"):
                     cerrar()
+                if grupo and salto and (marca[grupo[-1]] == "figura-titulo" and marca[i] != "figura-titulo"
+                                        or (marca[grupo[-1]] == "ecuacion") != (marca[i] == "ecuacion")):
+                    cerrar()
                 if grupo:
                     previo = L[grupo[-1]]
                     gap = L[i]["y0"] - previo["y1"]
-                    if gap > 45:
+                    if gap > (salto if salto and marca[i].startswith("figura") else 45):
                         cerrar()
                 grupo.append(i)
             else:
@@ -222,7 +248,9 @@ def detectar_regiones(p, N):
     regiones.sort(key=lambda r: (r["col"], r["y0"]))
     fus = []
     for r in regiones:
-        if fus and fus[-1]["col"] == r["col"] and r["y0"] <= fus[-1]["y1"] + 14 \
+        if salto and fus and ("figura" == r["tipo"]) != ("figura" == fus[-1]["tipo"]):
+            fus.append(r)
+        elif fus and fus[-1]["col"] == r["col"] and r["y0"] <= fus[-1]["y1"] + 14 \
                 and "ecuacion-simple" not in (r["tipo"], fus[-1]["tipo"]):
             f = fus[-1]
             f["y1"] = max(f["y1"], r["y1"]); f["y0"] = min(f["y0"], r["y0"])
@@ -379,9 +407,10 @@ RE_ORACION_ABIERTA = re.compile(r"\b(?:secci[oó]n(?:es)?|cap[ií]tulos?|expresi
                                 r"por|para|que|el|la|los|las|un|una|si|sin|se|al|según)$|,$", re.I)
 
 
-def parrafos(items, patron_art, con_titulo=False, patron_cap=None):
+def parrafos(items, patron_art, con_titulo=False, patron_cap=None, salto=6):
     """Agrupa líneas en párrafos. Devuelve lista de dicts. con_titulo: ver Norma.articulos_con_titulo.
-    patron_cap: el encabezado de un capítulo siempre abre párrafo, aunque la página anterior termine sin punto."""
+    patron_cap: el encabezado de un capítulo siempre abre párrafo, aunque la página anterior termine sin punto.
+    salto: espacio entre renglones que separa párrafos."""
     out = []
     actual = None
     cerrado = True
@@ -411,7 +440,7 @@ def parrafos(items, patron_art, con_titulo=False, patron_cap=None):
             ult = None
             continue
         # páginas sin líneas en blanco entre párrafos: un salto vertical claro equivale a una línea en blanco
-        if ult and ult[0] == it["pag"] and it["y0"] - ult[1] > 6:
+        if ult and ult[0] == it["pag"] and it["y0"] - ult[1] > salto:
             cerrado = True
             previo_blanco = True
         ult = (it["pag"], it["y1"])
@@ -558,8 +587,8 @@ def main(N):
             cabeceras_de_parte(p, N)
     ancho = N.maqueta.get("ancho_columna")  # solo si las columnas son justificadas y con sangría francesa
     estructura = {
-        "R": nodos(parrafos(flujo(cuerpo, ["R"], ancho), N.re_art_r, N.articulos_con_titulo, N.re_capitulo), N.re_art_r, N),
-        "C": nodos(parrafos(flujo(cuerpo, ["C"], ancho), N.re_art_c, N.articulos_con_titulo, N.re_capitulo_c), N.re_art_c, N, True),
+        "R": nodos(parrafos(flujo(cuerpo, ["R"], ancho), N.re_art_r, N.articulos_con_titulo, N.re_capitulo, N.maqueta.get("salto_parrafo", 6)), N.re_art_r, N),
+        "C": nodos(parrafos(flujo(cuerpo, ["C"], ancho), N.re_art_c, N.articulos_con_titulo, N.re_capitulo_c, N.maqueta.get("salto_parrafo", 6)), N.re_art_c, N, True),
     }
     # láminas (Reglamento y Comentario, en el orden del PDF): van al final de su capítulo
     capitulos = [n for n in estructura["R"] if n["tipo"] == "capitulo"]

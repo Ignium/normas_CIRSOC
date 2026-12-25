@@ -40,6 +40,20 @@ def limite_columnas(page_dict, N):
     return None
 
 
+def recuadros_comentario(page, N):
+    """Franjas verticales con el fondo gris del Comentario, cuando va intercalado en la misma columna que el
+    Reglamento (`fondo_comentario` en norma.yaml: nivel de gris, de 0 a 1)."""
+    gris = N.maqueta["fondo_comentario"]
+    franjas = []
+    for r in sorted((g["rect"] for g in page.get_drawings() if g.get("fill") and all(abs(v - gris) < 0.03 for v in g["fill"])
+                     and g["rect"].width > page.rect.width / 2), key=lambda r: r.y0):
+        if franjas and r.y0 <= franjas[-1][1] + 1:
+            franjas[-1][1] = round(max(franjas[-1][1], r.y1), 1)
+        else:
+            franjas.append([round(r.y0, 1), round(r.y1, 1)])
+    return franjas
+
+
 def texto_linea(spans):
     """Texto de una línea con subíndices `_x`/`_{xy}` y superíndices `^x`."""
     spans = [s for s in spans if s["text"]]
@@ -96,7 +110,7 @@ def prefijo_negrita(spans):
     return re.sub(r"\s+", " ", out).strip()
 
 
-def lineas_pagina(d, limite, N, columna="U"):
+def lineas_pagina(d, limite, N, columna="U", franjas=None):
     """Agrupa los fragmentos de una página en líneas físicas por columna. `columna` es la de las páginas que
     tienen una sola: U, o bien R o C si el Reglamento y el Comentario están en PDF separados."""
     frag = []
@@ -107,12 +121,22 @@ def lineas_pagina(d, limite, N, columna="U"):
             if l["dir"][0] < 0.9:      # texto rotado
                 continue
             x0, y0, x1, y1 = l["bbox"]
+            if N.maqueta.get("corregir_altura"):
+                # cada fuente declara otra altura (Cambria Math, 60 puntos): sale del tamaño de la letra
+                letras = [s for s in l["spans"] if s["text"].strip()]
+                mayor = max((s["size"] for s in letras), default=0)
+                letras = [s for s in letras if s["size"] > 0.75 * mayor]  # sin contar subíndices
+                if letras:
+                    y0 = min(s["origin"][1] - 0.77 * s["size"] for s in letras)
+                    y1 = max(s["origin"][1] + 0.23 * s["size"] for s in letras)
             txt_crudo = "".join(s["text"] for s in l["spans"])
             if N.re_sello and N.re_sello.search(txt_crudo):
                 continue
             if y1 < N.maqueta["margen_sup"] or y0 > N.maqueta["margen_inf"]:
                 continue
-            if limite is None:
+            if franjas is not None:
+                col = "C" if any(a <= (y0 + y1) / 2 <= b for a, b in franjas) else "R"
+            elif limite is None:
                 col = columna
             else:
                 col = "R" if x0 < limite - 3 else "C"
@@ -181,7 +205,8 @@ def extraer_paginas(id_norma, desde, hasta):
         sec = N.seccion_de(n)
         columna = sec.get("columna", "U")
         limite = limite_columnas(d, N) if sec["tipo"] == "cuerpo" and columna == "U" else None
-        lineas = lineas_pagina(d, limite, N, columna)
+        franjas = recuadros_comentario(page, N) if sec["tipo"] == "cuerpo" and "fondo_comentario" in N.maqueta else None
+        lineas = lineas_pagina(d, limite, N, columna, franjas)
         imagenes = [[round(v, 1) for v in i["bbox"]] for i in page.get_image_info()]
         tablas = []
         if sec["tipo"] != "omitir":
@@ -192,7 +217,7 @@ def extraer_paginas(id_norma, desde, hasta):
         fuentes = sorted({f[3].split("+")[-1] for f in page.get_fonts()})
         paginas.append({
             "n": n, "sec": sec["nombre"], "limite": limite, "lineas": lineas,
-            "imagenes": imagenes, "tablas": tablas,
+            "imagenes": imagenes, "tablas": tablas, **({} if franjas is None else {"franjas": franjas}),
             "matematica": any(("Cambria Math" in f or "MT Extra" in f) for f in fuentes),
         })
     return paginas

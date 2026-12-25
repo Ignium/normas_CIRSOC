@@ -1,0 +1,306 @@
+[
+ {
+  "archivo": "cap-01",
+  "contiene": "f_u tensión máxima a tracción",
+  "unir": true
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "armadura longitudinal (corresponde al límite",
+  "unir": true
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "armadura transversal (corresponde al límite",
+  "unir": true
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "factor de riesgo, según",
+  "buscar": "INPRES- CIRSOC 103 – Parte I“",
+  "reemplazar": "INPRES-CIRSOC 103 – Parte I “"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "INPRES-CIRSOC 103 – 2020",
+  "buscar": "103 – 2020",
+  "reemplazar": "103 – 2020 [sic]"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "elefecto horizontal",
+  "buscar": "elefecto",
+  "reemplazar": "el efecto"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "Capítulos6",
+  "buscar": "Capítulos6 y 7del",
+  "reemplazar": "Capítulos 6 y 7 del"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "artículo 2.7.del",
+  "buscar": "2.7.del",
+  "reemplazar": "2.7. del"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "(R =1,50)",
+  "buscar": "(R =1,50)",
+  "reemplazar": "(R = 1,50)"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "(R ≤1,5)",
+  "buscar": "(R ≤1,5)",
+  "reemplazar": "(R ≤ 1,5)"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "λ_o=1,40 para",
+  "buscar": "λ_o=1,40",
+  "reemplazar": "λ_o = 1,40"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "o c, según corresponda",
+  "buscar": "o c, según corresponda, se utilizará el conjunto de fuerzas laterales en columnas φ_o correspondientes",
+  "reemplazar": "o en columnas φ_o^c, según corresponda, se utilizará el conjunto de fuerzas laterales correspondientes"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "φ_o^b factor",
+  "buscar": "c φ_o factor",
+  "reemplazar": "\n\nφ_o^c factor"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "dc'' diámetro",
+  "buscar": "dc''",
+  "reemplazar": "d''_c"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "v_b tensión de corte básica, en MPa. v_c",
+  "buscar": " v_c tensión",
+  "reemplazar": "\n\nv_c tensión"
+ },
+ {
+  "archivo": "cap-07",
+  "contiene": "v_b tensión de corte básica, en MPa. v_c",
+  "buscar": " v_c tensión",
+  "reemplazar": "\n\nv_c tensión"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "Armadura y cuantía Efectiva",
+  "buscar": "A_{s,e,} y",
+  "reemplazar": "A_{s,e}, y"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "área de la armadura longitudinal comprimida ^(",
+  "buscar": "^(^{A'}s)",
+  "reemplazar": "(A'_s)"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "mayores que 7para",
+  "buscar": "7para",
+  "reemplazar": "7 para"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "si A's = 0,75 As",
+  "buscar": "A's = 0,75 As",
+  "reemplazar": "A'_s = 0,75 A_s"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "y P_{u, es necesario",
+  "buscar": "P_{u, es necesario asegurar que correspondan a la misma}",
+  "reemplazar": "P_u, es necesario asegurar que correspondan a la misma"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "M_o^{c inf}^nla",
+  "buscar": "M_o^{c inf}^nla",
+  "reemplazar": "M_o^{c infn} la"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "200 mmo1/4",
+  "buscar": "200 mmo1/4",
+  "reemplazar": "200 mm o 1/4"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "vigas esφ",
+  "buscar": "esφ",
+  "reemplazar": "es φ"
+ },
+ {
+  "archivo": "cap-03",
+  "contiene": "grado de acoplamiento Ase",
+  "buscar": "Ase",
+  "reemplazar": "A se"
+ },
+ {
+  "archivo": "cap-03",
+  "contiene": "tabique sismorresistente (M_u",
+  "buscar": "M_u^y P_u",
+  "reemplazar": "M_u y P_u"
+ },
+ {
+  "archivo": "cap-03",
+  "contiene": "igual a L_w .Las",
+  "buscar": "L_w .Las",
+  "reemplazar": "L_w. Las"
+ },
+ {
+  "archivo": "cap-03",
+  "contiene": "0,35f'_c.Con",
+  "buscar": "0,35f'_c.Con",
+  "reemplazar": "0,35f'_c. Con"
+ },
+ {
+  "archivo": "cap-03",
+  "contiene": "se asume que M_n",
+  "buscar": "M_n,_{dg}=0",
+  "reemplazar": "M_{n,dg} = 0"
+ },
+ {
+  "archivo": "cap-03",
+  "contiene": "^n^,^{dgsd}",
+  "linea": null
+ },
+ {
+  "archivo": "cap-03",
+  "contiene": "Se considera V_c =0. V_{n,sh}",
+  "buscar": " V_{n,sh}",
+  "reemplazar": "\n\nV_{n,sh}"
+ },
+ {
+  "archivo": "cap-03",
+  "contiene": "resistencia preliminar nominal al corte por armadura diagonal",
+  "linea": "V_{n,dg} resistencia preliminar nominal al corte por armadura diagonal\n\nχ_{p,dg} fracción asignada en forma preliminar a la resistencia al corte\n\nφ_{p,o}^w factor preliminar de sobrerresistencia total del tabique"
+ },
+ {
+  "archivo": "cap-06",
+  "contiene": "2400/(f_y",
+  "buscar": "√2 A_g)",
+  "reemplazar": "√(2 A_g))"
+ },
+ {
+  "archivo": "cap-03",
+  "contiene": "V corte último en la base del tabique",
+  "linea": "V_u corte último en la base del tabique, que debe cumplir con la limitación de la ecuación [3-18]."
+ },
+ {
+  "archivo": "cap-03",
+  "contiene": "w, base M momento",
+  "linea": "M_o^{w,base} momento de sobrerresistencia en la base del tabique\n\nM_n^{w,base} momento nominal en la base del tabique con las armaduras realmente colocadas"
+ },
+ {
+  "archivo": "cap-03",
+  "contiene": "w Si R_d",
+  "linea": "Si R_d = 1,0 todo el esfuerzo de corte restante (V_{o,E}^w − V_{df}) debe ser absorbido por armadura diagonal. Si R_d = 0,0 no es necesario colocar armadura diagonal."
+ },
+ {
+  "archivo": "cap-03",
+  "contiene": "suministrada por la armadura vertical (convencional) Se",
+  "buscar": "(convencional) Se",
+  "reemplazar": "(convencional)\n\nSe"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "los momentos en el nudo φ_o^bωM_E^c",
+  "buscar": "φ_o^bωM_E^c",
+  "reemplazar": "φ_o^b ω M_E^c"
+ },
+ {
+  "archivo": "cap-03",
+  "contiene": "y ω_vφ_w^o no deberá tomarse",
+  "buscar": "ω_vφ_w^o",
+  "reemplazar": "ω_v φ_w^o [sic]"
+ },
+ {
+  "archivo": "cap-03",
+  "contiene": "V_{ui} = ω_vφ_o^wV_{Ei}",
+  "buscar": "ω_vφ_o^wV_{Ei}",
+  "reemplazar": "ω_v φ_o^w V_{Ei}"
+ },
+ {
+  "archivo": "cap-07",
+  "contiene": "Por lo tanto ω_w φ_w^o",
+  "buscar": "ω_w φ_w^o",
+  "reemplazar": "ω_w φ_w^o [sic]"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "**2.2.5.** Armadura longitudinal.",
+  "exacta": true,
+  "linea": "### 2.2.5. Armadura longitudinal"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "**2.3.7.3.** Columnas con alta relación A_g/A_c",
+  "exacta": true,
+  "linea": "#### 2.3.7.3. Columnas con alta relación A_g/A_c"
+ },
+ {
+  "archivo": "cap-03",
+  "contiene": "**3.9.1.2.** Armadura diagonal. Relación de degradación de resistencia.",
+  "exacta": true,
+  "linea": "#### 3.9.1.2. Armadura diagonal. Relación de degradación de resistencia"
+ },
+ {
+  "archivo": "cap-03",
+  "contiene": "**3.9.1.3.** Armadura diagonal. Configuración de armaduras.",
+  "exacta": true,
+  "linea": "#### 3.9.1.3. Armadura diagonal. Configuración de armaduras"
+ },
+ {
+  "archivo": "cap-03",
+  "contiene": "**3.9.2.** Armadura Vertical.",
+  "exacta": true,
+  "linea": "### 3.9.2. Armadura Vertical"
+ },
+ {
+  "archivo": "cap-07",
+  "contiene": "**7.3.3.6.1.1.** Columnas rectangulares plásticas (a)",
+  "buscar": "**7.3.3.6.1.1.** Columnas rectangulares plásticas (a)",
+  "reemplazar": "###### 7.3.3.6.1.1. Columnas rectangulares plásticas\n\n(a)"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "de la sección bruta (Ig)",
+  "buscar": "(Ig)",
+  "reemplazar": "(I_g)"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "A_c área del núcleo de la sección de hormigón encerrada por el eje del perímetro externo",
+  "exacta": true,
+  "unir": true
+ },
+ {
+  "archivo": "cap-07",
+  "contiene": "(i) Lo especificado en el artículo 7.3.3.6.2.1.(b).(i). En el capitel de las columnas del primer piso y en la base de las columnas del último piso, en lugar de la expresión",
+  "exacta": true,
+  "unir": true
+ },
+ {
+  "archivo": "cap-07",
+  "contiene": "donde se permite la formación de rótulas plásticas El momento",
+  "buscar": "plásticas El momento",
+  "reemplazar": "plásticas\n\nEl momento"
+ },
+ {
+  "archivo": "cap-07",
+  "contiene": "En todos los casos",
+  "buscar": "M_G^c. En todos los casos",
+  "reemplazar": "M_G^c.\n\nEn todos los casos"
+ }
+]

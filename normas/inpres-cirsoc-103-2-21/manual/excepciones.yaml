@@ -1,0 +1,6 @@
+# Hallazgos de verificar.py revisados contra el PDF y aceptados
+- {control: numeros, clave: p165R1, motivo: 'Expresión [3-40]: el PDF separa las cifras de «0,25». Comparada con la imagen.'}
+- {control: numeros, clave: p166R2, motivo: 'Expresión [3-45]: el PDF entrega las cifras de «1,6 − 1,95 … ≤ 1,0» en desorden. Comparada con la imagen.'}
+- {control: numeros, clave: p169R6, motivo: 'Expresión [3-55]: el PDF entrega «0,5» invertido. Comparada con la imagen.'}
+- {control: numeros, clave: p170R5, motivo: 'Expresión [3-60]: el PDF entrega «0,5» invertido. Comparada con la imagen.'}
+- {control: texto, clave: 'R1.0:bφofactordesobrerresistenciaflexionaldev', motivo: 'Son las definiciones de φ_o^b y φ_o^c, que en la salida están en dos renglones.'}

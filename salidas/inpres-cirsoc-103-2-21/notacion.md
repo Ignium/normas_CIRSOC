@@ -1,0 +1,293 @@
+# Notación — INPRES-CIRSOC 103 Parte II-2021 (Simbología de cada capítulo)
+
+*Símbolos tal como los define la Simbología con que empieza cada capítulo. Un mismo símbolo puede tener distinto significado según el capítulo: usar la lista del capítulo que se está aplicando. Los subíndices se escriben con `_` y los superíndices con `^` (p. ej. `φ_o^b`, `M_E^c`); los superíndices b, c, w y j indican viga, columna, tabique y nudo.*
+
+## Símbolos del Reglamento
+
+### Capítulo 1. Requisitos generales
+- **C_a** — parámetro característico del espectro de diseño elástico para acciones horizontales para Estado Límite Último, que figura en Tabla 3.1 del Capítulo 3 del Reglamento INPRES-CIRSOC 103 – Parte I “CONSTRUCCIONES EN GENERAL” – 2018.
+- **D** — acción permanente, compuesta por el peso de todos los componentes estructurales o no, equipos e instalaciones fijados permanentemente a la estructura, en N.
+- **E** — efecto total de la acción sísmica, en N.
+- **E_H** — efecto horizontal de la acción sísmica, en N.
+- **E_V** — efecto vertical de la acción sísmica, en N.
+- **L** — sobrecarga debida a la ocupación y a los equipos móviles, en N.
+- **R** — factor de reducción global, según Capítulo 5 del Reglamento INPRES-CIRSOC 103 – Parte I “CONSTRUCCIONES EN GENERAL” – 2018.
+- **S** — acción de la nieve, en N.
+- **f'_c** — resistencia especificada a la compresión del hormigón, en MPa. Según el Reglamento Argentino de Estructuras de Hormigón – CIRSOC 201 – 2005.
+- **f_1** — factor de participación de la sobrecarga de ocupación o de uso.
+- **f_2** — factor de participación de la sobrecarga de nieve.
+- **f_u** — tensión máxima a tracción de la armadura (corresponde a la resistencia a la tracción de la Norma IRAM-IAS), en MPa.
+- **f_y** — tensión de fluencia especificada de la armadura longitudinal (corresponde al límite de fluencia nominal de la Norma IRAM-IAS), en MPa.
+- **f_{yt}** — tensión de fluencia especificada de la armadura transversal (corresponde al límite de fluencia nominal de la Norma IRAM-IAS), en MPa.
+- **φ** — factor de reducción de resistencia.
+- **φ_o^b** — factor de sobrerresistencia flexional de vigas.
+- **φ_o^c** — factor de sobrerresistencia flexional de columnas.
+- **ε_u** — alargamiento de rotura característico, en %.
+- **γ_r** — factor de riesgo, según artículo 2.4. del Capítulo 2 del Reglamento INPRES-CIRSOC 103 – Parte I “CONSTRUCCIONES EN GENERAL” – 2018.
+### Capítulo 2. Pórticos sismorresistentes
+- **A_b** — área de la sección de una barra longitudinal individual, en mm^2.
+- **A_c** — área del núcleo confinado de hormigón medida desde el perímetro externo de los estribos, en mm^2.
+- **A_{cv}** — área efectiva de corte, en mm^2.
+- **A_g** — área bruta de la sección transversal, en mm^2.
+- **A_{jh}** — área efectiva de corte horizontal en el nudo, en mm^2.
+- **A_{jv}** — área efectiva de corte vertical en el nudo, en mm^2.
+- **A_s** — armadura longitudinal inferior en vigas, en mm^2.
+- **A'_s** — armadura longitudinal superior en vigas, en mm^2.
+- **A_{sh}** — área total efectiva de estribos y estribos suplementarios de una rama en una de las direcciones principales de la sección transversal, en mm^2.
+- **A_{st}** — armadura longitudinal total de columna, en mm^2.
+- **A_{te}** — área de la sección de una rama de estribo, en mm^2.
+- **A_{tr}** — área de la armadura transversal para lograr la fuerza de cierre en empalmes, en mm^2.
+- **A_v** — área total de estribos en una capa, en mm^2.
+- **A_{v1}** — área individual del estribo circular o en espiral, en mm^2.
+- **A_{vd}** — área total de la armadura diagonal, en mm^2.
+- **A_v^j** — área total de la armadura vertical en columnas, en los planos paralelos al de flexión de las vigas, en mm^2.
+- **C'_c** — resistencia del bloque de compresión de hormigón, en N.
+- **C'_s** — resistencia de la armadura comprimida, en N.
+- **H** — altura total de la construcción, medida desde el nivel donde las columnas del primer piso se consideran empotradas, en mm.
+- **H_c** — longitud de la columna en un piso, medida entre ejes de las vigas que la delimitan, en mm.
+- **I_e** — momento de inercia efectivo de la sección, en mm^4.
+- **I_g** — momento de inercia de la sección bruta, en mm^4.
+- **L_b** — longitud de la viga entre ejes de columnas, en mm.
+- **L_c** — longitud de la columna entre ejes de vigas, en mm.
+- **L_n** — longitud libre de un componente, en mm.
+- **M_{cr}** — momento de primera fisuración de la sección sin armadura, en Nmm.
+- **M_d** — resistencia de diseño a flexión, en Nmm.
+- **M_E^b** — momento en vigas producido exclusivamente por la acción sísmica horizontal, en Nmm.
+- **M_E^c** — momento en columnas producido exclusivamente por la acción sísmica horizontal, en Nmm.
+- **M_o^b** — capacidad en el desarrollo de la sobrerresistencia flexional de una viga (M_o^b=λ_oM_n^b), en Nmm.
+- **M_o^c** — capacidad en el desarrollo de la sobrerresistencia flexional de una columna, en Nmm.
+- **M_n^b** — momento nominal de la sección de vigas, en Nmm.
+- **M_n^c** — momento nominal de la sección de columnas, en Nmm.
+- **M_u** — resistencia requerida a flexión, o momento último, en Nmm.
+- **M_{u** — red} momento último reducido de la columna, en Nmm.
+- **P_{oE}** — esfuerzo axial de una columna, inducido sólo por las fuerzas sísmicas horizontales, en N.
+- **P_n** — resistencia nominal a la compresión de una columna cuando la carga actúa axialmente con excentricidad nula, en N.
+- **P_G** — esfuerzo axial de una columna, derivado sólo de las cargas gravitatorias, en N.
+- **P_u** — esfuerzo axial último en columnas, en N.
+- **R** — factor de reducción, según el Reglamento INPRES-CIRSOC 103 – Parte I “CONSTRUCCIONES EN GENERAL”.
+- **R_m** — factor de reducción de momento en columnas.
+- **R_v** — factor de reducción de carga axial en columnas.
+- **T** — primer periodo traslacional en la dirección considerada, según Reglamento INPRES-CIRSOC 103 – Parte I “CONSTRUCCIONES EN GENERAL”, sin considerar el límite impuesto por la expresión [6.7] de esa reglamentación, en s.
+- **T_s** — resistencia de la armadura traccionada, en N.
+- **V_c** — resistencia nominal a corte proporcionada por el hormigón, en N.
+- **V_{col}** — esfuerzo de corte en la columna asociado al desarrollo de la sobrerresistencia flexional de las vigas, para el diseño de nudos, en N.
+- **V_d** — resistencia de diseño a corte, en N.
+- **V_{di}** — esfuerzo de corte a ser resistido por armadura diagonal en el alma de la viga, en N.
+- **V_{jh}** — esfuerzo de corte horizontal en el nudo, en N.
+- **V_{jv}** — esfuerzo de corte vertical último en el nudo, en N.
+- **V_n** — resistencia nominal a corte, en N.
+- **V_s** — resistencia nominal a corte proporcionada por la armadura de corte, en N.
+- **V_u** — resistencia requerida a corte, o corte último, en N.
+- **V_{u** — máx} esfuerzo de corte último, de mayor valor absoluto, con su correspondiente signo, en N.
+- **V_{u** — mín} esfuerzo de corte último, de menor valor absoluto, con su correspondiente signo, en N.
+- **V_{oE}^b** — esfuerzo de corte inducido en la viga, cuando ésta desarrolla su sobrerresistencia en las secciones críticas, en N.
+- **V_E^c** — esfuerzo de corte en columnas derivado de las fuerzas sísmicas horizontales, en N.
+- **b_c** — ancho de columna, perpendicular al eje longitudinal de la viga, en mm.
+- **b_e** — ancho total de losa, que se considera efectivo como ala en vigas T o L construidas monolíticamente con la losa, en mm.
+- **b_f** — ancho de cada ala en vigas T o L, en mm.
+- **b_j** — ancho efectivo del nudo, en mm.
+- **b_w** — ancho del alma, en mm.
+- **d** — altura útil de la sección. Distancia entre la fibra comprimida extrema y el baricentro de la armadura longitudinal más traccionada, en mm.
+- **d_c** — diámetro de columna circular, en mm.
+- **d''_c** — diámetro del núcleo confinado de una columna circular medido desde el eje de los estribos circulares o en espiral, en mm.
+- **d_b** — diámetro de una barra longitudinal, en mm.
+- **d_{te}** — diámetro de una barra de estribo, en mm.
+- **f'_c** — resistencia especificada a la compresión del hormigón, en MPa. Según el Reglamento Argentino de Estructuras de Hormigón – CIRSOC 201 – 2005.
+- **f_y** — tensión de fluencia especificada de la armadura longitudinal (corresponde al límite de fluencia nominal de la Norma IRAM-IAS), en MPa.
+- **f_{yt}** — tensión de fluencia especificada de la armadura transversal (corresponde al límite de fluencia nominal de la Norma IRAM-IAS), en MPa.
+- **h** — altura total de la sección del componente, en mm.
+- **h''** — dimensión del núcleo de hormigón confinado de una sección rectangular, medido perpendicular a la dirección de las ramas de los estribos de confinamiento, en mm.
+- **h_b** — altura de la viga, en mm.
+- **h_c** — altura de la columna, paralela al eje longitudinal de la viga, en mm.
+- **h_s** — altura de la losa, en mm.
+- **k_a** — factor que depende del tamaño máximo del agregado.
+- **l_d** — longitud de adherencia, en mm.
+- **l_p** — longitud de la zona de formación potencial de rótulas plásticas (zona crítica), en mm
+- **m** — relación definida como: m = f_y/(0,85 f'_c).
+- **r** — relación entre el esfuerzo de corte menor y el mayor, cuando exista reversibilidad en la dirección de los esfuerzos de corte, se tomará siempre negativo.
+- **s** — separación de la armadura transversal tomada en dirección paralela al eje longitudinal del componente, en mm.
+- **y_t** — distancia desde la fibra más traccionada hasta el eje baricéntrico de la sección sin fisurar, en mm.
+- **v_b** — tensión de corte básica, en MPa.
+- **v_c** — tensión nominal de corte provista por el hormigón, en MPa.
+- **α** — inclinación de la armadura diagonal con respecto al eje longitudinal del componente, en radianes.
+- **ρ_{ef}** — cuantía efectiva de la armadura longitudinal traccionada en columnas.
+- **ρ_{máx}** — cuantía máxima de la armadura longitudinal traccionada (para la armadura superior y la inferior), determinada usando el ancho del alma.
+- **ρ_{mín}** — cuantía mínima de la armadura longitudinal traccionada (para la armadura superior y la inferior), determinada usando el ancho del alma.
+- **ρ_s** — cuantía volumétrica de estribos circulares o en espiral.
+- **ρ_t** — cuantía de la armadura longitudinal total de columna (ρ_t= A_{st}/A_g).
+- **ρ_w** — cuantía de la armadura longitudinal traccionada (ρ_w = A_s/(b_wd)).
+- **λ_o** — factor de sobrerresistencia del acero (λ_o=1,40).
+- **φ** — factor de reducción de resistencia.
+- **φ_o^b** — factor de sobrerresistencia flexional de vigas.
+- **φ_o^c** — factor de sobrerresistencia flexional de columnas.
+- **ω** — factor de amplificación dinámica.
+### Capítulo 3. Tabiques sismorresistentes
+- **A** — grado de acoplamiento, definido en la expresión [3-1].
+- **A_b** — área de la sección de una barra longitudinal individual, en mm^2.
+- **A_c^*** — área del núcleo de hormigón dentro de la zona a confinar, en mm^2.
+- **A_{cv}** — área efectiva de corte, en mm^2.
+- **A_f** — área efectiva de la sección del tabique para determinar la resistencia al corte por fricción, en mm^2.
+- **A_g** — área bruta de la sección transversal, en mm^2.
+- **A_g^*** — área bruta de hormigón de la zona a confinar, en mm^2.
+- **A_r** — relación de aspecto de un tabique (A_r= h_w/L_w).
+- **A_{sd}** — área de la armadura diagonal en cada dirección, en mm^2.
+- **A_{sh}** — área total de estribos de confinamiento para cada dirección, cerrados y suplementarios de una rama, distribuidos en una longitud h'' y con una separación s_h, en mm^2.
+- **A_{sw}** — área total de la armadura vertical en el alma del tabique, en mm^2.
+- **A_{te}** — área de la sección de una rama de estribo, en mm^2.
+- **A_{tr}** — área de la armadura transversal para lograr la fuerza de cierre en empalmes, en mm^2.
+- **A_{vf}** — área total de armadura perpendicular al plano de corte, en mm^2.
+- **A_{vh}** — área total de estribos de corte en una capa horizontal, en mm^2.
+- **A_{vv}** — área de la armadura vertical de corte, en mm^2.
+- **A_{wb}** — área del elemento de borde, en mm^2.
+- **I_e** — momento de inercia efectivo de la sección transversal, en mm^4.
+- **I_g** — momento de inercia de la sección bruta transversal, en mm^4.
+- **L_T** — distancia entre ejes de tabiques acoplados, en mm.
+- **L_n** — altura libre entre pisos u otros apoyos laterales efectivos, o longitud libre de un componente, en mm.
+- **L_w** — longitud de un tabique, en mm.
+- **M_d** — resistencia de diseño a flexión, en Nmm.
+- **M_{di}** — momento adicional provisto por la armadura diagonal, en Nmm.
+- **M_E^w** — momento en un tabique producido exclusivamente por la acción sísmica horizontal, en Nmm.
+- **M_n** — resistencia nominal de la sección, en Nmm.
+- **M_o^w** — capacidad en el desarrollo de la sobrerresistencia flexional en la sección crítica de un tabique (M_o^w= λ_oM_n^{w s. crítica}= 1,40 M_n^{w s. crítica}), en Nmm.
+- **M_u** — resistencia requerida a flexión, o momento último, en Nmm.
+- **P_E^w** — esfuerzo axial en un tabique producido exclusivamente por la acción sísmica horizontal, en Nmm.
+- **P_o^{w1,2}** — esfuerzo axial para la determinación de la capacidad en el desarrollo de la sobrerresistencia flexional de la sección crítica en tabiques acoplados, obtenido a partir del corte proveniente de la capacidad flexional de las vigas de acoplamiento, y de la carga axial provista por la carga permanente solamente, en N.
+- **P_{oE}^w** — esfuerzo axial inducido por la acción sísmica horizontal en cada uno de los tabiques acoplados, cuando se alcanza la sobrerresistencia de las vigas de acoplamiento, en N.
+- **P_D^w** — esfuerzo axial debido a cargas permanentes, determinado con un factor de mayoración igual a 1,00, en N.
+- **P_u** — esfuerzo axial requerido, puede provenir de las combinaciones de carga o criterios de diseño por capacidad, en N.
+- **R** — factor de reducción, según el Reglamento INPRES-CIRSOC 103 – Parte I “CONSTRUCCIONES EN GENERAL”.
+- **R_d** — factor definido en la expresión [3-43].
+- **V_1** — esfuerzo de corte generado por el momento adicional provisto por la armadura diagonal, en N.
+- **V_c** — resistencia nominal a corte proporcionada por el hormigón, en N.
+- **V_d** — resistencia de diseño a corte, en N.
+- **V_{di}** — resistencia adicional al corte por deslizamiento provista por la armadura diagonal, en N.
+- **V_E** — esfuerzo de corte provocado por las fuerzas sísmicas horizontales solamente, en N.
+- **V_{oE}** — esfuerzo de corte de un tabique, obtenido a partir del desarrollo de la sobrerresistencia flexional en la base del tabique, en N.
+- **V_f** — resistencia al corte provista por el mecanismo de fricción por corte, en N.
+- **V_o^b** — esfuerzo de corte de sobrerresistencia de la viga de acoplamiento, en N.
+- **V_n** — resistencia nominal a corte, en N.
+- **V_s** — resistencia nominal a corte proporcionada por la armadura de corte, en N.
+- **V_{sw}** — resistencia al corte provista por el mecanismo de pasador, en N.
+- **V_u** — resistencia requerida a corte, o corte último, en N.
+- **b** — espesor del elemento de borde medido perpendicular a la longitud del tabique, en mm.
+- **b_i** — espesor del sector considerado del tabique, en mm.
+- **b_1** — espesor del elemento de borde medido según la longitud del tabique, en mm.
+- **b_{cr}** — espesor crítico de los elementos de borde de un tabique, en mm.
+- **b_{ec}** — ancho efectivo en compresión de las alas de un tabique, en mm.
+- **b_{et}** — ancho efectivo en tracción de las alas de un tabique, en mm.
+- **b_f** — ancho total del ala de un tabique, en mm.
+- **b_w** — espesor del alma de un tabique, en mm.
+- **c** — profundidad del eje neutro, en mm.
+- **c'** — profundidad de la zona a confinar, en mm.
+- **c_c** — profundidad crítica del eje neutro, en mm.
+- **d** — altura útil de la sección. Distancia entre la fibra comprimida extrema y el baricentro de la armadura longitudinal más traccionada, en mm.
+- **d_b** — diámetro de una barra longitudinal, en mm.
+- **f'_c** — resistencia especificada a la compresión del hormigón, en MPa. Según el Reglamento Argentino de Estructuras de Hormigón – CIRSOC 201 – 2005.
+- **f_y** — tensión de fluencia especificada de la armadura longitudinal (corresponde al límite de fluencia nominal de la Norma IRAM-IAS), en MPa.
+- **f_{yt}** — tensión de fluencia especificada de la armadura transversal (corresponde al límite de fluencia nominal de la Norma IRAM-IAS), en MPa.
+- **h''** — dimensión del núcleo de hormigón confinado medido perpendicular a la dirección de las ramas de los estribos de confinamiento, en mm.
+- **h_b** — altura total de la sección de una viga de acoplamiento, en mm.
+- **h_w** — altura de un tabique, en mm.
+- **k_{cr}** — factor definido en la expresión [3-4].
+- **l_d** — longitud de adherencia, en mm.
+- **l_{di}** — brazo de palanca de la cupla resistente de la armadura diagonal, en mm.
+- **n** — número de pisos.
+- **s_h** — separación entre capas de estribos horizontales, en mm.
+- **s_v** — separación de la armadura vertical de un tabique, en mm.
+- **v_c** — tensión nominal de corte provista por el hormigón, en MPa.
+- **α** — ángulo que forma la armadura diagonal con la horizontal.
+- **λ_o** — factor de sobrerresistencia del acero (λ_o=1,40).
+- **ξ** — factor definido en la expresión [3-3].
+- **ρ_l** — cuantía de la armadura vertical del sector considerado (ρ_l= ∑A_b/(b_is_v)).
+- **ρ_{le}** — cuantía de la armadura vertical del sector extremo de la sección transversal de un tabique sismorresistente en la zona de formación potencial de rótula plástica.
+- **φ_o^w** — factor de sobrerresistencia flexional en tabiques.
+- **ω_v** — factor de amplificación dinámica para tabiques.
+- **φ** — factor de reducción de resistencia.
+- **μ_f** — coeficiente de fricción, según el artículo 11.7.4.3. del Reglamento Argentino de Estructuras de Hormigón – CIRSOC 201 – 2005.
+- **∑A_b** — suma de las áreas de las barras longitudinales del sector del tabique, la sumatoria se extiende sobre las barras longitudinales comprendidas dentro del área - b_is_v -, en mm^2.
+### Capítulo 4. Sistemas pórtico-tabique
+- **A_g** — área bruta de la sección transversal, en mm^2.
+- **H** — altura total de la estructura, en mm.
+- **L_n** — longitud libre de un componente, en mm.
+- **M_o^c** — capacidad en el desarrollo de la sobrerresistencia flexional de una columna, en Nmm.
+- **M_E^c** — momento en columnas producido exclusivamente por la acción sísmica horizontal, en Nmm.
+- **M_u** — resistencia requerida a flexión, o momento último, en Nmm.
+- **P_u** — esfuerzo axial último en columnas, en N.
+- **R** — factor de reducción, según el Reglamento INPRES-CIRSOC 103 – Parte I “CONSTRUCCIONES EN GENERAL”.
+- **R_m** — factor de reducción de momentos en columnas.
+- **R_v** — factor de reducción de carga axial en columnas.
+- **V_E^c** — esfuerzo de corte en columnas derivado de las fuerzas sísmicas horizontales, en N.
+- **V_{E** — total} esfuerzo de corte total en la base de la estructura, en N.
+- **V_u** — resistencia requerida a corte, o corte último, en N.
+- **V_u^{w** — s. crítica} esfuerzo de corte último en la sección crítica de un tabique, en N.
+- **V_E^{w** — s. crítica} esfuerzo de corte en la sección crítica de un tabique, provocado por las fuerzas sísmicas horizontales solamente, en N.
+- **V_E^{wi}** — esfuerzo de corte en la base del tabique i-ésimo, provocado por las fuerzas sísmicas horizontales solamente, en N.
+- **f'_c** — resistencia especificada a la compresión del hormigón, en MPa. Según el Reglamento Argentino de Estructuras de Hormigón – CIRSOC 201 – 2005.
+- **h_b** — altura de la viga, en mm.
+- **h_w** — altura de un tabique, en mm.
+- **l_d** — longitud de adherencia, en mm.
+- **n** — número de pisos por encima del nivel considerado.
+- **φ** — factor de reducción de resistencia.
+- **φ_o^b** — factor de sobrerresistencia flexional en vigas.
+- **φ_o^w** — factor de sobrerresistencia flexional en tabiques.
+- **η_v** — relación de corte en tabiques para sistemas pórtico tabique.
+- **ω** — factor de amplificación dinámica.
+- **ω_c** — factor de amplificación dinámica para columnas de sistemas pórtico tabique.
+- **ω_p** — factor de amplificación dinámica para columnas de sistemas pórtico tabique, cuando los tabiques no poseen la altura total de la estructura.
+- **ω_v** — factor de amplificación dinámica para tabiques.
+- **ω_v^*** — factor de amplificación dinámica para tabiques de sistemas pórtico tabique.
+### Capítulo 6. Fundaciones
+- **A_g** — área bruta de la sección transversal, en mm^2.
+- **R** — factor de reducción, según el Reglamento INPRES-CIRSOC 103 – Parte I “CONSTRUCCIONES EN GENERAL” – 2013.
+- **f_y** — tensión de fluencia especificada de la armadura longitudinal (corresponde al límite de fluencia nominal de la Norma IRAM-IAS), en MPa.
+- **φ** — factor de reducción de resistencia.
+- **ρ_t** — cuantía de la armadura longitudinal total en pilotes.
+### Capítulo 7. Estructuras con ductilidad limitada
+- **A_b** — área de la sección de una barra longitudinal individual, en mm^2.
+- **A_c^*** — área del núcleo confinado de hormigón medida desde el perímetro externo de los estribos, en mm^2.
+- **A_g^*** — área bruta de la sección transversal, en mm^2.
+- **A_r** — relación de aspecto de un tabique (A_r = h_w/L_w).
+- **A_s** — armadura longitudinal inferior en vigas, en mm^2.
+- **A'_s** — armadura longitudinal superior en vigas, en mm^2.
+- **A_{sh}** — área total efectiva de estribos y estribos suplementarios de una rama en una de las direcciones principales de la sección transversal, en mm^2.
+- **A_{st}** — armadura longitudinal total de columna, en mm^2.
+- **A_{te}** — área de la sección de una rama de estribo, en mm^2.
+- **H** — altura total de la construcción, en mm.
+- **L_w** — longitud de un tabique, en mm.
+- **M_E^c** — momento en columnas producido exclusivamente por la acción sísmica horizontal, en Nmm.
+- **M_{E1}** — momento producido exclusivamente por la acción sísmica horizontal, en las columnas del primer piso, en Nmm.
+- **M_u** — resistencia requerida a flexión, o momento último, en Nmm.
+- **P_{oE}** — esfuerzo axial de una columna, inducido sólo por las fuerzas sísmicas horizontales, en N.
+- **P_G** — esfuerzo axial de una columna, derivado sólo de las cargas gravitatorias, en N.
+- **P_u** — esfuerzo axial último en columnas, en N.
+- **R** — factor de reducción, según el Reglamento INPRES-CIRSOC 103 – Parte I “CONSTRUCCIONES EN GENERAL”.
+- **R_m** — factor de reducción de momento en columnas.
+- **R_v** — factor de reducción de carga axial en columnas.
+- **V^{ce}** — capacidad al corte de columnas elásticas, en N.
+- **V^{cp}** — capacidad al corte de columnas plásticas, en N.
+- **V_E^c** — esfuerzo de corte en columnas derivado de las fuerzas sísmicas horizontales, en N.
+- **V_u** — resistencia requerida a corte, o corte último, en N.
+- **c** — profundidad del eje neutro, en mm.
+- **c_c** — profundidad crítica del eje neutro, en mm.
+- **d** — altura útil de la sección. Distancia entre la fibra comprimida extrema y el baricentro de la armadura longitudinal traccionada, en mm.
+- **d_b** — diámetro de una barra longitudinal, en mm.
+- **d''** — diámetro del núcleo confinado de una columna circular medido desde el eje de los estribos circulares o en espiral, en mm.
+- **f'_c** — resistencia especificada a la compresión del hormigón, en MPa. Según el Reglamento Argentino de Estructuras de Hormigón – CIRSOC 201 – 2005.
+- **f_y** — tensión de fluencia especificada de la armadura longitudinal (corresponde al límite de fluencia nominal de la Norma IRAM-IAS), en MPa.
+- **f_{yt}** — tensión de fluencia especificada de la armadura transversal (corresponde al límite de fluencia nominal de la Norma IRAM-IAS), en MPa.
+- **h''** — dimensión del núcleo de hormigón confinado de una sección rectangular, medido perpendicular a la dirección de las ramas de los estribos de confinamiento, en mm.
+- **h_b** — altura de la viga, en mm.
+- **h_i** — menor altura de piso, en mm.
+- **k_a** — factor que depende del tamaño máximo del agregado.
+- **m** — relación definida como: m = f_y/(0,85 f'_c).
+- **s** — separación de la armadura transversal tomada en dirección paralela al eje longitudinal del componente, en mm.
+- **v_b** — tensión de corte básica, en MPa.
+- **v_c** — tensión nominal de corte provista por el hormigón, en MPa.
+- **v_n** — tensión de corte nominal total, en MPa.
+- **φ** — factor de reducción de resistencia.
+- **φ_o^b** — factor de sobrerresistencia flexional de vigas.
+- **φ_o^w** — factor de sobrerresistencia flexional en tabiques.
+- **ω_v** — factor de amplificación dinámica para tabiques.
+- **ρ_l** — cuantía de la armadura vertical del sector considerado en tabiques.
+- **ρ_s** — cuantía volumétrica de estribos circulares o en espiral.
+- **ρ_t** — cuantía de la armadura longitudinal total de columna (ρ_t = A_{st}/A_g).

@@ -1,0 +1,117 @@
+# Datos y reglas propias del INPRES-CIRSOC 103 Parte II-2021. El código común está en pipeline/.
+id: inpres-cirsoc-103-2-21
+cita: INPRES-CIRSOC 103 Parte II-2021
+edicion: abril 2021
+
+# Páginas del PDF, desde 1, ambas inclusive. La página impresa n es la n + 20 del PDF.
+# El Comentario va intercalado en la misma columna, en recuadros de fondo gris (maqueta.fondo_comentario).
+secciones:
+  - {nombre: preliminares, tipo: omitir, desde: 1, hasta: 20}
+  - {nombre: cuerpo, tipo: cuerpo, desde: 21, hasta: 220}
+  - {nombre: referencias, tipo: omitir, desde: 221, hasta: 224}
+
+# Expresiones regulares de la numeración
+numeracion:
+  ecuacion_corchetes: true       # [2.3 - 10] y no (2.3-10); se escribe 2.3-10
+  capitulo: '^CAP[ÍI]TULO\s+(\d+)\b[\s.]*(.*)$'
+  articulo: '^(\d\.\d+(?:\.\d+)*)\.?(?=\s|$|[A-ZÁÉÍÓÚ])'
+  articulo_comentario: '^C\s?(\d\.\d+(?:\.\d+)*(?:\.?\s?\([a-z]\))?)\.?(?=\s|$|[A-ZÁÉÍÓÚ])'
+  ecuacion: '\d(?:\.\d)?\s?[-–]\s?\d+(?:\.?[a-c])?'
+  cita_ecuacion: '(ecuaci[oó]n|ecuaciones|expresi[oó]n|expresiones|por|\by|\ba|,)\s*$'
+  titulo_figura: 'C?\d\.\d+'
+  tras_titulo_figura: '\s*(?:\([a-z]\))?\.?\s*(?:\(continuación\)\s*)?(?:[A-ZÁÉÍÓÚÑ(]|$)'
+  nombre_figura: 'C?\d\.\d+(?:\s\([a-z]\))?'
+  superindices: bcwjoAB            # φ_o^b (viga), M_o^c (columna), V_u^w (tabique), A_v^j (nudo), V_u^A (apoyo)
+  citas:
+    articulo: '\d+\.\d+(?:\.\d+)*'
+    figura: 'C?\d+\.\d+'
+    ecuacion: '\d(?:\.\d)?\s?[-–]\s?\d+(?:\.?[a-c])?'
+    capitulo: '\d+'
+
+maqueta:
+  margen_sup: 58.0
+  margen_inf: 778.0
+  fondo_comentario: 0.9          # el Comentario va en recuadros de este gris
+  corregir_altura: true          # cada fuente declara otra altura (Cambria Math, 60 puntos)
+  salto_figura: 130              # las figuras son dibujos con rótulos sueltos
+  salto_parrafo: 7               # el interlineado del Reglamento deja 6 puntos
+  tablas_sin_titulo_desde: 999
+
+# Restos sistemáticos de la extracción.
+reemplazos:
+  - ['ϕ', 'φ']
+  - ['h\^\{''''\}', 'h''''']
+  - ['\^\{w s\}·\^\{crítica\}', '^{w s. crítica}']
+  - ['\^?φ\^\{f''\}c\^Ag', ' φ f''_c A_g']              # 0,25^φ^{f'}c^Ag
+  - ['\^\{f''\}_c\^?\s?', ' f''_c ']                    # 0,10^{f'}_c A_g
+  - ['\^?([φA])([ugc])\^([φAf])([ygc])\^?\s?⁄', ' \1_\2/\3_\4']   # ^φu^φy^⁄ -> φ_u/φ_y
+  - ['\^?(\d(?:,\d+)?)\^fy\^?\s?⁄', ' \1/f_y']         # ^2^fy^⁄ -> 2/f_y
+  - ['\^?∑\^Ab', ' ∑A_b']
+  - ['\^([MVPLA])([ugbw])\b', ' \1_\2']                # ^Mu -> M_u
+  - ['\^([MVPLA])(di|oE|col)\b', ' \1_{\2}']
+  - ['λ_o\^?f_?y', 'λ_o f_y']
+  - ['(?<![\w}\])*'',])\^(?=\(?[^\W\d]_)', '']         # (^A_g) -> (A_g)
+  - ['(?<=[a-záéíóúñ,:.])\^(?=[^\W\d]_)', ' ']         # longitudinal^f_y -> longitudinal f_y
+  - ['(?<=[a-záéíóúñ])\^\(', ' (']
+  - ['(?<=[a-záéíóúñ]{4})(?=[A-ZVPλρφv]_)', ' ']       # corteV_u -> corte V_u
+  - ['(?<=[a-záéíóúñ]{4})(?=\((?!s\)|es\)))', ' ']     # componente(b_w) -> componente (b_w)
+  - ['(?<=ón)\[', ' [']
+  - ['(?<=[Ff]igura)(?=C?\d)', ' ']
+  - ['(?<=_o\^c)(?=se )', ' ']
+  - ['\s(\([^()]*\)|[^\s()]+)\s?⁄', '/\1']             # A_{st} A_g ⁄ -> A_{st}/A_g
+  - ['^(wi) (V_E) ', '\2^{\1} ']
+  - ['^\* (A_[cg]) ', '\1^* ']
+  - ['∗', '*']
+  - ['\b45\^o', '45°']
+  - ['ρ_tm\b', 'ρ_t m']                               # producto, no subíndice
+  - ['\bdela\b', 'de la']
+  - ['\benvigas\b', 'en vigas']
+  - ['(?<=\ben)(?=mm)', ' ']
+  - ['(?:(?<=[a-záéíóú]{2})|(?<=\))),(?=[a-záéíóú]{2})', ', ']
+  - ['^([bcwj]) ([A-Zφ]_(?:\{[^}]*\}|\w)) (?=[a-záéíóú])', '\2^\1 ']   # b M_E momento -> M_E^b momento
+  - ['(?<=[\])0-9]\.)(?=[A-ZÉ][a-záéíóú])', ' ']       # [2.2-23].El -> [2.2-23]. El
+  - ['\(\s+(?=\S)', '(']
+  - ['(?<=\S)\s+\)', ')']
+  - ['  +', ' ']
+  - ['^(Estructuras con (?:ductilidad completa|ductilidad limitada|respuesta elástica))$', '**\1**']  # subtítulos de 1.1
+  - ['\[(\d(?:\.\d)?)\s?[-–]\s?(\d+(?:\.?[a-c])?)\]', '[\1-\2]']   # [2.3 - 10] -> [2.3-10]
+
+indice:
+  encabezado:
+    - >-
+      *Los capítulos incluyen el Comentario intercalado en bloques citados (`> **Comentario C …**`). El texto del
+      Reglamento es vinculante; el Comentario es orientativo.*
+    - >-
+      *Fórmulas y tablas: buscar por número, p. ej. `\tag{2.3-18}` o «Tabla 2.3». Las expresiones se citan entre corchetes,
+      «[2.3-18]». Símbolos en `notacion.md`; términos en `definiciones.md`.*
+
+# Cada capítulo empieza con su propia simbología (el 5 no tiene).
+notacion:
+  secciones:
+    - {nombre: 'Capítulo 1. Requisitos generales', capitulo: 1, desde: '## 1.0. Simbología', hasta: '## 1.1. '}
+    - {nombre: 'Capítulo 2. Pórticos sismorresistentes', capitulo: 2, desde: '## 2.0. Simbología', hasta: '## 2.1. '}
+    - {nombre: 'Capítulo 3. Tabiques sismorresistentes', capitulo: 3, desde: '## 3.0. Simbología', hasta: '## 3.1. '}
+    - {nombre: 'Capítulo 4. Sistemas pórtico-tabique', capitulo: 4, desde: '## 4.0. Simbología', hasta: '## 4.1. '}
+    - {nombre: 'Capítulo 6. Fundaciones', capitulo: 6, desde: '## 6.0. Simbología', hasta: '## 6.1. '}
+    - {nombre: 'Capítulo 7. Estructuras con ductilidad limitada', capitulo: 7, desde: '## 7.0. Simbología', hasta: '## 7.1. '}
+  titulo: Notación — INPRES-CIRSOC 103 Parte II-2021 (Simbología de cada capítulo)
+  encabezado: >-
+    *Símbolos tal como los define la Simbología con que empieza cada capítulo. Un mismo símbolo puede tener distinto
+    significado según el capítulo: usar la lista del capítulo que se está aplicando. Los subíndices se escriben con `_` y
+    los superíndices con `^` (p. ej. `φ_o^b`, `M_E^c`); los superíndices b, c, w y j indican viga, columna, tabique y nudo.*
+definiciones:
+  capitulo: 1
+  desde: "## 1.7. Glosario\n\nA los fines de aplicación de este Reglamento se definen:"
+  termino_aparte: true
+  titulo: Definiciones — INPRES-CIRSOC 103 Parte II-2021 (artículo 1.7)
+  encabezado: '*Términos definidos en el artículo 1.7, Glosario. Fuente: capitulos/cap-01-requisitos-generales.md.*'
+
+# Contenido de cada capítulo, para INDICE.md
+resumenes:
+  1: 'Campo de validez y clasificación en ductilidad completa, ductilidad limitada y respuesta elástica; límites de f''_c, f_y y f_{yt} y endurecimiento del acero (Tabla 1.1); combinaciones con sismo (1.3); diseño por resistencia y por capacidad, factores φ (Tabla 1.2); sistemas estructurales; glosario.'
+  2: 'Pórticos con ductilidad completa. Vigas (2.2): dimensiones, rigidez efectiva (Tabla 2.1), redistribución de momentos, ancho efectivo de losa, zonas críticas, cuantías, estribos, corte y anclajes. Columnas (2.3): factor de sobrerresistencia φ_o^b, amplificación dinámica ω, reducciones R_m y R_v (Tablas 2.3 y 2.4), confinamiento, corte y empalmes. Nudos viga-columna (2.4): área efectiva, corte horizontal y armadura.'
+  3: 'Tabiques con ductilidad completa, en voladizo y acoplados: grado de acoplamiento A, espesores y elementos de borde, rigidez efectiva (Tablas 3.1 y 3.2), armadura vertical y su interrupción en altura, confinamiento, corte (φ_o^w y ω_v), empalmes y anclajes, vigas de acoplamiento (3.8), tabiques poco esbeltos: deslizamiento, armadura diagonal y aberturas irregulares (3.9).'
+  4: 'Sistemas pórtico-tabique: factor R según el corte que toman los tabiques, momentos, axiales y corte en columnas (ω, ω_c, ω_p, R_m, R_v), envolvente de momentos y corte en tabiques (ω_v^*, η_v).'
+  5: 'Diafragmas de hormigón colado in situ y con elementos premoldeados: acciones requeridas, modelo de bielas y tirantes, capa de compresión, conexiones a tabiques.'
+  6: 'Fundaciones para superestructuras de respuesta dúctil o elástica y fundaciones de respuesta dúctil; giro rígido de tabiques; pilotes: zonas críticas, cuantía mínima y cabezales.'
+  7: 'Ductilidad limitada (R ≤ 3,5): qué modifica de los capítulos 1 a 6. Mecanismos de colapso y límite de R en pórticos (7.3.1), vigas y columnas elásticas y plásticas, tabiques, sistemas pórtico-tabique, nudos y diafragmas.'

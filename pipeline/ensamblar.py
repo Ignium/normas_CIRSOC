@@ -181,6 +181,9 @@ class Ensamblador:
     def capitulos(self):
         R = self.est["R"]
         C = self.est["C"]
+        for n in R + C:
+            for patron, nuevo in self.N.cfg.get("reemplazos", []) if n["titulo"] else []:
+                n["titulo"] = re.sub(patron, nuevo, n["titulo"]).strip()
         caps = []  # [{num, titulo, nodos_R:[...]}]
         actual = None
         for n in R:
@@ -329,7 +332,7 @@ class Ensamblador:
 def aplicar_correcciones(N):
     """Correcciones manuales (manual/correcciones.json) sobre fórmulas que quedaron en el texto corrido.
     Cada entrada ubica una única línea por 'contiene' y: reemplaza 'buscar' por 'reemplazar' dentro de ella,
-    o reemplaza la línea entera por 'linea' (null = borrarla)."""
+    o reemplaza la línea entera por 'linea' (null = borrarla), o con 'unir' le agrega el párrafo siguiente."""
     f = N.manual / "correcciones.json"
     if not f.exists():
         return 0, []
@@ -346,7 +349,10 @@ def aplicar_correcciones(N):
             errores.append(f"{c['contiene'][:50]!r}: {len(hits)} coincidencias")
             continue
         a, lineas, i = hits[0]
-        if "linea" in c:
+        if c.get("unir"):
+            j = next(k for k in range(i + 1, len(lineas)) if lineas[k].strip(" >"))
+            lineas[i:j + 1] = [lineas[i] + " " + lineas[j].lstrip("> ")]
+        elif "linea" in c:
             if c["linea"] is None:
                 del lineas[i]
                 if i < len(lineas) and lineas[i].strip() in ("", ">") and i > 0 and lineas[i - 1].strip() in ("", ">"):

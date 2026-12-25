@@ -7,5 +7,3 @@
 - {control: referencia, clave: tabla C2.7, motivo: 'Error del original: el Comentario cita la «Tabla C 2.7.1.» y la tabla es la C 2.1. Señalado con [sic].', original: true}
 - {control: texto, clave: 'p45:anexobart232evaluaciondelriesgodelicuaci', motivo: 'Título del Anexo B: se rearma sin «Art. 2.3.2.».'}
 - {control: texto, clave: 'p136:comentariosalanexobart232evaluaciondel', motivo: 'Título de los Comentarios al Anexo B: se rearma con el del Reglamento.'}
-- {control: texto, clave: 'R7.2.7:ladistorsionhorizontaldepisoθprovocadapo', motivo: 'El subíndice sk de θ quedaba al final del renglón; se corrige con reemplazos. Comparado con la pág. 76.'}
-- {control: texto, clave: 'R7.3.4:ladistorsionhorizontaldepisoθprovocadapo', motivo: 'El subíndice sk de θ quedaba al final del renglón; se corrige con reemplazos. Comparado con la pág. 77.'}

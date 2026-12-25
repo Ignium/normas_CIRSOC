@@ -57,7 +57,7 @@ class Norma:
         # opcional: «COMENTARIOS AL CAPÍTULO B» abre los comentarios generales del capítulo
         self.re_capitulo_c = re.compile(num["capitulo_comentario"]) if num.get("capitulo_comentario") else None
         self.re_parte = re.compile(num["parte"]) if num.get("parte") else None  # "PARTE 1: ..." dentro de un capítulo
-        self.re_titulo_figura = re.compile(r"^(Tabla|Figura)\s+" + num["titulo_figura"] + num.get("tras_titulo_figura", ""))
+        self.re_titulo_figura = re.compile(r"^(Tabla|Figura)\s*" + num["titulo_figura"] + num.get("tras_titulo_figura", ""))
         self.nombre_figura = num["nombre_figura"]
         self.nombre_apendice = num.get("nombre_apendice", "Apéndice")  # o «Anexo»
 
@@ -78,7 +78,8 @@ class Norma:
     def numero_ecuacion(self, t):
         """(número, texto anterior) si el renglón termina con un número de ecuación; None si no."""
         m = self.re_ecuacion.search(t) or (self.re_ecuacion_sin and self.re_ecuacion_sin.search(t))
-        return (m.group(1), t[: m.start()]) if m else None
+        # «[2.2 - 10]» y «[2.2 –10]» se escriben 2.2-10
+        return (re.sub(r"(?<=\w)\s*[-–]\s*(?=\d)", "-", m.group(1)), t[: m.start()]) if m else None
 
     def lamina(self, pagina):
         """Datos de la lámina si la página es una sola figura o tabla con sus notas (`laminas` en norma.yaml)."""

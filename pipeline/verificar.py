@@ -163,6 +163,7 @@ class Verificador:
                 self.anotar("figura", f.name, "imagen que no se usa")
 
     def formato(self):
+        letras = self.N.cfg.get("numeracion", {}).get("superindices", "")
         for nombre, texto in self.md.items():
             lineas = [re.sub(r"^(?:>\s?)+", "", l) for l in texto.splitlines()]
             for k, l in enumerate(lineas, 1):
@@ -174,6 +175,8 @@ class Verificador:
                 fuera = re.sub(r"\$\$.*?\$\$|\$[^$]*\$|`[^`]*`|!\[.*?\]\(.*?\)", "", l)
                 if "$$" not in (l.strip(), l.strip()[:2]) and l.replace(r"\$", "").count("$") % 2:
                     self.anotar("formato", donde, f"{nombre}:{k} fórmula sin cerrar")
+                if letras:  # superíndices de una letra que son notación de la norma: φ_o^b, M_n^c
+                    fuera = re.sub(r"(_\w|_\{[^}]*\})\^[" + letras + r"](?![\w^{])", r"\1", fuera)
                 if re.search(r"\^[^\s{]?(?:\^|_)|\^\{[^}]*\}\^|_\{[^}]*\}_|\^[a-zA-Z](?:\s|$|\^)", fuera):
                     self.anotar("formato", donde, f"{nombre}:{k} fórmula dañada: {fuera.strip()[:90]}")
             for formula in re.findall(r"\$\$(.*?)\$\$", "\n".join(lineas), re.S):
@@ -223,8 +226,10 @@ class Verificador:
         for k, n in nodos:
             textos = [b["t"] for b in n["bloques"] if "t" in b] + ([n["titulo"]] if n["titulo"] and k != "C" else [])
             for x in textos:
-                limpio = limpiar(x)
-                if plano(limpio) in salida or any(c and (c in limpio or limpio in c) for c in corregidos):
+                limpio = corregido = limpiar(x)
+                for patron, nuevo in self.N.cfg.get("reemplazos", []):
+                    corregido = re.sub(patron, nuevo, corregido)
+                if plano(limpio) in salida or plano(corregido) in salida or any(c and (c in limpio or limpio in c) for c in corregidos):
                     continue
                 self.anotar("texto", f"{k}{n['num']}:{plano(limpio)[:40]}",
                             f"pág. {n['pag']}, no está en la salida: {limpio[:110]}")
