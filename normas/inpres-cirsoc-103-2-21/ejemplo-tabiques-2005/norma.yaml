@@ -1,0 +1,64 @@
+# Ejemplo de diseño sísmico de un edificio con tabiques en voladizo, según el INPRES-CIRSOC 103 Parte II-2005
+# (complemento de la norma inpres-cirsoc-103-2-21, edición anterior).
+# tipo libro: capítulos corridos, sin artículos ni columna de Comentario. Lo procesa pipeline/libro.py.
+tipo: libro
+id: inpres-cirsoc-103-2-21/ejemplo-tabiques-2005
+cita: Ejemplo de Diseño Sísmico de un Edificio Estructurado con Tabiques en Voladizo de Hormigón Armado, según el INPRES-CIRSOC 103 Parte II-2005
+edicion: mayo 2008
+pdfs:
+  - complementos/ejemplo-tabiques.pdf
+pagina_impresa: -15         # página impresa = página del PDF - 15; la introducción va en romanos
+
+formulas_dibujadas: true    # barras de fracción y raíces son trazos: juntan su fórmula y permiten borrador.py
+devolver_texto: true        # al achicar o eliminar una figura en ajustes.json, sus renglones vuelven al texto
+ordenar_tramos: true        # el editor de ecuaciones escribe el subíndice antes que su letra
+maqueta: {margen_sup: 85.0, margen_inf: 703.0, citas: 144.0}   # citas: borde derecho del margen con los artículos aplicados
+titulo: '^(I{1,3}(?=\.)|\d+(?:\.\d+)*(?:\. ?[a-e]\b)?(?:\.\d+)*)\.?\s*(?=[A-ZÁÉÍÓÚ])(.+)$'
+
+indice: {nivel: 4}          # el índice llega hasta las secciones «####»
+
+aviso: >-
+  > **Atención: edición 2005.** Este ejemplo aplica el INPRES-CIRSOC 103 Parte II-**2005**, reemplazado por la Parte
+  II-2021, y toma la acción sísmica de la Parte I-**1991**, reemplazada por la de 2018. Las citas entre corchetes son los
+  artículos anotados en el margen del original: «P.I.» es la Parte I-1991 y «R.P.II.», la Parte II-2005. Sus números
+  pueden no coincidir con los vigentes. También pueden haber cambiado fórmulas, coeficientes y límites: verificar cada uno en el Reglamento
+  vigente antes de usarlo.
+
+capitulos:
+  - {num: "0", numerado: false, listo: true, desde: 12, paginas: i–iv, archivo: 00-introduccion.md, titulo: Introducción}
+  - {num: "1", listo: true, desde: 16, archivo: 01-descripcion-del-edificio.md, titulo: Ejemplo}
+  - {num: "1.1", listo: true, desde: 23, archivo: 02-metodo-de-analisis.md, titulo: Método de análisis}
+  - {num: "1.2", listo: true, desde: 41, archivo: 03-metodo-de-diseno.md, titulo: Método de diseño}
+  - {num: "1.3", listo: true, desde: 65, archivo: 04-diseno-a-flexion.md, titulo: Diseño a flexión}
+  - {num: "1.4", listo: true, desde: 95, archivo: 05-armadura-en-altura.md, titulo: Diseño en altura de la armadura en los tabiques (T1X–T5Y)}
+  - {num: "1.5", numerado: false, listo: true, desde: 109, archivo: 06-armadura-transversal-t1x.md, titulo: "1.5 a 1.7. Armadura transversal y diseño al corte (tabique T1X)"}
+  - {num: "1.8", listo: true, desde: 128, archivo: 07-armadura-transversal-t5y.md, titulo: Determinación de la armadura transversal (Tabique T5Y)}
+  - {num: "1.9", numerado: false, listo: true, desde: 139, archivo: 08-comportamiento-y-fundacion.md, titulo: "1.9 y 1.10. Comportamiento de la estructura y fundación"}
+  - {num: "B", numerado: false, listo: true, desde: 145, archivo: 09-bibliografia.md, titulo: Bibliografía}
+fin: 146
+
+# [expresión regular, reemplazo], sobre el texto ya armado
+reemplazos:
+  - ["⋅", "×"]                                    # la fuente del editor de ecuaciones trae mal codificado el signo ×
+  - ["∝", "μ"]                                    # ídem, la μ de la ductilidad y del coeficiente de fricción
+  - ['A_\{?stotal\}?', 'A_{s total}']
+  - ['\(A = (\d+) mm\^2\)_\{stotal\}', '(A_{s total} = \1 mm^2)']
+  - ['A_sf_y', 'A_s f_y']
+  - ['det er min ?ada', 'determinada']              # espacios y uniones de palabras del editor de ecuaciones
+  - ['log rar', 'lograr']
+  - ['sec ción', 'sección']
+  - ['(dirección)([XY])\b', '\1 \2']
+  - ['Empalme(Clase)', 'Empalme \1']
+  - ['\( (?=[^ )]+)', '(']
+  - ['(?<=[^ (]) \)', ')']
+  - ['(?<=\d) ?x ?(?=\d)', ' × ']
+  - ['2/ f_y', '2/f_y']
+  - ['φ ?(\d+) ?c ?/ ?(\d+) ?mm', 'φ\1 c/\2 mm']
+  - ['(longitudinales|\(base\)|en la base)(:\*\*)(?=φ)', '\1\2 ']
+  - ['(?m)^(\d\) .+?|Sobrecarga según destino) ?(\d,\d\d KN/m\^2)', '\1: \2']   # las cargas estaban en una columna aparte
+  - ['(?m)^[ \uE000-\uF8FF]*[\uE000-\uF8FF][ \uE000-\uF8FF]*$', '']   # tramos sueltos de los corchetes grandes
+  - ['\n{3,}', '\n\n']
+  - ['(M_n|φ_w)\^([wo])\b', '\1^{\2}']
+  - ['(se obtiene para una sección de|sobre el tabique|crítica, y la)  \n', '\1 ']   # renglón que sigue
+  - ['(?m)^} Combinación \d+\n\n', '']              # la llave está dentro de la ecuación transcripta
+  - ['\babsorver\b', 'absorver [sic]']

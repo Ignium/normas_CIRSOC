@@ -82,7 +82,7 @@ def separar_trazos(trazado):
     return out
 
 
-def trazos_formula(trazado, renglones):
+def trazos_formula(trazado, renglones, suelta=False):
     """Barras de fracción y raíces dibujadas por el editor de ecuaciones (norma.yaml: `formulas_dibujadas`).
     Devuelve los números de los trazos y la lista [tipo, x0, y0, x1, y1]; en las raíces, la caja que abarcan."""
     usados, out = set(), []
@@ -105,11 +105,121 @@ def trazos_formula(trazado, renglones):
             sig = next((h for h in trazado[k + 1:k + 3] if len(h["items"]) == 2), None)
             if sig and abs(sig["items"][0][1].x - b.x) < 5:
                 usados.add(k)
+            # raíz en trazos sueltos: rabito, bajada, subida y techo
+            techo = trazado[k + 1] if k + 1 < len(trazado) else None
+            pie, alto = (a, b) if a.y > b.y else (b, a)
+            if suelta and techo and pie.y - alto.y > 8 and len(techo["items"]) == 1 and techo["type"] == "s" and techo["items"][0][0] == "l" \
+                    and abs(techo["rect"].x0 - alto.x) < 1.5 and techo["rect"].height < 0.5 and abs(techo["rect"].y0 - alto.y) < 1.5:
+                out.append(["raiz", pie.x - 5, alto.y, techo["rect"].x1, pie.y])
+                usados |= {k - 2, k - 1, k, k + 1}
     return usados, out
 
 
+def apartar_citas(d, N):
+    """Margen izquierdo con los artículos que aplica cada párrafo (norma.yaml: `maqueta.citas`, su borde derecho).
+    Los quita del texto y los devuelve: [{y0, y1, t}]."""
+    citas = []
+    for b in d["blocks"]:
+        for l in b.get("lines", []):
+            t = " ".join("".join(s["text"] for s in l["spans"]).split())
+            x0, y0, x1, y1 = l["bbox"]
+            if x1 <= N.maqueta["citas"] + 3 and N.maqueta["margen_sup"] < y1 and y0 < N.maqueta["margen_inf"]:
+                if t:
+                    citas.append({"y0": round(y0, 1), "y1": round(y1, 1), "x0": x0, "t": t})
+                l["spans"] = [{**s, "text": ""} for s in l["spans"]]
+        if "lines" in b:
+            b["lines"] = [l for l in b["lines"] if any(s["text"] for s in l["spans"])]
+    out = []
+    for c in sorted(citas, key=lambda c: (round(c["y0"] / 4), c.pop("x0"))):  # la cita partida en dos renglones es una sola
+        if out and c["y0"] - out[-1]["y1"] < 6 and (out[-1]["t"].count("(") > out[-1]["t"].count(")") or out[-1]["t"].endswith(",")):
+            out[-1].update(y1=max(c["y1"], out[-1]["y1"]), t=out[-1]["t"] + " " + c["t"])
+        else:
+            out.append(c)
+    for c in out:
+        c["t"] = re.sub(r"^\(|\)$", "", c["t"])
+    return out
+
+
+def leer_tramos(page):
+    """Como get_text("dict"), pero corta los tramos donde un signo está a la izquierda del anterior («5,» por «,5»)
+    y pone la raya sobre las letras que la llevan dibujada (F̄). Devuelve también las rayas usadas."""
+    d = page.get_text("rawdict", flags=pymupdf.TEXT_PRESERVE_WHITESPACE)
+    rayas = [g["rect"] for g in page.get_drawings() if g["type"] == "s" and len(g["items"]) == 1 and g["items"][0][0] == "l"
+             and g["rect"].height < 0.5 and 3 < g["rect"].width < 14]
+    letras = [c for b in d["blocks"] for l in b.get("lines", []) for s in l["spans"] for c in s["chars"] if c["c"].strip()]
+    usadas = []
+    for r in rayas:
+        encima = [c for c in letras if c["bbox"][0] < r.x1 and c["bbox"][2] > r.x0 and r.y0 - 7 < c["bbox"][3] < r.y0 + 3]
+        debajo = [c for c in letras if c["bbox"][0] < r.x1 - 1 and c["bbox"][2] > r.x0 + 1 and -2.6 < r.y0 - c["bbox"][1] < 3]
+        if len(debajo) == 1 and not encima and debajo[0]["c"].isalpha():
+            debajo[0]["c"] += "\u0304"
+            usadas.append(r)
+    for b in d["blocks"]:
+        for l in b.get("lines", []):
+            nuevos = []
+            for s in l["spans"]:
+                chars, previo = s.pop("chars"), None
+                for c in chars:
+                    if previo is None or c["origin"][0] < previo["origin"][0] - 0.5:
+                        nuevos.append({**s, "text": "", "bbox": tuple(c["bbox"]), "origin": tuple(c["origin"])})
+                    n = nuevos[-1]
+                    n["text"] += c["c"]
+                    n["bbox"] = (*n["bbox"][:2], c["bbox"][2], n["bbox"][3])
+                    previo = c
+            l["spans"] = nuevos
+        if "lines" in b:
+            b["lines"] = [l for l in b["lines"] if l["spans"]]
+    return d, usadas
+
+
+def ordenar_tramos(lineas):
+    """El editor de ecuaciones escribe cada signo por separado y en cualquier orden (norma.yaml: `ordenar_tramos`).
+    Junta los tramos de cada renglón de izquierda a derecha y agrega a su letra los subíndices y exponentes."""
+    tramos = [s for l in lineas if l["dir"][0] >= 0.9 for s in l["spans"] if s["text"].strip()]
+    filas = []
+    for s in sorted(tramos, key=lambda s: -s["size"]):
+        x0, _, x1, _ = s["bbox"]
+        y, mejor = s["origin"][1], None
+        for f in filas:
+            igual = abs(f["y"] - y) < 1.2 and s["size"] > 0.8 * f["tam"]
+            # subíndice o exponente: letra más chica, un poco corrida, pegada a otra del renglón
+            menor = s["size"] < 0.86 * f["tam"] and -0.75 * f["tam"] < y - f["y"] < 0.5 * f["tam"] \
+                and any(-1.5 < x0 - t["bbox"][2] < 5 or t["bbox"][0] - 1 < x0 < t["bbox"][2] for t in f["tramos"])
+            if (igual or menor) and (mejor is None or abs(f["y"] - y) < abs(mejor["y"] - y)):
+                mejor = f
+        if mejor:
+            mejor["tramos"].append(s)
+        else:
+            filas.append({"y": y, "tam": s["size"], "tramos": [s]})
+    out = [l for l in lineas if l["dir"][0] < 0.9]
+    for f in filas:
+        orden, spans = sorted(f["tramos"], key=lambda s: s["bbox"][0]), []
+        for s in orden:
+            if spans and s["bbox"][0] - spans[-1]["bbox"][2] > 1.3 and not spans[-1]["text"].endswith(" "):
+                spans[-1] = {**spans[-1], "text": spans[-1]["text"] + " "}
+            if "Symbol" in s["font"] and s["text"].strip() in set("=+≤≥<>±×\u00b1\u00b4\u00a3\u00b3"):
+                s = {**s, "text": f" {s['text'].strip()} "}
+            spans.append(s)
+        grandes = [s for s in spans if s["size"] > 0.8 * f["tam"]]
+        out.append({"dir": (1.0, 0.0), "spans": spans, "bbox": (
+            min(s["bbox"][0] for s in spans), min(s["bbox"][1] for s in grandes),
+            max(s["bbox"][2] for s in spans), max(s["bbox"][3] for s in grandes))})
+    return out
+
+
+def dentro_del_marco(page, N):
+    """Zona donde buscar tablas; None (toda la página) si no tiene margen de citas."""
+    if "citas" not in N.maqueta:
+        return None
+    return pymupdf.Rect(N.maqueta["citas"] + 3, N.maqueta["margen_sup"], page.rect.x1, N.maqueta["margen_inf"])
+
+
 def extraer_pagina(page, N):
-    d = page.get_text("dict", flags=pymupdf.TEXT_PRESERVE_WHITESPACE)
+    if N.cfg.get("ordenar_tramos"):
+        d, rayas = leer_tramos(page)
+    else:
+        d, rayas = page.get_text("dict", flags=pymupdf.TEXT_PRESERVE_WHITESPACE), []
+    citas = apartar_citas(d, N) if "citas" in N.maqueta else []
     if N.cfg.get("marcas_ocultas"):
         leer_marcas(d, N.cfg["marcas_ocultas"], N.cfg.get("fuente_ele"))
     for b in d["blocks"]:  # los espacios iniciales corren el borde izquierdo del renglón
@@ -121,17 +231,20 @@ def extraer_pagina(page, N):
                 s0.update(text=s0["text"].lstrip(), bbox=(x0, *s0["bbox"][1:]), origin=(x0, s0["origin"][1]))
                 l["bbox"] = (x0, *l["bbox"][1:])
     trazado = page.get_drawings()
+    if "citas" in N.maqueta:  # recuadro de la página: filetes verticales a los costados y el del pie
+        trazado = [g for g in trazado if g["rect"].y0 < N.maqueta["margen_inf"] and g["rect"].y1 > N.maqueta["margen_sup"]
+                   and not (g["rect"].width < 2 and g["rect"].height > 300) and g["rect"] not in rayas]
     if N.cfg.get("formulas_dibujadas"):
         trazado = separar_trazos(trazado)
     # find_tables es lo más lento de la extracción: sin líneas dibujadas no hay tabla que buscar
     hay = sum(len(g["items"]) for g in trazado) >= 4
-    tablas = [pymupdf.Rect(t.bbox) for t in page.find_tables().tables if t.row_count > 1 and t.col_count > 1] if hay else []
+    tablas = [pymupdf.Rect(t.bbox) for t in page.find_tables(clip=dentro_del_marco(page, N)).tables if t.row_count > 1 and t.col_count > 1] if hay else []
     grande = lambda r: r.width >= MIN_FIGURA and r.height >= MIN_FIGURA
     renglones = [pymupdf.Rect(l["bbox"]) for b in d["blocks"] for l in b.get("lines", [])
                  if "".join(s["text"] for s in l["spans"]).strip()]
-    propios, formula = trazos_formula(trazado, renglones) if N.cfg.get("formulas_dibujadas") else (set(), [])
+    propios, formula = trazos_formula(trazado, renglones, N.cfg.get("ordenar_tramos")) if N.cfg.get("formulas_dibujadas") else (set(), [])
     dibujos = [r for r in (page.cluster_drawings(drawings=[g for k, g in enumerate(trazado) if k not in propios])
-                           if propios else page.cluster_drawings()) if grande(r)]
+                           if propios or "citas" in N.maqueta else page.cluster_drawings()) if grande(r)]
     tablas = [t for t in tablas if grande(t)]
     imagenes = [pymupdf.Rect(i["bbox"]) & page.rect for i in page.get_image_info()]
     figuras = juntar([r for r in imagenes if grande(r)] +
@@ -168,6 +281,12 @@ def extraer_pagina(page, N):
                 quedan.append(l)
         if "lines" in b:
             b["lines"] = quedan
+    if N.cfg.get("ordenar_tramos"):
+        d["blocks"] = [{"type": 0, "lines": ordenar_tramos([l for b in d["blocks"] for l in b.get("lines", [])])}]
+        dentro = {k: ordenar_tramos(ls) for k, ls in dentro.items()}
+        for l in d["blocks"][0]["lines"]:  # el signo de sumatoria junta sus límites, escritos arriba y abajo
+            formula += [["raiz", s["bbox"][0] - 5, s["bbox"][1] - 8, s["bbox"][2] + 5, s["bbox"][3] + 8]
+                        for s in l["spans"] if s["text"].strip() == "∑" and s["size"] > 13]
     lineas = lineas_pagina(d, None, N)
     crudo = [(l["bbox"], "".join(s["text"] for s in l["spans"] if not (formula and "Wing" in s["font"]))) for b in d["blocks"] for l in b.get("lines", [])]
     for l in lineas:
@@ -183,7 +302,7 @@ def extraer_pagina(page, N):
         regiones.append({"tipo": tipo, "caja": [round(v, 1) for v in r], "texto": "\n".join(l["t"] for l in propias if l["t"])})
         if N.cfg.get("devolver_texto"):
             regiones[-1]["lineas"] = [l for l in propias if l["t"]]
-    pag = {"n": page.number + 1, "lineas": lineas, "regiones": regiones}
+    pag = {"n": page.number + 1, "lineas": lineas, "regiones": regiones, **({"citas": citas} if citas else {})}
     if N.cfg.get("formulas_dibujadas"):
         pag["trazos"] = [t for t in formula if not any((z + (-3, -3, 3, 3)).contains(pymupdf.Point(t[1], t[2])) for _, z in zonas)]
     return pag
@@ -227,15 +346,17 @@ def formulas(lineas, trazos=()):
     return [g for g in grupos if len(g) > 1 or lineas[g[0]]["piezas"]]
 
 
-def unir_formulas(regs):
+def unir_formulas(regs, pegadas=False):
     """Las raíces y fracciones están dibujadas y pueden parecer figuras: pasan a ecuación y se unen con el
-    resto de su fórmula (lo que se pisa en vertical)."""
+    resto de su fórmula (lo que se pisa en vertical). `pegadas`: une también las ecuaciones que están una al lado de la
+    otra o una dentro de la otra («b =» y su fracción)."""
     for r in regs:
         if r["tipo"] == "figura" and r["y1"] - r["y0"] < 90 and re.search("[⎛⎜⎝⋅]", r["texto"]):
             r["tipo"], r["dibujada"] = "ecuacion", True
     out = []
     for r in sorted(regs, key=lambda r: r["y0"]):
-        previa = next((o for o in out if o["tipo"] == r["tipo"] == "ecuacion" and (o.get("dibujada") or r.get("dibujada"))
+        previa = next((o for o in out if o["tipo"] == r["tipo"] == "ecuacion" and (o.get("dibujada") or r.get("dibujada")
+                            or pegadas and max(o["x0"], r["x0"]) - min(o["x1"], r["x1"]) < 12)
                        and min(o["y1"], r["y1"]) - max(o["y0"], r["y0"]) > 0.5 * min(o["y1"] - o["y0"], r["y1"] - r["y0"])), None)
         if previa is None:
             out.append(r)
@@ -281,7 +402,7 @@ def segmentar(N):
             regs.append({"tipo": "ecuacion", "x0": min(L[i]["x0"] for i in g), "y0": min(L[i]["y0"] for i in g),
                          "x1": max(L[i]["x1"] for i in g), "y1": max(L[i]["y1"] for i in g), "lin": g,
                          "texto": "\n".join(L[i]["t"] for i in g)})
-        regs = unir_formulas(regs)
+        regs = unir_formulas(regs, N.cfg.get("ordenar_tramos"))
         regs.sort(key=lambda r: (r["y0"], r["x0"]))
         for k, r in enumerate(regs, 1):
             r.update(id=f"p{p['n']:03d}U{k}", pag=p["n"], col="U")
@@ -398,13 +519,15 @@ def renglones(lineas):
             (previo["lleno"] and (not l["neg"] or t[:1].islower()) and (l["x0"] >= previo["x0"] - 3 or previo["item"]))
             or (previo["item"] and l["x0"] > previo["x0"] + 6 and previo["ancho"] > 0.8 and not re.search(r"=", t)))
         if sigue:
+            if l.get("cita"):
+                t = f"[[{l['cita']}]] {t}"
             previo["t"] = (previo["t"][:-1] + t) if re.search(r"[a-z]-$", previo["t"]) and t[:1].islower() else previo["t"] + " " + t
             previo["lleno"], previo["ancho"] = l["lleno"], l["ancho"]
             if cortado and not previo["item"]:
                 previo["x0"] = min(previo["x0"], l["x0"])
         else:
             out.append({"t": t, "x0": l["x0"], "item": item, "lleno": l["lleno"], "ancho": l["ancho"],
-                        "neg": l["negtodo"], "prefneg": l["prefneg"]})
+                        "neg": l["negtodo"], "prefneg": l["prefneg"], "cita": l.get("cita")})
     return out
 
 
@@ -479,6 +602,7 @@ class Armado:
             if re.match(r"^(Figura|Tabla) \S+( +(Figura|Tabla) \S+)*$", l["t"].strip()) and \
                     all(plano(x) in titulos for x in re.findall(r"(?:Figura|Tabla) \S+", l["t"])):
                 l["t"] = ""
+        de_region = self.ubicar_citas(p, cuerpo, regs, usadas)
         for a, l in zip(cuerpo, cuerpo[1:]):  # epígrafe unido al renglón del párrafo de al lado
             m = re.match(r"^((?:Figura|Tabla) \S*\d) +(?=[a-záéíóúñ])", l["t"])
             if m and plano(m.group(1)) in titulos and a["t"] and a["x0"] - l["x0"] > 60:
@@ -526,10 +650,33 @@ class Armado:
             if isinstance(g, str):
                 md = self.region_md(g)
                 if md:
+                    if g in de_region:
+                        md = f"**[{de_region[g]}]**\n\n{md}"
                     out.append((md, False))
                 continue
-            out.extend(self.bloque_md(g))
+            bloque, cita = self.bloque_md(g), g[0].get("cita")
+            if cita and bloque and bloque[0][0].startswith("#"):  # la del título va debajo
+                bloque.insert(1, (f"**[{cita}]**", False))
+            elif cita and not bloque:  # título del capítulo, que no se repite
+                bloque = [(f"**[{cita}]**", False)]
+            out.extend(bloque)
         return out, notas
+
+    def ubicar_citas(self, p, cuerpo, regs, usadas):
+        """Asigna cada cita del margen al renglón que tiene al lado (l["cita"]). Devuelve las de las regiones: {id: cita}."""
+        de_region = {}
+        for c in p.get("citas", []):
+            y = (c["y0"] + c["y1"]) / 2
+            cerca = sorted((abs((l["y0"] + l["y1"]) / 2 - y), l["x0"], k) for k, l in enumerate(cuerpo) if l["t"] and l["i"] not in usadas)
+            r = next((r for r in regs if r["y0"] - 2 <= y <= r["y1"] + 2), None)
+            if cerca and cerca[0][0] < (4 if r else 9):
+                l = cuerpo[cerca[0][2]]
+                l["cita"] = "; ".join(x for x in (l.get("cita"), c["t"]) if x)
+            elif r:
+                de_region[r["id"]] = "; ".join(x for x in (de_region.get(r["id"]), c["t"]) if x)
+            else:
+                self.avisos.append(f"pág. {p['n']}: cita al margen sin ubicar: {c['t']}")
+        return de_region
 
     def bloque_md(self, g):
         from ensamblar import limpiar
@@ -551,7 +698,13 @@ class Armado:
         if m and len(g) == 1 and g[0]["prefneg"].strip().startswith(m.group(1)):
             return [(f"{'#' * min(5, 2 + m.group(1).count('.'))} {m.group(1)}. {compacto(m.group(2))}", False)]
         rs = renglones(g)
-        lineas = [x for r in rs for x in renglon_md(r)]
+        lineas = []
+        for r in rs:
+            md = renglon_md(r)
+            if r["cita"]:
+                md[0] = re.sub(r"^(- )?", lambda m: f"{m.group()}**[{r['cita']}]** ", md[0], count=1)
+            lineas += md
+        lineas = [re.sub(r"\[\[(.+?)\]\]", r"**[\1]**", x) for x in lineas]
         texto = ""
         for x in lineas:
             es_item = x.startswith("- ")
@@ -570,8 +723,11 @@ class Armado:
             bs, ns = self.pagina_md(p)
             notas += ns
             for k, (t, abierto) in enumerate(bs):
+                # transcripción de un renglón con fórmula: "<<" y ">>" la unen con el párrafo anterior y el siguiente
+                if bloques and (t.startswith("<<") or bloques[-1][0].endswith(">>")):
+                    bloques[-1] = (bloques[-1][0].removesuffix(">>").rstrip() + " " + t.removeprefix("<<").lstrip(), abierto)
                 # párrafo que sigue de la página anterior
-                if k == 0 and bloques and bloques[-1][1] and re.match(r"[a-záéíóúñ(]", t) \
+                elif k == 0 and bloques and bloques[-1][1] and re.match(r"[a-záéíóúñ(]", t) \
                         and not RE_CUENTA.match(t):
                     bloques[-1] = (bloques[-1][0] + " " + t, abierto)
                 else:
@@ -582,7 +738,7 @@ class Armado:
         d = c.get("pagina_impresa", self.N.cfg["pagina_impresa"])
         cab = [f"# {c['num']}. {c['titulo']}" if c.get("numerado", True) else f"# {c['titulo']}", self.N.cfg["aviso"],
                f"*{self.N.cita} ({self.N.edicion}), " + (
-                   f"páginas {c['desde'] + d}–{hasta - 1 + d}.*" if hasta - 1 > c["desde"] else f"página {c['desde'] + d}.*")]
+                   f"páginas {c['paginas']}.*" if "paginas" in c else f"páginas {c['desde'] + d}–{hasta - 1 + d}.*" if hasta - 1 > c["desde"] else f"página {c['desde'] + d}.*")]
         pie = [f"[^{n}]: {compacto(limpiar(t))}" for n, t in notas]
         texto = "\n\n".join(cab + [t for t, _ in bloques] + pie) + "\n"
         for patron, nuevo in self.N.cfg.get("reemplazos", []):  # restos sistemáticos de la extracción
@@ -603,11 +759,14 @@ def rangos(N):
 
 
 def indice(N):
-    """INDICE.md: secciones de cada capítulo y enunciado de cada ejemplo."""
+    """INDICE.md: secciones de cada capítulo y enunciado de cada ejemplo.
+    `indice: {nivel: 4}` en norma.yaml agrega las secciones «####» y no antepone el número a los capítulos sin numerar."""
+    detallado = N.cfg.get("indice", {}).get("nivel", 3) >= 4
     out = [f"# Índice — {N.cita}", N.cfg["aviso"].strip()]
     for c, _ in listos(N):
         texto = (N.salida / c["archivo"]).read_text(encoding="utf-8")
-        out.append(f"## [{c['num']}. {c['titulo']}]({c['archivo']})")
+        num = "" if detallado and not c.get("numerado", True) else f"{c['num']}. "
+        out.append(f"## [{num}{c['titulo']}]({c['archivo']})")
         filas = []
         # ábacos: cada uno con sus datos y el enlace directo a la imagen
         for m in re.finditer(r"^## (Parte .+)$|^#### (Diagrama \S+)\n\n(.+)\n\n!\[\]\((\S+)\)", texto, re.M):
@@ -620,7 +779,10 @@ def indice(N):
                 filas.append(f"- **{titulo}:** {enunciado}".rstrip())
             elif nivel == "###":
                 filas.append(f"- {titulo}")
-        out.append("\n".join(filas))
+            elif detallado:
+                filas.append(f"{'  ' * bool(re.search(r'^### ', texto, re.M))}- {titulo}")
+        if filas or not detallado:
+            out.append("\n".join(filas))
     faltan = [c for c in N.cfg["capitulos"] if not c.get("listo")]
     if faltan:
         out.append("Sin digitalizar todavía: " + "; ".join(c["titulo"].lower() for c in faltan) + ".")

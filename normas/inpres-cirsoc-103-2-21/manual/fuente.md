@@ -23,6 +23,11 @@
 - En el artículo 3.9.1.3 se repiten los números [3-42], [3-46] y [3-28]; el último corresponde a la [3-48].
 - El Comentario C 3.9.1.1 cita [3-47] y [3-48], pero esas expresiones son [3-40] y [3-41].
 
+## Complemento: ejemplo de aplicación
+
+- `ejemplo-tabiques-2005/`: *Ejemplo de Diseño Sísmico de un Edificio Estructurado con Tabiques en Voladizo de Hormigón Armado* (INPRES e INTI-CIRSOC, mayo 2008), completo. Aplica la Parte II edición 2005 y la Parte I edición 1991, por lo que los artículos, las fórmulas y los coeficientes pueden diferir de los vigentes: <https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/tapa103.pdf>
+- El INTI publica además un ejemplo de 2005 con pórticos de hormigón armado, que todavía no está incluido.
+
 ## No incluido en esta versión
 
 Portada, créditos, reconocimientos e índice (págs. 1–20) y la lista de referencias, que se resume arriba (págs. 221–224).

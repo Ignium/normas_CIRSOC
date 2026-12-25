@@ -1,0 +1,20 @@
+# Hallazgos de verificar.py revisados contra el PDF
+- {control: texto, clave: "p29:t0ex0457seg125t0ex057seg", motivo: "el original repite T_{0ex} para la dirección Y; señalado con [sic]", original: true}
+- {control: texto, clave: "p32:voxcyw02671770kn18660kn", motivo: "el original repite V_{ox} para la dirección Y; señalado con [sic]", original: true}
+- {control: texto, clave: "p33:fuerzassismicasdiagramadeesfuerzosdecort", motivo: "dos epígrafes en un renglón; se aclara a qué figura corresponde cada uno"}
+- {control: texto, clave: "p46:estadoiicargassuperpuertassdconestadenom", motivo: "«superpuertas» en el original; señalado con [sic]", original: true}
+- {control: texto, clave: "p56:ccortepordeslizamientodcortepordeslizami", motivo: "rótulos de la figura 22, transcriptos en su descripción"}
+- {control: texto, clave: "p56:tracciondiagonalenunarotulaplasticaenlab", motivo: "rótulos de la figura 22, transcriptos en su descripción"}
+- {control: texto, clave: "p83:combinaciondeestadosdecargasno10comb8ver", motivo: "el original dice «Nº 10 (Comb 8»; señalado con [sic]", original: true}
+- {control: texto, clave: "p97:ρl00017bilw00017x20700cm2238cm2", motivo: "falta la flecha entre la expresión y la cuenta; se separaron con punto y coma"}
+- {control: texto, clave: "p102:atotal80φ2027004mm2", motivo: "el original dice 80 φ20; la sección 27004 mm^2 es de 86 φ20; señalado con [sic]", original: true}
+- {control: texto, clave: "p105:pormediodelmetodorigurosotelasfajasantes", motivo: "«rigurosote» en el original; señalado con [sic]", original: true}
+- {control: texto, clave: "p106:sereduciralaarmaduraa44φ1246φ1613372mm2", motivo: "el original dice 46 φ16; la figura 27.a y la página siguiente, 42 φ16; señalado con [sic]", original: true}
+- {control: texto, clave: "p107:armaduratotal88φ20separacion188mma27630m", motivo: "el subíndice de A_{s total} salía al final del renglón; está en su lugar"}
+- {control: texto, clave: "p107:armaduratotal44φ1242φ16separacion188mma1", motivo: "el subíndice de A_{s total} salía al final del renglón; está en su lugar"}
+- {control: texto, clave: "p107:armaduratotal44φ1242φ10separacion188mma8", motivo: "el subíndice de A_{s total} salía al final del renglón; está en su lugar"}
+- {control: texto, clave: "p127:armaduratransversalparacontrolarelpandeo", motivo: "referencia de la figura 28, transcripta en su descripción"}
+- {control: texto, clave: "p138:armaduratransversalparacontrolarelpandeo", motivo: "referencia de la figura 29, transcripta en su descripción"}
+- {control: numeros, clave: "p039U2", motivo: "el 1 es de los subíndices k−1 del encabezado, repetidos en la extracción"}
+- {control: numeros, clave: "p040U1", motivo: "el 1 es de los subíndices k−1 del encabezado, repetidos en la extracción"}
+- {control: texto, clave: "p105:nivelρl00017bilw00017x20800cm2272cm2", motivo: "falta la flecha entre la expresión y la cuenta; se separaron con punto y coma"}
