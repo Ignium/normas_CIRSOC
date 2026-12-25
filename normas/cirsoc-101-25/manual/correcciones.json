@@ -1,0 +1,248 @@
+[
+ {
+  "archivo": "cap-01",
+  "contiene": "F_x fuerza lateral de diseño mínima",
+  "buscar": "artículo 1.4.2.",
+  "reemplazar": "artículo 1.4.2 [sic]. *Nota de transcripción:* la fuerza F_x se define en el artículo 1.4.3; el 1.4.2 trata las conexiones de vías de carga."
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "AISC 360- Specifications for Structural",
+  "buscar": "Structures AISC 341-",
+  "reemplazar": "Structures\n>\n> AISC 341-"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "Standardard 8-02",
+  "buscar": "Standardard",
+  "reemplazar": "Standardard [sic]"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "procedimientos especificados en el artículo 2.5",
+  "buscar": "artículo 2.5, según lo establecido en el artículo 1.4.5.",
+  "reemplazar": "artículo 2.5 [sic], según lo establecido en el artículo 1.4.5 [sic]. *Nota de transcripción:* esta edición no tiene artículo 2.5; los eventos extraordinarios se tratan en los artículos 1.4.6 y 2.4."
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "La intención del artículo 1.5.2 es",
+  "buscar": "artículo 1.5.2",
+  "reemplazar": "artículo 1.5.2 [sic; el Plan de Gestión de Riesgos se trata en el 1.5.3]"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "1. Buen diseño del plan ",
+  "buscar": "1. Buen diseño del plan ",
+  "reemplazar": "1. **Buen diseño del plan.** "
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "2. Proporcionar un sistema integrado de vínculos entre los principales elementos del sistema estructural ",
+  "buscar": "2. Proporcionar un sistema integrado de vínculos entre los principales elementos del sistema estructural ",
+  "reemplazar": "2. **Proporcionar un sistema integrado de vínculos entre los principales elementos del sistema estructural.** "
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "3. Proporcionar paredes de retorno ",
+  "buscar": "3. Proporcionar paredes de retorno ",
+  "reemplazar": "3. **Proporcionar paredes de retorno.** "
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "4. Cambiar las direcciones de la luz de la losa de piso ",
+  "buscar": "4. Cambiar las direcciones de la luz de la losa de piso ",
+  "reemplazar": "4. **Cambiar las direcciones de la luz de la losa de piso.** "
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "5. Divisiones interiores que soportan carga ",
+  "buscar": "5. Divisiones interiores que soportan carga ",
+  "reemplazar": "5. **Divisiones interiores que soportan carga.** "
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "6. Acción de catenaria de la losa del piso ",
+  "buscar": "6. Acción de catenaria de la losa del piso ",
+  "reemplazar": "6. **Acción de catenaria de la losa del piso.** "
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "7. Acción de viga de los muros ",
+  "buscar": "7. Acción de viga de los muros ",
+  "reemplazar": "7. **Acción de viga de los muros.** "
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "8. Sistemas estructurales redundantes ",
+  "buscar": "8. Sistemas estructurales redundantes ",
+  "reemplazar": "8. **Sistemas estructurales redundantes.** "
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "9. Detallado dúctil ",
+  "buscar": "9. Detallado dúctil ",
+  "reemplazar": "9. **Detallado dúctil.** "
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "10. Refuerzo adicional ",
+  "buscar": "10. Refuerzo adicional ",
+  "reemplazar": "10. **Refuerzo adicional.** "
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "11. Construcción compartimentada ",
+  "buscar": "11. Construcción compartimentada ",
+  "reemplazar": "11. **Construcción compartimentada.** "
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "los factores de carga para W_i se establecieron en 1,0 en el artículo 2.3.4",
+  "buscar": "artículo 2.3.4",
+  "reemplazar": "artículo 2.3.4 [sic; esas combinaciones están en el 2.3.3]"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "aplicaciones de ingeniería basadas en desempeño (PBE), de acuerdo con el artículo 1.3.1.3",
+  "buscar": "artículo 1.3.1.3",
+  "reemplazar": "artículo 1.3.1.3 [sic; no existe: los procedimientos basados en el desempeño son el 1.3.1.2]"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "**4.3.2.** Requerimientos para elementos divisorios",
+  "exacta": true,
+  "linea": "### 4.3.2. Requerimientos para elementos divisorios"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "**4.3.3.** Estados de carga parciales",
+  "exacta": true,
+  "linea": "### 4.3.3. Estados de carga parciales"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "el desvío standard, σ_x",
+  "buscar": "σ_x",
+  "reemplazar": "σ_x [sic; σ_s en la Tabla]"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "La carga concentrada de 14 kN/m^2 está destinada",
+  "buscar": "14 kN/m^2",
+  "reemplazar": "14 kN/m^2 [sic; 14 kN en la nota g) de la Tabla 4.1]"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "normativa/raa c/proyectos",
+  "buscar": "raa c",
+  "reemplazar": "raac"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "sistemas de barandas de protección o defensa, se deberán diseñar para resistir una sola carga concentrada de 1 kN/m",
+  "buscar": "carga concentrada de 1 kN/m,",
+  "reemplazar": "carga concentrada de 1 kN/m [sic; por la unidad y por el párrafo siguiente, es una carga repartida],"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "0,7 m por encima de la superficie del piso o rampa",
+  "buscar": "0,7 m por encima",
+  "reemplazar": "Para el diseño del sistema, se deberá suponer que la carga va a actuar a una altura de entre 0,5 m a 0,7 m por encima"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "Para el diseño del sistema, se deberá suponer que la carga va a actuar a una altura de entre 0,5 m a",
+  "exacta": true,
+  "linea": null
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "37 m^2 se podrán diseñar",
+  "buscar": "37 m^2 se podrán",
+  "reemplazar": "Considerando las limitaciones establecidas en los artículos 4.7.3 a 4.7.6, aquellos elementos en los cuales el valor de K_{LL} A_t sea mayor o igual que 37 m^2 se podrán"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "Considerando las limitaciones establecidas en los artículos 4.7.3 a 4.7.6, aquellos elementos en los cuales el valor de K_{LL} A_t sea mayor o igual que",
+  "exacta": true,
+  "linea": null
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "L_r según Reg. CIRSOC 101-2025 = 0,324 kN/m^2 L_r según",
+  "buscar": "kN/m^2 L_r según",
+  "reemplazar": "kN/m^2; L_r según"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "> CASO 2 ",
+  "buscar": "kN/m^2 L_r CIRSOC",
+  "reemplazar": "kN/m^2; L_r CIRSOC"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "> CASO 3 ",
+  "buscar": "kN/m^2 L_r CIRSOC",
+  "reemplazar": "kN/m^2; L_r CIRSOC"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "> CASO 4 ",
+  "buscar": "kN/m^2 L_r CIRSOC",
+  "reemplazar": "kN/m^2; L_r CIRSOC"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "> CASO 5 ",
+  "buscar": "kN/m^2 L_r CIRSOC",
+  "reemplazar": "kN/m^2; L_r CIRSOC"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "> CASO 6 ",
+  "buscar": "kN/m^2 L_r CIRSOC",
+  "reemplazar": "kN/m^2; L_r CIRSOC"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "L_r Carga última uniforme",
+  "buscar": "L_r Carga",
+  "reemplazar": "L_r. Carga"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "q_s = D + L_r Carga de servicio",
+  "buscar": "L_r Carga",
+  "reemplazar": "L_r. Carga"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "estado límite una fibra extrema llega",
+  "buscar": "estado límite una",
+  "reemplazar": "estado límite: una"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "C×0,600×1,5 / F_y =",
+  "buscar": "S_{nec.}_/_{82}",
+  "reemplazar": "S_{nec./82}"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "(0,900 × C / F_y) = = 0,976",
+  "buscar": "= = 0,976",
+  "reemplazar": "= 0,976"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "operados desde cabina o por control remoto 25",
+  "buscar": "remoto 25",
+  "reemplazar": "remoto: 25"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "operados por comando eléctrico manual 10",
+  "buscar": "manual 10",
+  "reemplazar": "manual: 10\n\n*Nota de transcripción: en el original los valores 25 y 10 no llevan el signo %; según el párrafo anterior son porcentajes.*"
+ }
+]

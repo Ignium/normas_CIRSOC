@@ -1,0 +1,5 @@
+# Hallazgos de verificar.py revisados contra el PDF y aceptados
+- {control: numeros, clave: p096R12, motivo: 'Los números que faltan son los subíndices de R_1 o R_2, que el PDF repite en cada renglón; en la transcripción los tres tramos van en una sola expresión. Comparado con la imagen.'}
+- {control: numeros, clave: p096R13, motivo: 'Los números que faltan son los subíndices de R_1 o R_2, que el PDF repite en cada renglón; en la transcripción los tres tramos van en una sola expresión. Comparado con la imagen.'}
+- {control: numeros, clave: p099R12, motivo: 'Los números que faltan son los subíndices de R_1 o R_2, que el PDF repite en cada renglón; en la transcripción los tres tramos van en una sola expresión. Comparado con la imagen.'}
+- {control: numeros, clave: p100R11, motivo: 'Los números que faltan son los subíndices de R_1 o R_2, que el PDF repite en cada renglón; en la transcripción los tres tramos van en una sola expresión. Comparado con la imagen.'}

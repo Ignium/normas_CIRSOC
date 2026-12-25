@@ -1,0 +1,80 @@
+# Datos y reglas propias del CIRSOC 101-25. El código común está en pipeline/.
+id: cirsoc-101-25
+cita: CIRSOC 101-25
+edicion: julio 2025
+
+# Páginas del PDF, desde 1, ambas inclusive.
+# tipo: cuerpo (dos columnas, Reglamento y Comentario) | anexo (una columna) | omitir
+secciones:
+  - {nombre: preliminares, tipo: omitir, desde: 1, hasta: 12}
+  - {nombre: indice, tipo: omitir, desde: 13, hasta: 16}
+  - {nombre: cuerpo, tipo: cuerpo, desde: 17, hasta: 116}
+  - {nombre: bibliografia, tipo: omitir, desde: 117, hasta: 121}
+  - {nombre: contratapa, tipo: omitir, desde: 122, hasta: 122}
+
+# Expresiones regulares de la numeración
+numeracion:
+  articulo: '^(\d+(?:\.\d+)+(?:\.\([a-z]\))?)\.?(?=\s|$)'               # también 4.8.1.(a)
+  articulo_comentario: '^C\s?(\d+(?:\.\d+)+(?:\.\([a-z]\))?)\.?(?=\s|$)'
+  ecuacion: '(?:C\s?)?\d+(?:\.\d+)+|4\.8\.[ab]'                         # entre paréntesis
+  cita_ecuacion: '(ecuaci[oó]n|expresi[oó]n|expresiones|art[ií]culo|figuras?|tablas?|Ec\.)\s*$'  # antes del número: es una cita
+  titulo_figura: '(?:C\s?)?\d+(?:\.\d+)+'
+  nombre_figura: '(?:C\s?)?\d+(?:\.\d+)+'
+  citas:                                                                # cómo se cita cada cosa, para verificar.py
+    articulo: '(?:C\s?)?\d+(?:\.\d+)+(?:\.\([a-z]\))?'
+    ecuacion: '(?:C\s?)?\d+(?:\.\d+)+(?:\.[ab]\b)?'
+
+# Páginas ocupadas enteras por las Tablas 3.1 y 3.2: van al final del Capítulo 3
+laminas:
+  - {desde: 67, hasta: 75, tipo: tabla}
+
+maqueta:
+  margen_sup: 46.0             # encabezado REGLAMENTO / COMENTARIO
+  margen_inf: 780.0            # pie de página
+  comentario_a_limite: 127.3   # del centro del rótulo COMENTARIO a la división de columnas
+  tablas_sin_titulo_desde: 999
+  ancho_columna: 239           # columnas justificadas: separa ítems sin renglón en blanco
+
+# Correcciones del texto extraído: [expresión regular, reemplazo]
+reemplazos:
+  - ['INPRES- CIRSOC', 'INPRES-CIRSOC']
+  - ['tiempotemperatura', 'tiempo-temperatura']
+
+notacion:
+  capitulo: 2
+  desde: '## 2.2. Simbología'
+  hasta: '> **Comentario C 2.2.**'
+  titulo: Notación — CIRSOC 101-25 (artículo 2.2)
+  encabezado: >-
+    *Símbolos de las cargas tal como los define el artículo 2.2. Los subíndices se escriben con `_` (p. ej. `L_r`).
+    Los demás símbolos se definen donde se usan: integridad estructural (N, F_x, W_x) en el artículo 1.2.2, reducción
+    de la sobrecarga (L_o, K_{LL}, A_t) en el 4.7.2, sobrecargas de cubierta (R_1, R_2, F, p) en el 4.8.1 y lluvia
+    (d_s, d_h, R) en el 5.1. Atención: R es la carga de lluvia, pero R_1 y R_2 son factores de reducción.
+    Fuente: capitulos/cap-02-combinaciones-de-carga.md.*
+definiciones:
+  capitulo: 1
+  desde: '### 1.2.1. Definiciones'
+  hasta: '### 1.2.2. Simbología'
+  titulo: Definiciones — CIRSOC 101-25 (artículo 1.2.1)
+  encabezado: >-
+    *Términos definidos en el artículo 1.2.1. El artículo 4.1 define además los propios de las sobrecargas (helipuerto,
+    escalera fija, pasamanos, sistemas de defensa, barreras para vehículos). Fuente:
+    capitulos/cap-01-requisitos-generales.md.*
+
+indice:
+  encabezado:
+    - >-
+      Reglamento Argentino de Cargas Permanentes y Sobrecargas Mínimas de Diseño para Edificios y otras Estructuras,
+      edición julio 2025. Cada capítulo está en `capitulos/`. Buscar primero aquí el capítulo y el artículo; luego abrir
+      solo el archivo necesario.
+    - >-
+      Archivos de apoyo: `notacion.md` (símbolos de cargas, art. 2.2), `definiciones.md` (términos, art. 1.2.1),
+      `fuente.md` (datos de la edición).
+
+# Contenido de cada capítulo, para INDICE.md
+resumenes:
+  1: 'Campo de validez, definiciones, requisitos de resistencia, rigidez y servicio, integridad estructural (carga teórica N, F_x = 0,01 W_x), categorías de riesgo I a IV (Tabla 1.5.1) y factores de importancia de nieve, hielo, viento y sismo (Tabla 1.5.2), sustancias tóxicas, pruebas de carga.'
+  2: 'Combinaciones de carga mayoradas para diseño por resistencia (2.3.2), con hielo atmosférico, con coacción y para cargas no especificadas; combinaciones para eventos extraordinarios (2.4).'
+  3: 'Cargas permanentes: definición y criterios; pesos de los elementos constructivos (Tabla 3.1) y pesos unitarios de materiales de construcción y almacenables (Tabla 3.2).'
+  4: 'Sobrecargas mínimas uniformes y concentradas por destino (Tabla 4.1), tabiques divisorios, barandas, barreras para vehículos, escaleras, impacto, reducción por área tributaria (4.7), cubiertas inaccesibles pesadas y livianas (4.8), puentes grúa, cocheras, balcones, fábricas y depósitos, autoelevadores.'
+  5: 'Cargas debidas a la lluvia: carga de diseño R = 0,0098 (d_s + d_h), drenaje primario y secundario, acumulación de agua (encharcamiento); ejemplos en el Comentario.'
