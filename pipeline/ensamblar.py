@@ -276,9 +276,9 @@ class Ensamblador:
         for cap in caps:
             es_cap = not self.N.es_apendice(cap["num"])
             num = f"{cap['num']:02d}" if es_cap and isinstance(cap["num"], int) else cap["num"]
-            nombre = f"cap-{num}" if es_cap else f"apendice-{num}"
+            nombre = f"cap-{num}" if es_cap else f"{slug(self.N.nombre_apendice)}-{num}"
             nombre = f"{nombre}-{slug(titulo_bonito(cap['titulo']))}".rstrip("-") + ".md"
-            rotulo = f"{'Capítulo' if es_cap else 'Apéndice'} {cap['num']}. {titulo_bonito(cap['titulo'])}".strip()
+            rotulo = f"{'Capítulo' if es_cap else self.N.nombre_apendice} {cap['num']}. {titulo_bonito(cap['titulo'])}".strip()
             pags = [n["pag"] for n in cap["nodos"] if n.get("pag")] + [self.regs[r]["pag"] for r in cap["laminas"]]
             partes = [f"# {rotulo}",
                       f"*Reglamento {self.N.cita} ({self.N.edicion}). Texto del Reglamento (vinculante) seguido, "
@@ -287,12 +287,12 @@ class Ensamblador:
             partes.extend(self.bloques_md(cap["intro"]))
             general = [b for c in cap["comentarios"]["cap"] for b in self.bloques_md(c["bloques"], prefijo="> ")]
             if general:
-                partes.append("\n>\n".join([f"> **Comentario general {'del Capítulo' if es_cap else 'del Apéndice'} "
+                partes.append("\n>\n".join([f"> **Comentario general del {'Capítulo' if es_cap else self.N.nombre_apendice} "
                                             f"{cap['num']}.**"] + general))
             for n in cap["nodos"]:
                 partes.append(self.nodo_md(n, cap["comentarios"].get(n["num"] or f"parte@{n['pag']}", [])))
             if cap["laminas"]:
-                partes.append(f"## Figuras y tablas del final del {'capítulo' if es_cap else 'apéndice'}")
+                partes.append(f"## Figuras y tablas del final del {'capítulo' if es_cap else self.N.nombre_apendice.lower()}")
                 partes += [self.region_md(r, "> " if self.regs[r]["col"] == "C" else "") for r in cap["laminas"]]
             (SALIDA / "capitulos" / nombre).write_text("\n\n".join(p for p in partes if p) + "\n", encoding="utf-8")
             indice.append({"num": cap["num"], "titulo": titulo_bonito(cap["titulo"]), "archivo": nombre,

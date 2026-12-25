@@ -1,0 +1,135 @@
+# Datos y reglas propias del INPRES-CIRSOC 103 Parte I-2018. El código común está en pipeline/.
+id: inpres-cirsoc-103-1-18
+cita: INPRES-CIRSOC 103 Parte I-2018
+edicion: julio 2018
+
+# El Reglamento y los Comentarios son dos PDF de una columna. Se unen en este orden en trabajo/unido.pdf y las
+# páginas se cuentan sobre el conjunto: la página n de Comentarios es la n + 106.
+pdfs: [original.pdf, comentarios.pdf]
+comentario_desde: 107
+
+# Páginas del PDF unido, desde 1, ambas inclusive.
+# tipo: cuerpo (columna R, Reglamento; columna C, Comentario) | anexo (sin Comentario) | omitir
+secciones:
+  - {nombre: preliminares, tipo: omitir, desde: 1, hasta: 18}
+  - {nombre: cuerpo, tipo: cuerpo, columna: R, desde: 19, hasta: 39}
+  - nombre: anexoA
+    tipo: anexo
+    desde: 40
+    hasta: 44
+    articulo: '^(?!)'
+    prefijo_capitulo: ''
+    archivo: anexo-a-zonificacion-por-departamento.md
+    titulo: Anexo A (Capítulo 2). Zonificación sísmica por departamento
+    encabezado: '*Parte del Reglamento INPRES-CIRSOC 103 Parte I-2018 (julio 2018), artículo 2.2. Texto vinculante. Páginas del PDF original: 40–44.*'
+    indice:
+      nombre: Anexo A
+      titulo: Zonificación sísmica por departamento (art. 2.2)
+      resumen: Zona sísmica (0 a 4) de cada departamento o partido, por provincia. Usarlo para ubicar una obra; el mapa es la Figura 2.1.
+  - {nombre: anexoB, tipo: cuerpo, columna: R, desde: 45, hasta: 46}
+  - {nombre: cuerpo2, tipo: cuerpo, columna: R, desde: 47, hasta: 104}
+  - {nombre: referencias, tipo: omitir, desde: 105, hasta: 106}
+  - {nombre: preliminares-comentarios, tipo: omitir, desde: 107, hasta: 122}
+  - {nombre: comentarios, tipo: cuerpo, columna: C, desde: 123, hasta: 173}
+  - nombre: anexo9
+    tipo: anexo
+    desde: 174
+    hasta: 177
+    articulo: '^(A\s9\.\d+)\.(?=\s)'
+    prefijo_capitulo: ''
+    archivo: comentarios-anexo-cap-09-fundaciones.md
+    titulo: Anexo a los Comentarios del Capítulo 9. Fundaciones
+    encabezado: '*Parte de los Comentarios al INPRES-CIRSOC 103 Parte I-2018 (julio 2018): texto orientativo, NO vinculante. Páginas del PDF de Comentarios: 68–71.*'
+    indice:
+      nombre: Anexo Com. 9
+      titulo: Fundaciones (anexo a los Comentarios del Capítulo 9, no vinculante)
+      resumen: Capacidad de carga de fundaciones superficiales (Terzaghi y Meyerhof), métodos citados para las profundas (Bishop, Broms), mínimos constructivos para pilotes y tipos de arriostramiento.
+  - {nombre: comentarios2, tipo: cuerpo, columna: C, desde: 178, hasta: 190}
+  - {nombre: referencias-comentarios, tipo: omitir, desde: 191, hasta: 192}
+
+# Expresiones regulares de la numeración
+numeracion:
+  siglas: [P-Delta]
+  articulos_con_titulo: true
+  nombre_apendice: Anexo         # el Anexo B del Capítulo 2 se numera B.n y tiene Comentarios
+  ecuacion_corchetes: true       # [3.10] y no (3.10)
+  capitulo: '^(?:CAP[ÍI]TULO|ANEXO)\s+(\d+|B)\b[\s.:–-]*(?:Art\.\s[\d.]+\s+)?(.*)$'
+  capitulo_comentario: '^COMENTARIOS\s+AL\s+(?:CAP[ÍI]TULO|ANEXO)\s+(\d+|B)\b[\s.:–-]*(?:Art\.\s[\d.]+\s+)?(.*)$'
+  articulo: '^((?:\d+|B|A\s9)\.\d+(?:\.\d+)*)\.?(?=\s|$)'
+  articulo_comentario: '^C\s?((?:\d+|B)\.\d+(?:\.\d+)*)\.?(?=\s|$)'
+  ecuacion: '(?:C\s?)?(?:\d+|B)\.\d+'
+  cita_ecuacion: '(ecuaci[oó]n|ecuaciones|expresi[oó]n|expresiones|por|\by|\ba|,)\s*$'
+  titulo_figura: '(?:C\s?)?\d+\.\d+'
+  tras_titulo_figura: '\s*\.?\s*(?:\(continuación\)\s*)?(?:[A-ZÁÉÍÓÚÑ(]|$)'
+  nombre_figura: '(?:C\s?)?\d+\.\d+'
+  palabra_articulo: 'secci[oó]n(?:es)?|art[ií]culos?|arts?\.'
+  citas:
+    articulo: '(?:\d+|B)\.\d+(?:\.\d+)*'
+    figura: '(?:C\s?)?\d+\.\d+'
+    ecuacion: '(?:C\s?)?(?:\d+|B)\.\d+'
+    capitulo: '\d+'
+
+# Páginas que son solo una lista o una figura: se transcriben enteras.
+laminas:
+  - {desde: 40, hasta: 44, tipo: tabla}
+
+maqueta:
+  margen_sup: 60.0
+  margen_inf: 773.0
+  tablas_sin_titulo_desde: 999
+
+# Restos sistemáticos de la extracción.
+reemplazos:
+  - ['(?<=\w) (?=, [A-Z]_)', '']                  # C_a , C_v -> C_a, C_v
+  - ['(piso θ)( provocada por la excitación sísmica se define como:) sk$', '\1_{sk}\2']
+  - ['pseudoaceleraciones', 'pseudo-aceleraciones']  # cortado justo en el guion
+
+indice:
+  encabezado:
+    - >-
+      *Los capítulos incluyen los Comentarios intercalados en bloques citados (`> **Comentario C …**`). El texto del
+      Reglamento es vinculante; el Comentario es orientativo.*
+    - >-
+      *Fórmulas y tablas: buscar por número, p. ej. `\tag{3.1}` o «Tabla 5.1». Las expresiones se citan entre corchetes,
+      «[3.1]». Símbolos en `notacion.md`; términos en `definiciones.md`.*
+# Cada capítulo empieza con su propia simbología.
+notacion:
+  secciones:
+    - {nombre: 'Capítulo 2. Acción sísmica: zonificación y métodos de evaluación', capitulo: 2, desde: '## 2.0. Simbología', hasta: '## 2.1. Introducción'}
+    - {nombre: 'Capítulo 3. Espectros, acciones y combinaciones de diseño', capitulo: 3, desde: '## 3.0. Simbología', hasta: '## 3.1. Introducción'}
+    - {nombre: 'Capítulo 4. Verificación simplificada de la seguridad sísmica', capitulo: 4, desde: '## 4.0. Simbología', hasta: '## 4.1. Límites de aplicación'}
+    - {nombre: 'Capítulo 5. Factores de comportamiento de la construcción', capitulo: 5, desde: '## 5.0. Simbología', hasta: '## 5.1. Factor de reducción'}
+    - {nombre: 'Capítulo 6. Método estático', capitulo: 6, desde: '## 6.0. Simbología', hasta: '## 6.1. Acciones sísmicas'}
+    - {nombre: 'Capítulo 7. Métodos dinámicos', capitulo: 7, desde: '## 7.0. Simbología', hasta: '## 7.1. Generalidades'}
+    - {nombre: 'Capítulo 8. Análisis estructural', capitulo: 8, desde: '## 8.0. Simbología', hasta: '## 8.1. Métodos de análisis estructural'}
+    - {nombre: 'Capítulo 9. Particularidades de diseño y construcción', capitulo: 9, desde: '## 9.0. Simbología', hasta: '## 9.1. Diafragmas'}
+    - {nombre: 'Capítulo 10. Partes de la construcción y componentes no estructurales', capitulo: 10, desde: '## 10.0. Simbología', hasta: '## 10.1. Alcance'}
+    - {nombre: 'Capítulo 11. Construcciones existentes', capitulo: 11, desde: '## 11.0. Simbología', hasta: '## 11.1. Alcances'}
+    - {nombre: 'Anexo B. Evaluación del riesgo de licuación de suelos', archivo: anexo-B-evaluacion-del-riesgo-de-licuacion-de-suelos.md, desde: '## B.0. Simbología', hasta: '## B.1. '}
+    - {nombre: 'Anexo a los Comentarios del Capítulo 9 (no vinculante)', archivo: comentarios-anexo-cap-09-fundaciones.md, desde: '## A 9.0. Simbología', hasta: '## A 9.1. '}
+  titulo: Notación — INPRES-CIRSOC 103 Parte I-2018 (Simbología de cada capítulo)
+  encabezado: >-
+    *Símbolos tal como los define la Simbología con que empieza cada capítulo. Un mismo símbolo puede tener distinto
+    significado según el capítulo: usar la lista del capítulo que se está aplicando. Los subíndices se escriben con `_`
+    (p. ej. `T_a`, `Δ_{sk}`).*
+definiciones:
+  capitulo: 1
+  desde: "## 1.5. Glosario\n\nA los fines de la aplicación de este Reglamento se define:"
+  termino_aparte: true
+  titulo: Definiciones — INPRES-CIRSOC 103 Parte I-2018 (artículo 1.5)
+  encabezado: '*Términos definidos en el artículo 1.5, Glosario. Fuente: capitulos/cap-01-objetivos-alcances-y-aspectos-administrativos.md.*'
+
+# Contenido de cada capítulo, para INDICE.md
+resumenes:
+  1: 'Objetivos y alcances, responsabilidades del profesional, del propietario y de la autoridad, documentación técnica exigida, instrumental sísmico, glosario.'
+  2: 'Zonas sísmicas 0 a 4 y mapa (Figura 2.1), clasificación del sitio S_A a S_F (Tabla 2.2), grupos por destino A_o, A, B y C con su factor de riesgo γ_r, qué se exige en zona 0, regularidad en planta y en altura (Tablas 2.3 y 2.4), cuándo se puede usar cada método de análisis (2.7 y Tabla 2.5).'
+  3: 'Espectro de diseño horizontal (S_a, T_1, T_2, T_3) y acción vertical E_v, coeficientes C_a y C_v por zona y tipo espectral (Tabla 3.1), N_a y N_v, amortiguamiento, nivel de referencia, carga gravitatoria W_i con las fracciones de sobrecarga y nieve f_1 y f_2 (Tabla 3.3), combinaciones de carga con sismo (3.7).'
+  4: 'Verificación simplificada de construcciones de hasta 2 pisos y 7 m formadas por muros, grupos B y C: condiciones, coeficiente sísmico C_n (Tabla 4.1) y esfuerzo de corte en la base.'
+  5: 'Factor de reducción R, factor de amplificación de deformaciones C_d y factor de sobrerresistencia Ω_0 de cada tipo estructural de hormigón armado, mampostería, acero y madera (Tabla 5.1); combinación de sistemas; diseño elástico.'
+  6: 'Método estático: esfuerzo de corte en la base V_o, coeficiente sísmico C, período T y período aproximado T_a (Tablas 6.1 y 6.2), distribución en altura F_k, torsión accidental (Tabla 6.3), acciones verticales en voladizos y vigas, distorsión de piso θ_{sk} y sus límites (Tabla 6.4), masas con rotación.'
+  7: 'Métodos dinámicos: modelo de análisis, procedimiento modal espectral (modos a considerar, superposición, solicitaciones mínimas), respuesta lineal en el tiempo con acelerogramas, torsión y deformaciones.'
+  8: 'Análisis estructural: diafragmas rígidos y flexibles, deformabilidad del suelo, irregularidades extremas, discontinuidades, piso débil, rellenos en pórticos, efecto P-Delta (coeficiente de estabilidad CE), separaciones y juntas sísmicas.'
+  9: 'Diafragmas, conexiones y colectores; fundaciones: factor ø del suelo, fundaciones profundas, suelos licuables, arriostramiento y cuándo se puede prescindir de él; separaciones y juntas de construcción.'
+  10: 'Partes de la construcción y componentes no estructurales, mecánicos y eléctricos: fuerza sísmica F_p, factores a_p y R_p (Tablas 10.1 y 10.2), soportes y fijaciones, distorsión máxima (Tabla 10.3).'
+  11: 'Construcciones existentes: importancia de la obra (I1 a I3), calidad sismorresistente (C1 a C4), seguridad (S1 a S4, índice r = 100 V_n/V_u) y las exigencias de cada combinación; excepciones permitidas.'
+  B: 'Licuación de suelos (complementa el artículo 2.3.2): cuándo es improbable, cuándo es probable y cómo evaluar los demás casos.'

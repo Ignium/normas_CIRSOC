@@ -20,16 +20,19 @@ def seccion_capitulo(N, c):
 
 
 def notacion(N):
+    """`secciones` en lugar de `capitulo` o `archivo`: la norma define los símbolos al comienzo de cada capítulo."""
     c = N.cfg["notacion"]
     reg, com = [], []
-    for linea in seccion_capitulo(N, c).splitlines():
+    lineas = [l for s in c["secciones"] for l in [f"### {s['nombre']}", "", *seccion_capitulo(N, s).splitlines(), ""]] \
+        if "secciones" in c else seccion_capitulo(N, c).splitlines()
+    for linea in lineas:
         es_com = linea.startswith(">")
         l = linea.lstrip("> ").strip()
         pre = c.get("comentario", "") + " "
         if pre != " " and l.startswith(pre):
             com.append(c["comentario"])
             l = l[len(pre):]
-        if not l or l.startswith("**Comentario") or re.match(r"\*\*C \d", l):
+        if not l or l.startswith(("**Comentario", "### ")) or re.match(r"\*\*C \d", l):
             if l:
                 (com if es_com else reg).append(l)
             continue
@@ -50,7 +53,10 @@ def definiciones(N):
     c = N.cfg["definiciones"]
     out = [f"# {c['titulo']}", "", c["encabezado"], ""]
     n = 0
-    for linea in seccion_capitulo(N, c).splitlines():
+    texto = seccion_capitulo(N, c)
+    if c.get("termino_aparte"):  # «Diafragma:» en un renglón y la definición en el siguiente
+        texto = re.sub(r"^([A-ZÁÉÍÓÚÑ][^:\n]{0,110}:)\n\n(?=\S)", r"\1 ", texto, flags=re.M)
+    for linea in texto.splitlines():
         l = linea.replace("](../figuras/", "](figuras/")
         if re.fullmatch(r"[A-ZÑ]", l.strip()):
             out.append(f"## {l.strip()}")
@@ -78,7 +84,7 @@ def indice(N):
         out.append(f"| {i['nombre']} | {i['titulo']} | `capitulos/{a['archivo']}` | {i['resumen']} |")
     out += ["", "## Secciones por capítulo", ""]
     for c in ind["capitulos"]:
-        rotulo = "Capítulo" if not N.es_apendice(c["num"]) else "Apéndice"
+        rotulo = "Capítulo" if not N.es_apendice(c["num"]) else N.nombre_apendice
         out += [f"### {rotulo} {c['num']}. {c['titulo']}".rstrip(". ") + f" — `capitulos/{c['archivo']}`", ""]
         out += [f"- {num}. {tit}" for num, tit in c["secciones"]]
         out.append("")

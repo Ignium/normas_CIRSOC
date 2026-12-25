@@ -420,6 +420,10 @@ def parrafos(items, patron_art, con_titulo=False, patron_cap=None):
                 and not re.search(r"[.:;]\s*$", actual["t"]) and not RE_LISTA.match(t) and not RE_DEFINICION.match(t) \
                 and not re.match(r"(?:siendo|con|donde)\s*:", t) and (t[0].islower() or RE_ORACION_ABIERTA.search(actual["t"])):
             cerrado = previo_blanco = False
+        # un título en negrita al pie de la página o al comienzo de la siguiente no se une al párrafo de la otra
+        if con_titulo and pagina_nueva and actual and actual["negtodo"] != it["negtodo"] \
+                and patron_art.match(actual["t"] if actual["negtodo"] else t):
+            cerrado = previo_blanco = True
         pagina_nueva = False
         tras_titulo = bool(actual) and actual["negtodo"] and not cerrado
         nuevo_art = bool(patron_art.match(t)) and it["neg"] and "Italic" not in it["f"] and (previo_blanco or tras_titulo)

@@ -1,0 +1,11 @@
+# Hallazgos de verificar.py revisados contra el PDF y aceptados
+- {control: numeros, clave: p052R4, motivo: 'El PDF separa las cifras de «0 . 2 S» en la expresión [3.19]; en la transcripción es 0,2. Comparado con la imagen.'}
+- {control: numeros, clave: p039R1, motivo: 'La columna «Línea» lista líneas («1_a, 2, 3, 5_a»), no el decimal 2,3. Tabla 2.5 comparada con la imagen.'}
+- {control: numeros, clave: p040U1, motivo: 'Es el «Art. 2.2» del título del Anexo A, que está en el título del archivo.'}
+- {control: numeros, clave: p068R4, motivo: 'El PDF escribe 0.0062 con punto; en la transcripción es 0,0062. Expresión [6.9] comparada con la imagen.'}
+- {control: numeros, clave: p084R2, motivo: 'El PDF escribe 0.5 con punto; en la transcripción es 0,5. Expresión [8.5] comparada con la imagen.'}
+- {control: referencia, clave: tabla C2.7, motivo: 'Error del original: el Comentario cita la «Tabla C 2.7.1.» y la tabla es la C 2.1. Señalado con [sic].', original: true}
+- {control: texto, clave: 'p45:anexobart232evaluaciondelriesgodelicuaci', motivo: 'Título del Anexo B: se rearma sin «Art. 2.3.2.».'}
+- {control: texto, clave: 'p136:comentariosalanexobart232evaluaciondel', motivo: 'Título de los Comentarios al Anexo B: se rearma con el del Reglamento.'}
+- {control: texto, clave: 'R7.2.7:ladistorsionhorizontaldepisoθprovocadapo', motivo: 'El subíndice sk de θ quedaba al final del renglón; se corrige con reemplazos. Comparado con la pág. 76.'}
+- {control: texto, clave: 'R7.3.4:ladistorsionhorizontaldepisoθprovocadapo', motivo: 'El subíndice sk de θ quedaba al final del renglón; se corrige con reemplazos. Comparado con la pág. 77.'}

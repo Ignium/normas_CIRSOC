@@ -1,0 +1,346 @@
+[
+ {
+  "archivo": "cap-03",
+  "contiene": "influencia de la proximidad a fuentes",
+  "buscar": "coeficientes^N y_a^N que modifican los espectros de diseño, incluidos en la sección 3.5.1._v",
+  "reemplazar": "coeficientes N_a y N_v que modifican los espectros de diseño, incluidos en la sección 3.5.1."
+ },
+ {
+  "archivo": "cap-03",
+  "contiene": "Las ordenadas^S",
+  "buscar": "ordenadas^S del espectro elástico de aceleración para acciones_a horizontales",
+  "reemplazar": "ordenadas S_a del espectro elástico de aceleración para acciones horizontales"
+ },
+ {
+  "archivo": "cap-03",
+  "contiene": "coeficientes^C",
+  "buscar": "coeficientes^C y_a^C_v que",
+  "reemplazar": "coeficientes C_a y C_v que"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "^γ factor de riesgo. r",
+  "exacta": true,
+  "buscar": "^γ factor de riesgo. r",
+  "reemplazar": "γ_r factor de riesgo."
+ },
+ {
+  "archivo": "cap-03",
+  "contiene": "^γ factor de riesgo. r",
+  "exacta": true,
+  "buscar": "^γ factor de riesgo. r",
+  "reemplazar": "γ_r factor de riesgo."
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "^γ factor de riesgo. r",
+  "exacta": true,
+  "buscar": "^γ factor de riesgo. r",
+  "reemplazar": "γ_r factor de riesgo."
+ },
+ {
+  "archivo": "cap-06",
+  "contiene": "^γ factor de riesgo. r",
+  "exacta": true,
+  "buscar": "^γ factor de riesgo. r",
+  "reemplazar": "γ_r factor de riesgo."
+ },
+ {
+  "archivo": "cap-07",
+  "contiene": "^γ factor de riesgo. r",
+  "exacta": true,
+  "buscar": "^γ factor de riesgo. r",
+  "reemplazar": "γ_r factor de riesgo."
+ },
+ {
+  "archivo": "cap-08",
+  "contiene": "^γ factor de riesgo. r",
+  "exacta": true,
+  "buscar": "^γ factor de riesgo. r",
+  "reemplazar": "γ_r factor de riesgo."
+ },
+ {
+  "archivo": "cap-03",
+  "contiene": "Ω factor de sobrerresistencia. 0",
+  "exacta": true,
+  "buscar": "Ω factor de sobrerresistencia. 0",
+  "reemplazar": "Ω_0 factor de sobrerresistencia."
+ },
+ {
+  "archivo": "cap-05",
+  "contiene": "Ω factor de sobrerresistencia. 0",
+  "exacta": true,
+  "buscar": "Ω factor de sobrerresistencia. 0",
+  "reemplazar": "Ω_0 factor de sobrerresistencia."
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "Resistencia Requerida o Última ( R ): u",
+  "exacta": true,
+  "linea": "Resistencia Requerida o Última (R_u):"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "Resistencia Nominal ( R ): n",
+  "exacta": true,
+  "linea": "Resistencia Nominal (R_n):"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "Resistencia de Diseño ( R ): d",
+  "exacta": true,
+  "linea": "Resistencia de Diseño (R_d):"
+ },
+ {
+  "archivo": "cap-01",
+  "contiene": "R = øR ≥ R d n u",
+  "exacta": true,
+  "linea": "$$ R_d = \\phi R_n \\ge R_u $$"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "riesgo,^γ, que luego se utilizará para modificar la demanda sísmica r sobre",
+  "buscar": "riesgo,^γ, que luego se utilizará para modificar la demanda sísmica r sobre",
+  "reemplazar": "riesgo, γ_r, que luego se utilizará para modificar la demanda sísmica sobre"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "Grupo A_o γ_r = 1 , 5",
+  "buscar": "Grupo A_o γ_r = 1 , 5",
+  "reemplazar": "Grupo A_o (γ_r = 1,5)"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "Grupo A γ_r = 1 , 3",
+  "buscar": "Grupo A γ_r = 1 , 3",
+  "reemplazar": "Grupo A (γ_r = 1,3)"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "Grupo B γ_r = 1 , 0",
+  "buscar": "Grupo B γ_r = 1 , 0",
+  "reemplazar": "Grupo B (γ_r = 1,0)"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "Grupo C γ_r = 0 , 8",
+  "buscar": "Grupo C γ_r = 0 , 8",
+  "reemplazar": "Grupo C (γ_r = 0,8)"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "A_o_;",
+  "buscar": "A_o_;",
+  "reemplazar": "A_o;"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "(1) Se excluyen los techos",
+  "buscar": "(1) Se excluyen los techos",
+  "reemplazar": "⁽¹⁾ Se excluyen los techos"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "del valor de T (ver 3.5.1.1) correspondiente a la zona 2 sísmica",
+  "buscar": "del valor de T (ver 3.5.1.1) correspondiente a la zona 2 sísmica",
+  "reemplazar": "del valor de T_2 (ver 3.5.1.1) correspondiente a la zona sísmica"
+ },
+ {
+  "archivo": "cap-04",
+  "contiene": "construcción,^V. Si la capacidad a corte es mayor o igual que el esfuerzo de corte de o diseño",
+  "buscar": "construcción,^V. Si la capacidad a corte es mayor o igual que el esfuerzo de corte de o diseño",
+  "reemplazar": "construcción, V_o. Si la capacidad a corte es mayor o igual que el esfuerzo de corte de diseño"
+ },
+ {
+  "archivo": "cap-05",
+  "contiene": "factor de riesgo^γ, definido en 2.4, debe entenderse r como",
+  "buscar": "factor de riesgo^γ, definido en 2.4, debe entenderse r como",
+  "reemplazar": "factor de riesgo γ_r, definido en 2.4, debe entenderse como"
+ },
+ {
+  "archivo": "cap-05",
+  "contiene": "0 M momento de vuelco total en la base del sistema de tabiques acoplados. W",
+  "exacta": true,
+  "linea": "M_W^0 momento de vuelco total en la base del sistema de tabiques acoplados."
+ },
+ {
+  "archivo": "cap-05",
+  "contiene": "vigacolumna",
+  "buscar": "vigacolumna",
+  "reemplazar": "viga-columna"
+ },
+ {
+  "archivo": "cap-05",
+  "contiene": "sobrerresistencia Ω es la relación entre la resistencia de diseño de los 0 componentes",
+  "buscar": "sobrerresistencia Ω es la relación entre la resistencia de diseño de los 0 componentes",
+  "reemplazar": "sobrerresistencia Ω_0 es la relación entre la resistencia de diseño de los componentes"
+ },
+ {
+  "archivo": "cap-05",
+  "contiene": "sobrerresistencia Ω que se indica en 0 la Tabla",
+  "buscar": "sobrerresistencia Ω que se indica en 0 la Tabla",
+  "reemplazar": "sobrerresistencia Ω_0 que se indica en la Tabla"
+ },
+ {
+  "archivo": "cap-06",
+  "contiene": "^δ desplazamiento absoluto de la masa i. si",
+  "exacta": true,
+  "linea": "δ_{si} desplazamiento absoluto de la masa i."
+ },
+ {
+  "archivo": "cap-06",
+  "contiene": "_iθ rotación de la masa i.",
+  "exacta": true,
+  "linea": "θ_i rotación de la masa i."
+ },
+ {
+  "archivo": "cap-06",
+  "contiene": "F_i_.",
+  "buscar": "F_i_.",
+  "reemplazar": "F_i."
+ },
+ {
+  "archivo": "cap-06",
+  "contiene": "y T se determinará según los artículos 6.2.3.1 y a 6.2.3.2.",
+  "buscar": "y T se determinará según los artículos 6.2.3.1 y a 6.2.3.2.",
+  "reemplazar": "y T_a se determinará según los artículos 6.2.3.1 y 6.2.3.2."
+ },
+ {
+  "archivo": "cap-06",
+  "contiene": "Los valores de C y x se obtienen de la Tabla 6.2. r",
+  "buscar": "Los valores de C y x se obtienen de la Tabla 6.2. r",
+  "reemplazar": "Los valores de C_r y x se obtienen de la Tabla 6.2."
+ },
+ {
+  "archivo": "cap-06",
+  "contiene": "horizontal F aplicada en el baricentro de la carga gravitatoria W ubicada k k en",
+  "buscar": "horizontal F aplicada en el baricentro de la carga gravitatoria W ubicada k k en",
+  "reemplazar": "horizontal F_k aplicada en el baricentro de la carga gravitatoria W_k ubicada en"
+ },
+ {
+  "archivo": "cap-06",
+  "contiene": "que 2 T, la distribución en altura se realizará mediante las siguientes expresiones: 2",
+  "buscar": "que 2 T, la distribución en altura se realizará mediante las siguientes expresiones: 2",
+  "reemplazar": "que 2T_2, la distribución en altura se realizará mediante las siguientes expresiones:"
+ },
+ {
+  "archivo": "cap-06",
+  "contiene": "accidental M que se ta k determinará",
+  "buscar": "accidental M que se ta k determinará",
+  "reemplazar": "accidental M_{ta k} que se determinará"
+ },
+ {
+  "archivo": "cap-06",
+  "contiene": "( L h )",
+  "buscar": "( L h )",
+  "reemplazar": "(L/h)"
+ },
+ {
+  "archivo": "cap-06",
+  "contiene": "(^γ). Los desplazamientos de diseño (d_e) provienen del análisis estructural con los r espectros",
+  "buscar": "(^γ). Los desplazamientos de diseño (d_e) provienen del análisis estructural con los r espectros",
+  "reemplazar": "(γ_r). Los desplazamientos de diseño (d_e) provienen del análisis estructural con los espectros"
+ },
+ {
+  "archivo": "cap-07",
+  "contiene": "(^γ). Los desplazamientos elásticos r en",
+  "buscar": "(^γ). Los desplazamientos elásticos r en",
+  "reemplazar": "(γ_r). Los desplazamientos elásticos en"
+ },
+ {
+  "archivo": "cap-08",
+  "contiene": "ψ_{coeficiente de amplificación por efecto P-D.}",
+  "exacta": true,
+  "linea": "ψ coeficiente de amplificación por efecto P-D [sic; P-Delta]."
+ },
+ {
+  "archivo": "cap-08",
+  "contiene": "β = 1, 0.",
+  "buscar": "β = 1, 0.",
+  "reemplazar": "β = 1,0."
+ },
+ {
+  "archivo": "cap-08",
+  "contiene": "efectos P-D sobre",
+  "buscar": "efectos P-D sobre",
+  "reemplazar": "efectos P-D [sic; P-Delta] sobre"
+ },
+ {
+  "archivo": "cap-08",
+  "contiene": "a continuación: En las zonas 3 y 4",
+  "buscar": "a continuación: En las zonas 3 y 4",
+  "reemplazar": "a continuación:\n\nEn las zonas 3 y 4"
+ },
+ {
+  "archivo": "cap-08",
+  "contiene": "La distancia Y de la construcción al eje medianero o al eje de la junta sísmica en cada nivel k deberá",
+  "buscar": "La distancia Y de la construcción al eje medianero o al eje de la junta sísmica en cada nivel k deberá",
+  "reemplazar": "La distancia Y_k de la construcción al eje medianero o al eje de la junta sísmica en cada nivel deberá"
+ },
+ {
+  "archivo": "cap-09",
+  "contiene": "* ø ángulo de fricción suelo fundación.",
+  "exacta": true,
+  "linea": "ø^* ángulo de fricción suelo fundación."
+ },
+ {
+  "archivo": "cap-09",
+  "contiene": "adoptar = ø 1 en",
+  "buscar": "adoptar = ø 1 en",
+  "reemplazar": "adoptar ø = 1 en"
+ },
+ {
+  "archivo": "cap-09",
+  "contiene": "La relación H L es inferior a 0,7. min",
+  "buscar": "La relación H L es inferior a 0,7. min",
+  "reemplazar": "La relación H/L_{mín} es inferior a 0,7."
+ },
+ {
+  "archivo": "anexo-B",
+  "contiene": "## B.3.",
+  "buscar": "condiciones establecidas en b.1. Y b.2",
+  "reemplazar": "condiciones establecidas en B.1. y B.2"
+ },
+ {
+  "archivo": "cap-06",
+  "contiene": "(Cap. 8), c) Verificar",
+  "buscar": "(Cap. 8), c) Verificar",
+  "reemplazar": "(Cap. 8),\n>\n> c) Verificar"
+ },
+ {
+  "archivo": "comentarios-anexo",
+  "contiene": "ANEXO A LOS COMENTARIOS DEL CAPÍTULO 9",
+  "exacta": true,
+  "linea": null
+ },
+ {
+  "archivo": "comentarios-anexo",
+  "contiene": "FUNDACIONES",
+  "exacta": true,
+  "linea": null
+ },
+ {
+  "archivo": "cap-06",
+  "contiene": "M_{ta k} momento torsor",
+  "buscar": "M_{ta k} momento torsor",
+  "reemplazar": "M_{tak} momento torsor"
+ },
+ {
+  "archivo": "cap-06",
+  "contiene": "accidental M_{ta k} que",
+  "buscar": "accidental M_{ta k} que",
+  "reemplazar": "accidental M_{tak} que"
+ },
+ {
+  "archivo": "cap-02",
+  "contiene": "La Tabla C 2.7.1. muestra los métodos aplicables en cada caso según las condiciones de regularidad establecidas en 2.6.",
+  "buscar": "La Tabla C 2.7.1. muestra los métodos aplicables en cada caso según las condiciones de regularidad establecidas en 2.6.",
+  "reemplazar": "La Tabla C 2.7.1. [sic; es la Tabla C 2.1, al final de este Comentario] muestra los métodos aplicables en cada caso según las condiciones de regularidad establecidas en 2.6."
+ },
+ {
+  "archivo": "cap-08",
+  "contiene": "El ANEXO A LOS COMENTARIOS DEL CAPÍTULO 8 proporciona",
+  "buscar": "El ANEXO A LOS COMENTARIOS DEL CAPÍTULO 8 proporciona",
+  "reemplazar": "El ANEXO A LOS COMENTARIOS DEL CAPÍTULO 8 [sic; los Comentarios publicados solo tienen anexo del Capítulo 9] proporciona"
+ }
+]

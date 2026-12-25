@@ -126,7 +126,7 @@ class Verificador:
                   ("capítulo", re.compile(r"(?:cap[ií]tulos?|ap[eé]ndices?)\s+(" + cita["capitulo"] + r")\b(?!\.\d)", re.I), capitulos),
                   ("tabla", re.compile(r"(?<!\*)Tablas?\s+(" + cita["figura"] + ")"), titulos["Tabla"]),
                   ("figura", re.compile(r"(?<!\*)Figuras?\s+(" + cita["figura"] + ")"), titulos["Figura"]),
-                  ("ecuación", re.compile(r"(?:ecuaci[oó]n|expresi[oó]n|ec\.)\s+\(?(" + cita["ecuacion"] + r")\)?", re.I), ecuaciones)]
+                  ("ecuación", re.compile(r"(?:ecuaci[oó]n|expresi[oó]n|ec\.)\s+[(\[]?(" + cita["ecuacion"] + r")[)\]]?", re.I), ecuaciones)]
         faltan = defaultdict(list)
         for nombre, texto in self.md.items():
             for k, linea in enumerate(texto.splitlines(), 1):
@@ -199,7 +199,7 @@ class Verificador:
         nodos = [(k, n) for k, ns in self.estructura.items() for n in ns]
         partes = []
         for k, n in nodos:
-            num = re.sub("^cap", "APÉNDICE " if self.N.es_apendice((n["num"] or "")[3:]) else "CAPÍTULO ", n["num"] or "")
+            num = re.sub("^cap", self.N.nombre_apendice.upper() + " " if self.N.es_apendice((n["num"] or "")[3:]) else "CAPÍTULO ", n["num"] or "")
             if k == "C" and n["tipo"] == "capitulo":
                 partes.append("COMENTARIOS AL")
             if n["tipo"] == "parte" and "parte" in n:

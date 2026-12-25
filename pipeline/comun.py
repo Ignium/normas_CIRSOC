@@ -46,7 +46,8 @@ class Norma:
         # los artículos siempre tienen título en negrita; si solo el número va en negrita, es un índice de secciones
         self.articulos_con_titulo = num.get("articulos_con_titulo", False)
         self.re_art_c = re.compile(num["articulo_comentario"])
-        self.re_ecuacion = re.compile(r"\((" + num["ecuacion"] + r")\)\s*$")
+        abre, cierra = (r"\[", r"\]") if num.get("ecuacion_corchetes") else (r"\(", r"\)")
+        self.re_ecuacion = re.compile(abre + "(" + num["ecuacion"] + ")" + cierra + r"\s*$")
         # opcional: ecuaciones numeradas sin paréntesis ("C 1.5-1")
         sin_par = num.get("ecuacion_sin_parentesis")
         self.re_ecuacion_sin = re.compile(r"\s(" + sin_par + r")\s*$") if sin_par else None
@@ -58,6 +59,7 @@ class Norma:
         self.re_parte = re.compile(num["parte"]) if num.get("parte") else None  # "PARTE 1: ..." dentro de un capítulo
         self.re_titulo_figura = re.compile(r"^(Tabla|Figura)\s+" + num["titulo_figura"] + num.get("tras_titulo_figura", ""))
         self.nombre_figura = num["nombre_figura"]
+        self.nombre_apendice = num.get("nombre_apendice", "Apéndice")  # o «Anexo»
 
     def complementos(self):
         """Libros de ejemplos y manuales de la norma, cada uno con su propio norma.yaml."""

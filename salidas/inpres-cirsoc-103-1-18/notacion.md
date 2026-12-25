@@ -1,0 +1,217 @@
+# Notación — INPRES-CIRSOC 103 Parte I-2018 (Simbología de cada capítulo)
+
+*Símbolos tal como los define la Simbología con que empieza cada capítulo. Un mismo símbolo puede tener distinto significado según el capítulo: usar la lista del capítulo que se está aplicando. Los subíndices se escriben con `_` (p. ej. `T_a`, `Δ_{sk}`).*
+
+## Símbolos del Reglamento
+
+### Capítulo 2. Acción sísmica: zonificación y métodos de evaluación
+- **N_i** — número de golpes del ensayo de penetración normalizado para el estrato i.
+- **N_m** — número medio de golpes del ensayo de penetración normalizado.
+- **S_{ui}** — resistencia al corte no drenada para el estrato i, en kPa.
+- **S_{um}** — resistencia media al corte no drenada, en kPa.
+- **T** — período fundamental de vibración de la construcción, en segundos.
+- **T_2** — período correspondiente al fin del tramo de aceleración constante del espectro de diseño, en segundos.
+- **V_{si}** — velocidad de la onda de corte para el estrato i, en m/s.
+- **V_{sm}** — velocidad media de la onda de corte, en m/s.
+- **t_i** — espesor del estrato de suelo i, en m.
+- **∆_{bk}** — diferencia entre desplazamientos horizontales correspondiente a cabeza y pie del nivel k, medidos en un borde de la construcción en la dirección analizada.
+- **∆_{mk}** — promedio de la diferencia entre desplazamientos horizontales correspondiente a cabeza y pie del nivel k, medidos en bordes opuestos de la construcción en la dirección analizada.
+- **∆_{mk+1}** — promedio de la diferencia entre desplazamientos horizontales correspondiente a cabeza y pie del nivel k+1, medidos en bordes opuestos de la construcción en la dirección analizada.
+- **γ_r** — factor de riesgo.
+### Capítulo 3. Espectros, acciones y combinaciones de diseño
+- **C_a, C_v** — parámetros característicos del espectro de diseño.
+- **D_i** — acción permanente, compuesta por el peso de todos los componentes estructurales o no, equipos e instalaciones fijados permanentemente a la construcción en el nivel i.
+- **E** — efecto total de la acción sísmica.
+- **E_H** — efecto horizontal de la acción sísmica.
+- **E_v** — efecto vertical de la acción sísmica.
+- **L_i** — sobrecarga móvil correspondiente al nivel i.
+- **N_a** — coeficiente de proximidad a fallas para la zona del espectro sensible a la aceleración.
+- **N_v** — coeficiente de proximidad a fallas para la zona del espectro sensible a la velocidad.
+- **S_A, S_B, S_C, S_D, S_E** — sitios tipo A, B, C, D y E según la Tabla 2.2.
+- **S_a** — ordenada espectral para Estado Límite Último en unidades g.
+- **S_i** — acción de nieve según Reglamento CIRSOC 104 correspondiente al nivel i.
+- **T** — periodo de vibración genérico; período fundamental de la construcción.
+- **T_1, T_2, T_3** — periodos característicos del espectro de diseño, en segundos.
+- **W_i** — carga gravitatoria asociada a la acción sísmica.
+- **a_s** — aceleración máxima efectiva del sitio tipo B correspondiente a cada zona sísmica.
+- **f_a** — factor de amplificación por amortiguamiento distinto al 5%.
+- **f_1** — factor de participación de la sobrecarga de ocupación o de uso según Tabla 3.3.
+- **f_2** — factor de participación de la sobrecarga de nieve según Tabla 3.3.
+- **γ_r** — factor de riesgo.
+- **Ω_0** — factor de sobrerresistencia.
+- **ξ** — razón de amortiguamiento estructural (% del amortiguamiento crítico).
+### Capítulo 4. Verificación simplificada de la seguridad sísmica
+- **C** — coeficiente sísmico de diseño.
+- **C_n** — coeficiente sísmico normalizado.
+- **V_o** — esfuerzo de corte en la base de la construcción paralelo a la dirección analizada.
+- **W** — carga gravitatoria total de la construcción sobre el nivel de base.
+- **W_i** — carga gravitatoria supuesta concentrada en el nivel i.
+- **Y_k** — distancia mínima entre cualquier parte de la construcción y el plano medio del espacio de separación.
+- **γ_r** — factor de riesgo.
+### Capítulo 5. Factores de comportamiento de la construcción
+- **A** — grado de acoplamiento de tabiques.
+- **A_r** — relación de aspecto en tabiques.
+- **C_d** — factor de amplificación de deformaciones.
+- **L_W** — longitud del tabique o muro.
+- **L_T** — distancia entre ejes de tabiques acoplados.
+- **M_W^0** — momento de vuelco total en la base del sistema de tabiques acoplados.
+- **R** — factor de reducción global.
+- **T_W** — esfuerzo axial en cada uno de los tabiques acoplados debidos a la acción sísmica.
+- **h_W** — altura total del tabique o muro.
+- **z** — factor de aspecto en tabiques.
+- **Ω_0** — factor de sobrerresistencia.
+### Capítulo 6. Método estático
+- **A_B** — superficie de la planta.
+- **A_{wi}** — sección transversal del tabique i.
+- **C** — coeficiente sísmico de diseño.
+- **C_a** — parámetro característico del espectro de diseño.
+- **C_d** — coeficiente de amplificación de deformaciones.
+- **C_u** — coeficiente para límite superior del periodo calculado.
+- **C_r** — coeficiente para la determinación del periodo fundamental aproximado.
+- **C_w** — coeficiente para la determinación del periodo fundamental aproximado.
+- **F_i** — fuerza sísmica en la masa rotacional i.
+- **F_k** — fuerza sísmica en la masa o nivel k.
+- **F_n** — fuerza sísmica en la masa o nivel n.
+- **F_v** — fuerza sísmica vertical hacia abajo.
+- **F_{vup}** — fuerza sísmica vertical hacia arriba.
+- **H** — altura total de la construcción desde el nivel de referencia, en metros.
+- **I_{mi}** — momento de inercia de la masa i alrededor del eje horizontal de rotación.
+- **L_{wi}** — largo del tabique i.
+- **M_{ci}** — momento de la cupla de eje horizontal aplicada en el centro de gravedad de la masa i.
+- **M_{tak}** — momento torsor accidental en el nivel k.
+- **N_v** — factor por cercanía de fallas sismogénicas.
+- **R** — factor de reducción global.
+- **S_a** — ordenada espectral para el Estado Límite Último.
+- **T** — período fundamental de la construcción.
+- **T_2** — período característico del espectro.
+- **T_a** — período fundamental aproximado.
+- **V_o** — esfuerzo de corte en la base de la construcción.
+- **W** — carga gravitatoria total de la construcción sobre el nivel de referencia.
+- **W_i** — carga gravitatoria supuesta concentrada en la masa o nivel i.
+- **W_k** — carga gravitatoria supuesta concentrada en la masa o nivel k.
+- **W_n** — carga gravitatoria supuesta concentrada en la masa o nivel n.
+- **a_s** — aceleración efectiva del suelo correspondiente a cada zona sísmica.
+- **d_e** — desplazamiento para las acciones sísmicas de diseño (acciones elásticas reducidas por el factor de reducción R).
+- **d_u** — desplazamiento último de la construcción.
+- **d_{ubk}** — desplazamiento horizontal último del nivel k, medido en el borde más desfavorable de la construcción.
+- **d_{ubk-1}** — desplazamiento horizontal último del nivel k-1, medido en el borde más desfavorable de la construcción.
+- **e_{ak}** — excentricidad accidental del nivel k.
+- **g** — aceleración de la gravedad.
+- **h_i** — altura de la masa o nivel i medida desde el nivel de referencia.
+- **h_k** — altura de la masa o nivel k medida desde el nivel de referencia.
+- **h_n** — altura de la masa o nivel n medida desde el nivel de referencia.
+- **h_{sk}** — altura del nivel o piso k.
+- **h_{wi}** — altura del tabique i.
+- **n** — número de pisos o masas; número de tabiques de la construcción que aportan resistencia a fuerzas laterales en la dirección de estudio.
+- **r_i** — radio de giro de la masa i con relación al eje horizontal que pasa por el centro de gravedad de la masa y es perpendicular a la dirección analizada.
+- **x** — coeficiente para calcular el período fundamental aproximado.
+- **∆_{sk}** — diferencia entre desplazamientos horizontales correspondiente a cabeza y pie del nivel k, medidos en el borde más desfavorable de la construcción.
+- **δ_{si}** — desplazamiento absoluto de la masa i.
+- **γ_r** — factor de riesgo.
+- **θ_i** — rotación de la masa i.
+- **θ_{sk}** — distorsión horizontal de piso del nivel k.
+### Capítulo 7. Métodos dinámicos
+- **C_a** — parámetro característico del espectro de diseño.
+- **C_d** — factor de amplificación de deformaciones.
+- **C_m** — ordenada espectral reducida para el modo m.
+- **R** — factor de reducción.
+- **S_{am}** — ordenada espectral correspondiente al período del modo m.
+- **T** — período fundamental de la construcción.
+- **V_{od}** — corte basal obtenido del análisis dinámico.
+- **V_{odi}** — corte basal obtenido del análisis dinámico para el acelerograma i.
+- **V_{oe}** — corte basal obtenido del método estático.
+- **a_{máx}** — aceleración máxima del acelerograma.
+- **d_e** — desplazamiento elástico de la construcción.
+- **d_{em}** — desplazamiento elástico de la construcción para el modo m.
+- **d_u** — desplazamiento último de la construcción.
+- **d_{um}** — desplazamiento último de la construcción para el modo m.
+- **d_{ubk}** — desplazamiento horizontal último del nivel k, medido en el borde más desfavorable de la construcción.
+- **d_{ubk-1}** — desplazamiento horizontal último del nivel k-1, medido en el borde más desfavorable de la construcción.
+- **h_{sk}** — altura del nivel o piso k.
+- **∆_{sk}** — diferencia entre desplazamientos horizontales correspondiente a cabeza y pie del nivel k, medidos en el borde más desfavorable de la construcción.
+- **γ_r** — factor de riesgo.
+- **θ_{sk}** — distorsión horizontal de piso del nivel k.
+### Capítulo 8. Análisis estructural
+- **C_d** — factor de amplificación de deformaciones.
+- **CE** — coeficiente de estabilidad.
+- **E_s** — módulo de deformación dinámica del suelo.
+- **P_k** — carga gravitatoria total operante sobre el nivel k, incluido éste.
+- **R** — factor de reducción.
+- **S_e** — solicitaciones para acción en estado elástico.
+- **S_u** — solicitaciones últimas reducidas obtenidas según este Reglamento.
+- **V_k** — esfuerzo de corte en el nivel k.
+- **V_n** — resistencia lateral de piso.
+- **V_{ni}** — resistencia nominal a corte del elemento i.
+- **W_i** — carga gravitatoria operante en el nivel i.
+- **Y_k** — distancia de la construcción al eje medianero o al eje de la junta sísmica en el nivel k.
+- **Y_{ke}** — distancia del eje de junta sísmica a la construcción existente en el nivel k.
+- **d_{ebk}** — máximo desplazamiento horizontal elástico de borde del nivel k de la construcción.
+- **d_{ubk}** — desplazamiento horizontal último del nivel k, medido en el borde más desfavorable de la construcción.
+- **h_k** — altura del nivel o piso k medida desde el nivel de referencia.
+- **h_{sk}** — altura del nivel o piso k, comprendida entre los niveles k y k–1.
+- **n** — número de niveles o masas.
+- **β** — relación entre el corte de diseño y la capacidad a corte en los elementos ubicados entre el nivel k y el nivel k-1.
+- **∆_{sk}** — diferencia entre desplazamientos horizontales correspondiente a cabeza y pie del nivel k, medidos en el borde más desfavorable de la construcción.
+- **γ_r** — factor de riesgo.
+- **ψ** — coeficiente de amplificación por efecto P-D [sic; P-Delta].
+### Capítulo 9. Particularidades de diseño y construcción
+- **A_B** — área en planta de una base de fundación.
+- **C** — coeficiente sísmico de diseño de Tabla 4.1 o apartado 6.2.2. según corresponda.
+- **H** — altura de la construcción.
+- **H_u** — fuerza horizontal aplicada en la base o zapata analizada.
+- **L_{mín}** — dimensión mínima de la planta.
+- **L_F** — distancia entre puntos de apoyo considerados.
+- **N^*** — carga vertical actuante en la fundación menos cargada de dos que se conectan.
+- **N_u** — carga axial en el arriostramiento de fundaciones.
+- **S_u** — solicitación requerida para cada estado límite a verificar.
+- **S_n** — capacidad nominal de la fundación (Solicitación última del suelo).
+- **c** — cohesión del suelo de fundación.
+- **∆L** — desplazamiento relativo entre fundaciones no vinculadas.
+- **f_d** — factor dado por la Tabla 9.1.
+- **ø** — factor de reducción de resistencia.
+- **ø^*** — ángulo de fricción suelo fundación.
+### Capítulo 10. Partes de la construcción y componentes no estructurales
+- **C_a** — parámetro característico del espectro de diseño.
+- **C_{pk}** — coeficiente sísmico de diseño para la parte o componente.
+- **F_p** — fuerza sísmica de la parte de la construcción.
+- **I_p** — factor de importancia del componente no estructural.
+- **L_p** — distancia del centro de masa del componente al vínculo de fijación.
+- **R_p** — factor de modificación de respuesta de la parte o componente no estructural.
+- **W_p** — peso de la parte o componente que se estudia.
+- **H** — altura total de la construcción sobre el nivel de referencia.
+- **d_{ep}** — deformaciones elásticas en la parte o componente debidas a F_p.
+- **d_{up}** — deformaciones últimas en la parte o componente debidas a F_p.
+- **a_p** — factor de amplificación dinámica.
+- **f_{hk}** — factor de magnificación en altura.
+- **z** — altura donde se ubica la parte o componente medida desde el nivel de referencia.
+- **θ_{up}** — distorsión última de la parte o componente no estructural.
+- **θ_{pmáx}** — distorsión máxima de la parte o componente no estructural.
+### Capítulo 11. Construcciones existentes
+- **V_n** — capacidad nominal a corte en la base de la construcción para la distribución de fuerzas horizontales previstas en este Reglamento.
+- **V_u** — demanda de corte en la base de la construcción para la distribución de fuerzas horizontales previstas en este Reglamento.
+- **r** — índice de seguridad de la construcción, en %.
+### Anexo B. Evaluación del riesgo de licuación de suelos
+- **N** — número de golpes del ensayo de penetración normalizado.
+- **C_a** — parámetro característico del espectro de diseño.
+- **f_{vs}** — tensión tangencial inducida.
+- **f_{vsL}** — tensión tangencial cíclica límite.
+- **r_d** — factor de reducción de tensiones del suelo.
+- **z** — profundidad del nivel analizado desde la superficie libre, en metros.
+- **z_s** — profundidad desde el nivel de terreno al techo del manto o lente de arena o limo saturado, en metros.
+- **γ** — peso unitario del suelo.
+### Anexo a los Comentarios del Capítulo 9 (no vinculante)
+- **A_g** — área bruta de la sección transversal.
+- **B** — ancho de la zapata / ancho del área efectiva de la fundación.
+- **D_f** — profundidad de fundación respecto de la superficie libre dentro de la zona de falla.
+- **F_{cs}, F_{qs}, F_{γs}** — factores de forma.
+- **F_{cd}, F_{qd}, F_{γd}** — factores de profundidad.
+- **F_{ci}, F_{qi}, F_{γi}** — factores por inclinación de la carga.
+- **L** — largo de la zapata / largo del área efectiva de la fundación.
+- **N_c, N_q, N_γ** — factores de capacidad de carga adimensionales que están en función del ángulo de fricción del suelo.
+- **c** — cohesión del suelo.
+- **f_y** — tensión de fluencia especificada de la armadura longitudinal en MPa.
+- **k_{pγ}** — coeficiente de empuje pasivo.
+- **q** — esfuerzo efectivo al nivel de desplante de la fundación (γ D_f).
+- **φ** — ángulo de fricción interna del suelo.
+- **γ** — peso específico del suelo.
+- **β** — inclinación de la carga respecto a la vertical.

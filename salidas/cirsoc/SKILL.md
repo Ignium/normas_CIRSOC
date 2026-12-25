@@ -14,6 +14,7 @@ Para estas normas, usar su propia skill: tiene el texto y permite citar el artí
 | CIRSOC 201-25 | Reglamento Argentino de Estructuras de Hormigón | hormigón armado, pretensado y simple: diseño, cálculo, detallado y durabilidad | `cirsoc-201-25` |
 | CIRSOC 102-25 | Reglamento Argentino de Acción del Viento sobre las Construcciones | cargas de viento sobre edificios y otras estructuras, componentes y revestimientos | `cirsoc-102-25` |
 | CIRSOC 101-25 | Reglamento Argentino de Cargas Permanentes y Sobrecargas Mínimas de Diseño para Edificios y Otras Estructuras | pesos propios, cargas permanentes y sobrecargas de uso | `cirsoc-101-25` |
+| INPRES-CIRSOC 103 Parte I-2018 | Reglamento Argentino para Construcciones Sismorresistentes. Construcciones en general | acción sísmica, zonificación, espectros y análisis sísmico de edificios | `inpres-cirsoc-103-1-18` |
 | CIRSOC 301-2018 | Reglamento Argentino de Estructuras de Acero para Edificios | estructuras de acero laminado y armado para edificios: barras, uniones y estabilidad | `cirsoc-301-18` |
 
 ## Sin texto disponible
@@ -23,7 +24,6 @@ De estas normas solo se conocen los datos de la tabla. Se puede indicar cuál co
 | Norma | Título | Tema |
 |---|---|---|
 | CIRSOC 200-24 | Reglamento Argentino de Tecnología del Hormigón | materiales, dosificación, elaboración, control y ejecución del hormigón |
-| INPRES-CIRSOC 103 Parte I-2018 | Reglamento Argentino para Construcciones Sismorresistentes. Construcciones en general | acción sísmica, zonificación, espectros y análisis sísmico de edificios |
 | INPRES-CIRSOC 103 Parte II-2021 | Reglamento Argentino para Construcciones Sismorresistentes. Construcciones de hormigón armado | proyecto sismorresistente de hormigón armado: pórticos, tabiques, nudos y capacidad |
 | INPRES-CIRSOC 103 Parte III-2018 | Reglamento Argentino para Construcciones Sismorresistentes. Construcciones de mampostería | proyecto sismorresistente de mampostería |
 | INPRES-CIRSOC 103 Parte IV-2005 | Reglamento Argentino para Construcciones Sismorresistentes. Construcciones de acero | proyecto sismorresistente de estructuras de acero |
