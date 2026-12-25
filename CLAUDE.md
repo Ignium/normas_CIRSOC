@@ -44,7 +44,7 @@ Desde la raíz, con `PYTHONUTF8=1 .venv/Scripts/python pipeline/<paso>.py <id>`:
 8. `ensamblar.py` y `extras.py`: generan la salida.
 9. `verificar.py`: el detalle queda en `trabajo/verificacion.md`. Resolver cada hallazgo mirando el PDF, corrigiendo o aceptándolo en `excepciones.yaml`.
 10. Comparar con el PDF todas las tablas y ecuaciones obligatorias. `verificar.py` solo controla que los números estén, no que estén en la celda correcta ni que sobren (un exponente agregado no lo detecta), y no controla las figuras.
-11. `publicar.py`: instala la skill y arma el zip, solo si los controles dan limpio. Actualizar `estado` en `catalogo.yaml` y ejecutar `publicar.py --indice`.
+11. `publicar.py`: instala la skill y arma el zip, solo si los controles dan limpio. Actualizar `estado` en `catalogo.yaml` y ejecutar `publicar.py --indice`, que regenera la skill `cirsoc` y la tabla de normas de `README.md`.
 
 `buscar_recorte.py <id> "texto"` recorta la zona del PDF donde aparece un texto.
 

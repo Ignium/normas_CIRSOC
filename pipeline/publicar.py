@@ -1,8 +1,9 @@
 """Instala la skill de una norma en .claude/skills/ y arma su zip para claude.ai (salidas/<norma>.zip).
-También regenera la skill `cirsoc`, que indica qué norma consultar según el catálogo.
+También regenera, según el catálogo, la skill `cirsoc` (salidas/cirsoc/), que indica qué norma consultar,
+y la tabla de normas del README.md de la raíz.
 
 Uso: python pipeline/publicar.py <norma>
-     python pipeline/publicar.py --indice      solo la skill `cirsoc`
+     python pipeline/publicar.py --indice      solo la skill `cirsoc` y la tabla del README
 
 Solo publica si comprobar.py y verificar.py no encuentran nada. No hace commit ni push del repo de la norma.
 """
@@ -63,6 +64,22 @@ def empaquetar(origen, nombre):
     return destino
 
 
+def tabla_readme(listas):
+    """Actualiza la tabla de normas del README.md de la raíz, entre las marcas <!-- normas --> y <!-- /normas -->."""
+    filas = ["| Norma | Tema | Índice | PDF oficial |", "|---|---|---|---|"]
+    for n in sorted(listas, key=lambda n: n["cita"]):
+        pdf = [d for d in n["documentos"] if d["tipo"] in ("reglamento", "comentarios")]
+        enlaces = ", ".join(f"[{d['tipo']}]({d['url']})" for d in pdf)
+        filas.append(f"| **{n['cita']}** {n['titulo']} | {n['uso']} | [INDICE.md](salidas/{n['id']}/INDICE.md) | {enlaces} |")
+    readme = RAIZ / "README.md"
+    texto = readme.read_text(encoding="utf-8")
+    nuevo, cambios = re.subn(r"(<!-- normas -->\n).*?(<!-- /normas -->)",
+                             lambda m: m[1] + "\n".join(filas) + "\n" + m[2], texto, flags=re.S)
+    if cambios != 1:
+        sys.exit("README.md: faltan las marcas <!-- normas --> y <!-- /normas -->")
+    readme.write_text(nuevo, encoding="utf-8", newline="\n")
+
+
 def skill_indice():
     """Skill `cirsoc`: qué norma rige cada tema y cuáles se pueden consultar con su propia skill."""
     c = catalogo()
@@ -105,10 +122,12 @@ La vigencia depende de la jurisdicción: las resoluciones nacionales rigen para 
 
 {chr(10).join(f"- **{n['cita']}:** {n['nota']}" for n in otras if n.get('nota'))}
 """
-    destino = INSTALADAS / "cirsoc"
+    destino = RAIZ / "salidas" / "cirsoc"
     destino.mkdir(parents=True, exist_ok=True)
     (destino / "SKILL.md").write_text(texto, encoding="utf-8", newline="\n")
+    instalar(destino, "cirsoc")
     empaquetar(destino, "cirsoc")
+    tabla_readme(listas)
     print(f"skill cirsoc: {len(listas)} normas con texto, {len(otras)} sin texto")
     return revisar_encabezado(destino / "SKILL.md", "cirsoc")
 
