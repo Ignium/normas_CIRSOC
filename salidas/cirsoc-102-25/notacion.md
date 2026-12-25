@@ -1,0 +1,117 @@
+# Notación — CIRSOC 102-25 (artículo 1.3)
+
+*Símbolos tal como los define el artículo 1.3 del Reglamento. Los subíndices se escriben con `_` (p. ej. `K_{zt}`, `(GC_{pi})`). Unidades SI (m, m/s, N, N/m²). Los artículos que usan otros símbolos los definen allí mismo. Fuente: capitulos/cap-01-cargas-de-viento-requisitos-generales.md.*
+
+## Símbolos del Reglamento
+
+- **A** — área efectiva de viento, en m^2
+- **A_f** — área de edificios abiertos y otras estructuras, normal a la dirección del viento o proyectada sobre un plano normal a la dirección del viento, en m^2
+- **A_g** — área total de la pared en la cual se identifica A_o, en m^2
+- **A_{gi}** — suma de las áreas totales de superficies de la envolvente del edificio (paredes y cubierta), no incluyendo A_g, en m^2
+- **A_n** — área normalizada de viento para paneles solares en cubiertas en la Figura 4.5-7
+- **A_o** — área total de aberturas en una pared que recibe presión externa positiva, en m^2
+- **A_{og}** — área total de aberturas de la envolvente del edificio, en m^2
+- **A_{oi}** — suma de las áreas de aberturas de la envolvente del edificio (paredes y cubierta), no incluyendo A_o, en m^2
+- **A_s** — área total de una pared libre llena o un cartel libre lleno, en m^2
+- **a** — ancho de la zona asociada al coeficiente de presión, en m
+- **B** — dimensión horizontal de un edificio medida normal a la dirección del viento, en m
+- **b̅** — factor de velocidad media horaria de viento en la expresión (1.9-16), Tabla 1.9-1
+- **b̂** — factor de velocidad de ráfaga de 3 seg, Tabla 1.9-1
+- **C_f** — coeficiente de fuerza que se debe usar en la evaluación de las cargas de viento para otras estructuras
+- **C_N** — coeficiente de presión neta que se debe usar en la evaluación de las cargas de viento para edificios abiertos
+- **C_p** — coeficiente de presión externa que se debe usar en la evaluación de las cargas de viento para edificios
+- **c** — factor de intensidad de turbulencia en la expresión (1.9-7), Tabla 1.9-1
+- **D** — diámetro de una estructura de sección circular o componente de sección circular, en m
+- **D'** — profundidad de elementos salientes, tales como nervaduras y ribete, en m
+- **d_0** — distancia horizontal medida normalmente entre el borde de un panel y el borde del edificio, ignorando cualquier equipamiento de cubierta, en la Figura 4.5-7, en m
+- **d_1** — distancia horizontal medida normalmente entre borde de un panel y el conjunto adyacente, ignorando cualquier equipamiento de cubierta, en la Figura 4.5-7, en m
+- **d_2** — distancia horizontal entre borde de un panel y el borde más próximo en la siguiente fila de paneles, en la Figura 4.5-7, en m
+- **F** — fuerza de viento de diseño para otras estructuras, en N
+- **G** — factor de efecto de ráfaga
+- **G_f** — factor de efecto de ráfaga para SPRFV para edificios y otras estructuras flexibles
+- **(GC_p)** — producto del coeficiente de presión externa y del factor de efecto de ráfaga que se debe usar en la evaluación de cargas de viento para edificios (ver Nota 1 al final de este artículo)
+- **(GC_{pi})** — producto del coeficiente de presión interna y del factor de efecto de ráfaga que se debe usar en la evaluación de cargas de viento para edificios (ver Nota 1 al final de este artículo)
+- **(GC_{pn})** — coeficiente de presión neta combinada para un parapeto
+- **(GC_r)** — producto del coeficiente de presión externa y del factor de efecto de ráfaga que se debe usar en la evaluación de cargas de viento para estructuras sobre cubiertas
+- **(GC_{rn})** — coeficiente de presión neta para paneles solares sobre cubiertas, en las expresiones (4.5-5) y (4.5-6)
+- **(GC_{rn})_{nom}** — coeficiente nominal de presión neta para paneles solares sobre cubiertas en la Figura 4.5-7
+- **g_Q** — factor de pico para la respuesta base en las expresiones (1.9-6) y (1.9-10)
+- **g_R** — factor de pico para la respuesta resonante en la expresión (1.9-10)
+- **g_v** — factor de pico para la respuesta al viento en expresiones (1.9-6) y (1.9-10)
+- **H** — altura de la loma, colina o escarpa en Figura 1.8-1, en m
+- **h** — altura media de cubierta de un edificio o altura de otra estructura, excepto para un ángulo de cubierta θ menor o igual que 10° en que se usará la altura de alero, en m
+- **h_1** — altura del borde inferior de un panel solar sobre la cubierta, en m
+- **h_2** — altura del borde superior de un panel solar sobre la cubierta, en m
+- **h_e** — altura del alero de cubierta en una pared particular, o altura promedio si el alero varía a lo largo de la pared
+- **h_p** — altura hasta el borde superior del parapeto en Figura 2.6-4 y 5.7-1
+- **h_{pt}** — altura media del parapeto sobre la superficie de cubierta adyacente para usar con la expresión (4.5-6), en m
+- **I_z̅** — intensidad de la turbulencia en la expresión (1.9-7)
+- **K_1, K_2, K_3** — multiplicadores topográficos en la Figura 1.8-1 para obtener K_{zt}
+- **K_d** — factor de direccionalidad del viento en Tabla 1.6-1
+- **K_e** — factor de altitud del terreno
+- **K_h** — coeficiente de exposición para la presión dinámica evaluado a la altura z = h
+- **K_z** — coeficiente de exposición para la presión dinámica evaluado a la altura z
+- **K_{zt}** — factor topográfico definido en el artículo 1.8
+- **L** — dimensión horizontal de un edificio medida paralela a la dirección del viento, en m
+- **L_b** — longitud normalizada del edificio, para usar con la Figura 4.5-7
+- **L_h** — distancia a barlovento medida desde la cresta de una loma, colina o escarpa, en la Figura 1.8-1, hasta el punto donde la diferencia de elevación del terreno es la mitad de la altura de la loma, colina o escarpa, en m
+- **L_p** — longitud de la cuerda del panel para uso con paneles solares de cubierta en la Figura 4.5-7, en m
+- **L_r** — dimensión horizontal del extremo en esquina para una pared libre llena o un cartel libre lleno en la Figura 4.4-1, m
+- **L_z** — escala de longitud integral de la turbulencia evaluada a la altura z, en m
+- **ℓ** — factor de escala de longitud integral de Tabla 1.9-1, en m
+- **N_1** — frecuencia reducida que se obtiene de la expresión (1.9-14)
+- **n_1** — frecuencia natural fundamental del edificio, en Hz
+- **n_a** — límite inferior aproximado de la frecuencia natural, en Hz, artículo 1.9.2
+- **p** — presión de diseño que se debe usar en la evaluación de cargas de viento para edificios, en N/m^2
+- **P_L** — presión de viento actuando en la cara a sotavento en la Figura 2.4-8, en N/m^2
+- **p_p** — presión neta combinada sobre un parapeto según la expresión (2.4-5), en N/m^2
+- **P_W** — presión de viento actuando en la cara a barlovento en la Figura 2.4-8, en N/m^2
+- **Q** — factor de respuesta base obtenido de la expresión (1.9-8)
+- **q** — presión dinámica, en N/m^2
+- **q_h** — presión dinámica evaluada a la altura z = h, en N/m^2
+- **q_i** — presión dinámica para la evaluación de la presión interna, en N/m^2
+- **q_p** — presión dinámica en el borde superior del parapeto, en N/m^2
+- **q_z** — presión dinámica evaluada a la altura z sobre el nivel del terreno, en N/m^2
+- **R** — factor de respuesta resonante obtenido de la expresión (1.9-12)
+- **r** — relación flecha/luz para cubiertas abovedadas
+- **R_B, R_h, R_L** — valores en las expresiones (1.9-15 a-b)
+- **R_i** — factor de reducción según la expresión (1.11-1)
+- **R_n** — valor de la expresión (1.9-13)
+- **s** — dimensión vertical de una pared libre llena o un cartel libre lleno en la Figura 4.4-1, en m
+- **V** — velocidad básica de viento obtenida de las Figuras 1.5-1A a 1.5-1D, en m/s. La velocidad básica de viento corresponde a la velocidad de ráfaga de 3 segundos a 10 m sobre el nivel del terreno para exposición de Categoría C
+- **V_i** — volumen interno no dividido, en m^3
+- **V̅_z̅** — velocidad media horaria del viento a la altura z̅, en m/s
+- **W_L** — ancho del edificio en su lado más largo en la Figura 4.5-7, en m
+- **W_S** — ancho del edificio en su lado más corto en la Figura 4.5-7, en m
+- **x** — distancia tomada desde la cima en dirección de barlovento o de sotavento en Figura 1.8-1, en m
+- **z** — altura sobre nivel del terreno, en m
+- **z̅** — altura equivalente de la estructura, en m
+- **z_g** — altura nominal de la capa límite atmosférica utilizada en este Reglamento. Sus valores se presentan en Tabla 1.9-1
+- **z_{min}** — constante de exposición en Tabla 1.9-1
+- **α** — exponente para la ley potencial de la velocidad de ráfaga de 3 seg en Tabla 1.9-1
+- **α̂** — inversa de α en Tabla 1.9-1
+- **α̅** — exponente para la ley potencial de la velocidad media horaria del viento en la expresión (1.9-16) obtenido de Tabla 1.9-1
+- **β** — relación de amortiguamiento, fracción del amortiguamiento crítico para edificios y otras estructuras
+- **γ_c** — factor de cuerda del panel para uso con paneles solares de cubierta en la expresión (4.5-6)
+- **γ_E** — factor de borde del conjunto para uso con paneles solares de cubierta en la Figura 4.5-7 y la expresión (4.5-6)
+- **γ_p** — factor de altura del parapeto para uso con paneles solares de cubierta en la expresión (4.5-6)
+- **ε** — relación del área llena al área total para paredes libre llenas, carteles llenos, carteles abiertos, caras de torres reticuladas o estructuras de celosía
+- **ε̅** — exponente para la ley potencial de la escala de longitud integral en la expresión (1.9-9) obtenido de Tabla 1.9-1
+- **η** — valor utilizado en las expresiones (1.9-15 ab), ver artículo 1.9.5
+- **θ** — ángulo del plano de la cubierta respecto a la horizontal, en grados
+- **ν** — relación altura/ancho para carteles llenos
+- **ω** — ángulo que forma el panel solar con la superficie del techo en la Figura 4.5-7, en grados
+Nota 1: En este Reglamento, a los productos (GC_p) y (GC_{pi}) se los llama coeficientes de presión externa y coeficientes de presión interna respectivamente, debido a que los valores dados en las Tablas y Figuras con el mismo nombre, incluyen al factor de efecto de ráfaga del cual no se pueden separar, tal como se aclara en los casos correspondientes.
+
+## Símbolos y aclaraciones del Comentario (no vinculante)
+
+**Comentario C 1.3.** Simbología. En estos Comentarios se utilizan los siguientes símbolos y notaciones adicionales.
+- **A_{ob}** — área promedio de terreno abierto que rodea cada obstrucción
+- **(GC_{pf})** — producto del coeficiente de presión externa equivalente y del factor de efecto de ráfaga que se usará en la determinación de las cargas de viento para sistemas principales resistentes a la fuerza del viento en edificios de baja altura. Este producto no puede ser separado
+- **n** — período de referencia, en años
+- **P_a** — probabilidad anual de que la velocidad del viento exceda una magnitud dada, (expresión (C 1.5-8))
+- **P_n** — probabilidad de exceder la velocidad de viento de diseño durante n años, (expresión (C 1.5-8))
+- **S_{ob}** — área frontal promedio presentada al viento por cada obstrucción
+- **V_t** — velocidad del viento promediada sobre t segundos (Figura C 1.5-1), en m/s
+- **V_{3600}** — velocidad media del viento promediada en 1 hora (Figura C 1.5-1), en m/s
+- **ξ** — exponente de modo

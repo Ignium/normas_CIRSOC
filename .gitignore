@@ -3,15 +3,12 @@
 __pycache__/
 *.pyc
 
-# Originales y paquetes (pesados; se obtienen del INTI o se regeneran)
+# Originales y paquetes. Los PDF no se suben: el repositorio es público y el INTI prohíbe reproducirlos
 *.pdf
 *.zip
 
 # Copia instalada de las skills
 .claude/skills/
-
-# Salidas: cada norma tiene su propio repositorio
-/salidas/
 
 # Intermedios regenerables
 /normas/**/trabajo/

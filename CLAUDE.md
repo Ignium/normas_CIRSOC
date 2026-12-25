@@ -12,7 +12,7 @@ Convierte los PDF oficiales de los reglamentos CIRSOC e INPRES-CIRSOC a Markdown
 | `normas/<id>/*.pdf`, `complementos/` | PDF oficiales (`descargar.py`) | no |
 | `normas/<id>/trabajo/` | Intermedios regenerables | no |
 | `normas/formatos.yaml` | Páginas y formato de cada PDF (generado) | sí |
-| `salidas/<id>/` | Resultado. Cada norma puede tener su propio repo git | no |
+| `salidas/<id>/` | Resultado: los `.md` y las imágenes. La 201-25 tiene además su propio repo git adentro | sí |
 
 ## Reglas
 
@@ -25,7 +25,9 @@ Convierte los PDF oficiales de los reglamentos CIRSOC e INPRES-CIRSOC a Markdown
 - **Después de tocar `pipeline/`**, ejecutar `comprobar.py` en todas las normas publicadas: tiene que dar IDÉNTICO. Con `--completo` si cambió `extraer.py` o la parte de `comun.py` que normaliza caracteres.
 - Lo que sea particular de una norma va en `norma.yaml`, no en el código.
 - **No completar nada de memoria** (ACI, AISC, ediciones anteriores). Lo que no se lee en el PDF se marca, no se adivina. Los errores del original se conservan y se señalan con «[sic]» o «Nota de transcripción».
-- No hacer commit ni push en `salidas/<id>/` sin que el usuario lo pida.
+- `salidas/` se sube al repo principal junto con la norma. Los PDF no se suben: el repo es público.
+- En el repo propio de la 201-25 (`salidas/cirsoc-201-25/.git`) no hacer commit ni push sin que el usuario lo pida.
+- Si `salidas/<id>/` tiene su propio `.git`, la primera vez se agrega con `git -C salidas/<id> ls-files | sed 's#^#salidas/<id>/#' | git update-index --add --stdin`; después alcanza con `git add`.
 
 ## Digitalizar una norma
 

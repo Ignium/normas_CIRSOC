@@ -1,0 +1,424 @@
+# Notación — CIRSOC 201-25 (artículo 2.2)
+
+*Símbolos tal como los define el artículo 2.2 del Reglamento. Los subíndices se escriben con `_` (p. ej. `A_{s,min}`, `f'_c`). Unidades SI (mm, MPa, N, N·mm). Fuente: capitulos/cap-02-simbologia-general-y-definiciones.md.*
+
+## Símbolos del Reglamento
+
+- **a** — altura del bloque de tensiones rectangular equivalente, en mm
+- **a / mc** — relación agua–materiales cementicios
+- **a_v** — luz de corte, igual a la distancia desde el punto de aplicación de una carga concentrada hasta: a) la cara del apoyo si se trata de un elemento continuo o en voladizo, o b) el centro del apoyo si se trata de un elemento simplemente apoyado, en mm
+- **A_b** — área de una barra o alambre individual, en mm^2
+- **A_{bp}** — área de la placa base de fijación en contacto con el hormigón o el mortero de inyección cuando está cargada a compresión, en mm^2
+- **A_{brg}** — área neta de apoyo de la cabeza del perno, bulón de anclaje, o barra conformada con cabeza, en mm^2
+- **A_c** — área de la sección de hormigón que resiste la transferencia del corte, en mm^2
+- **A_{cf}** — área de la mayor sección transversal total o bruta perteneciente a las dos fajas ortogonales losa–viga que se intersectan en una columna, perteneciente a una losa pretensada en dos direcciones, en mm^2
+- **A_{ch}** — área de la sección transversal de un elemento estructural, medida entre los bordes exteriores de la armadura transversal, mm^2
+- **A_{cp}** — área encerrada por el perímetro exterior de la sección transversal de hormigón, en mm^2
+- **A_{cs}** — área de la sección transversal en un extremo de un puntal en un modelo de bielas, considerada perpendicular al eje del puntal, en mm^2
+- **A_{ct}** — área de la parte de la sección transversal comprendida entre el borde traccionado por flexión y el baricentro de la sección total o bruta, en mm^2
+- **A_{cv}** — área total o bruta de la sección de hormigón limitada por el espesor del alma y la longitud de la sección en la dirección del esfuerzo de corte considerado, en el caso de tabiques, y en el caso de diafragmas, el área total o bruta de la sección de hormigón. El área total o bruta es el área total de la sección definida menos el área de cualquier abertura, en mm^2
+- **A_{ef,sl}** — área efectiva de apoyo de la llave de corte, en mm^2
+- **A_f** — área de la armadura que, en una ménsula corta, resiste el momento de diseño, en mm^2
+- **A_g** — área total o bruta de la sección de hormigón, en mm^2. En una sección hueca, es sólo el área de hormigón, y no incluye el área del o los vacíos
+- **A_h** — área total de la armadura de corte paralela a la armadura principal de tracción en una ménsula corta, mm^2
+- **A_{hs}** — área total de la sección transversal de las barras con gancho o cabeza que se desarrollan en una sección crítica, en mm^2
+- **A_j** — área efectiva de la sección transversal dentro de un nudo, medida en un plano paralelo al plano de la armadura de viga que genera corte en el nudo, en mm^2
+- **A_ℓ** — área total de la armadura longitudinal para resistir la torsión, en mm^2
+- **A_{ℓ,min}** — área mínima de la armadura longitudinal para resistir la torsión, en mm^2
+- **A_n** — área de la armadura que, en una ménsula corta, resiste el esfuerzo de restricción mayorado N_{uc}, en mm^2
+- **A_{nz}** — área de una cara de una zona nodal o de una sección que atraviesa una zona nodal, en mm^2
+- **A_{Na}** — área de influencia proyectada de un anclaje individual o grupo de anclajes adhesivos, para calcular la resistencia de adherencia en tracción, en mm^2
+- **A_{Nao}** — área de influencia proyectada de un anclaje adhesivo individual, para determinar la resistencia de adherencia en tracción, siempre que no esté limitada por la distancia al borde ni por la separación, en mm^2
+- **A_{Nc}** — área de falla proyectada del hormigón de un anclaje individual o grupo de anclajes, para la determinación de la resistencia a tracción, en mm^2
+- **A_{Nco}** — área de falla proyectada del hormigón de un anclaje individual, para la determinación de la resistencia a tracción, siempre que no esté limitada por la distancia al borde ni por la separación, en mm^2
+- **A_o** — área total encerrada por la trayectoria del flujo de corte, en mm^2
+- **A_{oh}** — área encerrada por el eje de la armadura transversal cerrada más externa, dispuesta para resistir la torsión, en mm^2
+- **A_{pd}** — área total ocupada por la vaina de postesado, el recubrimiento del acero de pretensado no adherente y la armadura de pretensado, en mm^2
+- **A_{ps}** — área de la armadura longitudinal pretensada sujeta a tracción, en mm^2
+- **A_{pt}** — área total de la armadura pretensada, en mm^2
+- **A_s** — área de la armadura longitudinal traccionada, no tesa, en mm^2
+- **A'_s** — área de la armadura comprimida, en mm^2
+- **A_{sc}** — área de la armadura principal de tracción en una ménsula corta, en mm^2
+- **A_{se,N}** — área efectiva de la sección transversal del anclaje en tracción, en mm^2
+- **A_{se,V}** — área efectiva de la sección transversal del anclaje en corte, en mm^2
+- **A_{sh}** — área total de la sección transversal de la armadura transversal, incluyendo estribos suplementarios de una rama (“crossties”), colocada dentro de la separación s y perpendicular a la dimensión b_c, en mm^2
+- **A_{si}** — área total de la armadura superficial con una separación s_i en la capa i, que atraviesa un puntal con la armadura formando un ángulo α_i, con respecto al eje del puntal, en mm^2
+- **A_{s,min}** — área mínima de la armadura de flexión, en mm^2
+- **A_{st}** — área total de la armadura longitudinal no tesa, incluyendo las barras, alambres o perfiles de acero, y excluyendo la armadura pretensada, en mm^2
+- **A_t** — área de una rama de un estribo cerrado, estribo cerrado de confinamiento o estribo de columna, que resiste la torsión en una separación s, en mm^2
+- **A_{th}** — área total de la sección transversal de los estribos o estribos cerrados que confinan las barras con gancho, en mm^2
+- **A_{tp}** — área del acero de pretensado en un tensor, en mm^2
+- **A_{tr}** — área total de toda la armadura transversal ubicada dentro de una separación s y que atraviesa el plano potencial de hendimiento a través de la armadura que está siendo anclada, en mm^2
+- **A_{ts}** — área de la armadura no tesa en un tensor, en mm^2
+- **A_{tt}** — área total de la sección transversal de los estribos o estribos cerrados que actúan como armadura de tensor paralela a las barras con cabeza, en mm^2
+- **A_v** — área de la armadura de corte en una separación s, en mm^2
+- **A_{vf}** — área de la armadura de corte por fricción, en mm^2
+- **A_{vh}** — área de la armadura de corte paralela a la armadura de tracción por flexión en una separación s_2, en mm^2
+- **A_{v,min}** — área mínima de la armadura de corte en una separación s, en mm^2
+- **A_{Vc}** — área proyectada de falla del hormigón de un anclaje individual o grupo de anclajes, para el cálculo de la resistencia al corte, en mm^2
+- **A_{Vco}** — área proyectada de falla del hormigón de un anclaje individual, para el cálculo de la resistencia al corte, siempre que no esté limitada por la influencia de una esquina, la separación, o del espesor del elemento, en mm^2
+- **A_1** — área cargada para considerar la resistencia al aplastamiento, la resistencia del puntal, y la resistencia del nodo, en mm^2
+- **A_2** — área de la base mayor del tronco de pirámide, cono o cuña achaflanada, contenida en su totalidad dentro del área de
+- **apoyo,** — y que tiene por base superior el área cargada y sus caras laterales con pendientes de 1 en vertical y 2 en horizontal, en mm^2
+- **b** — ancho del borde comprimido de la sección transversal de un elemento, en mm
+- **b_c** — dimensión de la sección transversal del núcleo del elemento medida entre los bordes externos del área compuesta de la armadura transversal A_{sh}, en mm
+- **b_f** — ancho efectivo del ala, en mm
+- **b_o** — perímetro de la sección crítica para el corte en losas y bases, en dos direcciones, en mm
+- **b_s** — ancho del puntal, en mm
+- **b_{sl}** — ancho de la llave de corte, en mm
+- **b_{slab}** — ancho efectivo de la losa, en mm
+- **b_t** — ancho de la parte de la sección transversal que contiene los estribos cerrados que resisten la torsión, en mm
+- **b_v** — ancho de la sección transversal en la superficie de contacto en la que se estudia el corte horizontal, en mm
+- **b_w** — ancho del alma de un elemento con alas, o diámetro de una sección circular, en mm
+- **b_1** — dimensión de la sección crítica de corte b_o medida en la dirección de la luz para la cual se determinaron los momentos, en mm
+- **b_2** — dimensión de la sección crítica de corte b_o medida en la dirección perpendicular a b_1, en mm
+- **B_n** — resistencia nominal al aplastamiento del área cargada, en N
+- **B_u** — carga de aplastamiento mayorada, en N
+- **c** — distancia desde la fibra comprimida extrema al eje neutro, en mm
+- **c_{ac}** — distancia crítica al borde, requerida para desarrollar la resistencia básica al desprendimiento del hormigón de un anclaje instalado en hormigón endurecido no fisurado, sin armadura suplementaria para controlar el hendimiento, en mm
+- **c_{a,max}** — distancia máxima entre el centro de un anclaje y el borde del hormigón, en mm
+- **c_{a,min}** — distancia mínima entre el centro de un anclaje y el borde del hormigón, en mm
+- **c_{a1}** — distancia entre el centro de un anclaje hasta el borde del hormigón en una dirección, en mm. Si al anclaje se le aplica un esfuerzo de corte, la distancia c_{a1} se debe considerar en la dirección del corte aplicado. Si al anclaje se le aplica tracción, la distancia c_{a1} se debe considerar como la mínima distancia a un borde. Si los anclajes sujetos a corte están ubicados en secciones estrechas de ancho limitado, ver el artículo C 17.7.2.1.2
+- **c_{a2}** — distancia desde el centro de un anclaje hasta el borde del hormigón en la dirección perpendicular a c_{a1}, en mm
+- **c_b** — el menor valor entre: (a) la distancia desde el eje de una barra o alambre, a la superficie de hormigón más próxima, y (b) la mitad de la separación entre los ejes de las barras o alambres que se están anclando, en mm
+- **c_c** — recubrimiento libre de la armadura, en mm
+- **c_{Na}** — distancia proyectada desde el centro de un vástago de anclaje, sobre un lado del anclaje, requerido para desarrollar la resistencia adherente total de un anclaje adhesivo individual, en mm
+- **c_{sl}** — distancia desde el eje de la fila de anclajes en tracción, más cercana a la llave de corte, hasta el eje de la llave de corte medida en la dirección del corte, en mm
+- **c_t** — distancia desde la cara interior de la columna al borde de la losa, medida paralelamente a c_1, pero sin exceder c_1, en mm
+- **c_1** — dimensión de la sección de una columna rectangular, o rectangular equivalente, de un capitel o de una ménsula corta, medida en la dirección de la luz para la cual se determinaron los momentos, en mm
+- **c_2** — dimensión de la sección de una columna rectangular, o rectangular equivalente, de un capitel o de una ménsula corta, medida en la dirección perpendicular a c_1, en mm
+- **C_m** — factor que relaciona el diagrama real de momentos con un diagrama equivalente de momento uniforme
+- **d** — distancia desde la fibra comprimida extrema hasta el baricentro de la armadura longitudinal traccionada, en mm
+- **d'** — distancia desde la fibra comprimida extrema hasta el baricentro de la armadura longitudinal comprimida, en mm
+- **d_a** — diámetro exterior del anclaje, o diámetro del vástago de un perno con cabeza, bulón con cabeza o bulón con gancho, en mm
+- **d'_a** — valor con que se sustituye d_a cuando se utiliza un anclaje sobredimensionado, en mm
+- **d_{agg}** — tamaño máximo nominal del agregado grueso, en mm
+- **d_b** — diámetro nominal de una barra, alambre o cordón de pretensado, en mm
+- **d_{be}** — diámetro nominal de una barra o alambre utilizado como estribo, en mm
+- **d_c** — diámetro exterior de la espiral en el caso de columnas con zunchos en espiral, en mm
+- **d_p** — distancia desde la fibra comprimida extrema hasta el baricentro de la armadura de pretensado, en mm
+- **d_{pile}** — diámetro del pilote medido en la base del cabezal, en mm
+- **D** — cargas permanentes o las solicitaciones correspondientes, en N
+- **D_s** — efecto de las cargas permanentes superpuestas
+- **D_w** — efecto de la carga permanente debida al peso propio del sistema estructural de hormigón
+- **e_h** — distancia entre la superficie interior del vástago de un bulón en J o en L y la punta exterior del mismo, en mm
+- **e'_N** — distancia entre la carga de tracción resultante que actúa sobre un grupo de anclajes cargados en tracción y el baricentro del grupo de anclajes cargados en tracción, en mm. La distancia e'_N es siempre positiva
+- **e'_V** — distancia entre la carga de corte resultante que actúa sobre un grupo de anclajes cargados con corte en la misma dirección y el baricentro del grupo de anclajes cargados con corte en la misma dirección, en mm. La distancia e'_V es siempre positiva
+- **E** — efecto provocado por las componentes horizontal y vertical de la acción sísmica
+- **E_c** — módulo de elasticidad del hormigón, en MPa
+- **E_{cb}** — módulo de elasticidad del hormigón de las vigas, en MPa
+- **E_{cs}** — módulo de elasticidad del hormigón de las losas, en MPa
+- **EI** — rigidez a flexión de un elemento comprimido, en N·mm^2
+- **(EI)_{eff}** — rigidez efectiva a flexión del elemento, en N·mm^2
+- **E_p** — módulo de elasticidad del acero de pretensado, en MPa
+- **E_s** — módulo de elasticidad del acero de la armadura no tesa, en MPa
+- **f'_c** — resistencia especificada a la compresión del hormigón, en MPa
+- **√f'_c** — raíz cuadrada de la resistencia especificada a la compresión del hormigón, en MPa
+- **f'_{ci}** — resistencia especificada a la compresión del hormigón en el momento de aplicar el tesado inicial, en MPa
+- **√f'_{ci}** — raíz cuadrada de la resistencia especificada a la compresión del hormigón en el momento de aplicar el tesado inicial, en MPa
+- **f_{ce}** — resistencia efectiva a la compresión del hormigón en un puntal o en una zona nodal, en MPa
+- **f_d** — tensión debida a la carga permanente, sin mayorar, en la fibra extrema de una sección en la cual las tensiones de tracción se producen por cargas aplicadas externamente, en MPa
+- **f_{dc}** — tensión de descompresión. Tensión en el acero de pretensado cuando la tensión en el hormigón, en coincidencia con el baricentro del acero de pretensado, es nula, en MPa
+- **f_{pc}** — tensión de compresión en el hormigón (después de que han ocurrido todas las pérdidas de pretensado) en el baricentro de la sección transversal que resiste las cargas aplicadas externamente o en la unión del alma y el ala, cuando el baricentro está ubicado dentro del ala, en MPa. (En un elemento construido en etapas, f_{pc} es la tensión de compresión resultante en el baricentro de la sección compuesta o en la unión del alma y el ala, cuando el baricentro se encuentra dentro del ala, debida tanto al pretensado como a los momentos resistidos por el elemento prefabricado actuando individualmente)
+- **f_{pe}** — tensión de compresión en el hormigón debida únicamente a las fuerzas efectivas del pretensado (después que han ocurrido todas las pérdidas de pretensado) en la fibra extrema de una sección en la cual las tensiones de tracción se producen como consecuencia de las cargas aplicadas externamente, en MPa
+- **f_{ps}** — tensión en el acero de pretensado cuando la solicitación alcanza el valor de la resistencia nominal a la flexión, en MPa
+- **f_{pu}** — resistencia a la tracción especificada del acero de pretensado (corresponde a la resistencia a la tracción de la norma IRAM- IAS), en MPa
+- **f_{py}** — tensión de fluencia especificada del acero de pretensado (corresponde al límite de fluencia al 1 % de alargamiento de la norma IRAM-IAS), en MPa
+- **f_r** — módulo de rotura del hormigón, o resistencia a la tracción por flexión del hormigón, en MPa. Es una tensión teórica de tracción correspondiente a la rotura por flexión del hormigón, calculada como si la distribución de tensiones fuera lineal
+- **f_s** — tensión de tracción en la armadura no tesa, calculada para las cargas de servicio, en MPa
+- **f'_s** — tensión de compresión en la armadura no tesa, bajo cargas mayoradas, en MPa
+- **f_{se}** — tensión efectiva en el acero de pretensado, después de que han ocurrido todas las pérdidas del pretensado, en MPa
+- **f_t** — tensión en la fibra traccionada extrema, en la zona de tracción precomprimida, determinada bajo las cargas de servicio, utilizando las propiedades de la sección total o bruta después de que han ocurrido todas las pérdidas de pretensado, en MPa
+- **f_{uta}** — resistencia a la tracción especificada del acero de los anclajes, en MPa
+- **f_y** — tensión de fluencia especificada de la armadura longitudinal no tesa, (corresponde al límite de fluencia de la norma IRAM-IAS), en MPa
+- **f_{ya}** — tensión de fluencia especificada del acero del anclaje, en MPa
+- **f_{yt}** — tensión de fluencia especificada de la armadura transversal no tesa (corresponde al límite de fluencia de la norma IRAM-IAS), en MPa
+- **F** — efecto de la carga de servicio debido a fluidos con presiones y alturas máximas bien definidas
+- **F_{nn}** — resistencia nominal en la cara de una zona nodal, en N
+- **F_{ns}** — resistencia nominal de un puntal, en N
+- **F_{nt}** — resistencia nominal de un tensor, en N
+- **F_u** — esfuerzo mayorado que actúa sobre un puntal, un tensor, un área de apoyo o una zona nodal en un modelo de bielas, en N
+- **F_{un}** — esfuerzo mayorado en la cara de un nodo, en N
+- **F_{us}** — esfuerzo mayorado a compresión en un puntal, en N
+- **F_{ut}** — esfuerzo mayorado a tracción en un tensor, en N
+- **h** — espesor o altura total de la sección transversal de un elemento, en mm
+- **h_a** — espesor del elemento en el cual hay un anclaje, medido paralelo al eje del anclaje, en mm
+- **h_{ef}** — profundidad efectiva de empotramiento del anclaje, en mm
+- **h_{ef,sl}** — profundidad efectiva de empotramiento de la llave de corte, en mm
+- **h_f** — altura del ala, en mm
+- **h_{sl}** — profundidad de empotramiento de la llave de corte, en mm
+- **h_{sx}** — altura del piso para el piso x, en mm
+- **h_u** — altura no arriostrada lateralmente en la fibra comprimida extrema de un tabique o muro pilar, en mm, equivalente a ℓ_u para elementos a compresión
+- **h_w** — altura total de un tabique desde su base hasta su extremo superior, o altura libre del segmento de tabique o muro pilar considerado, en mm
+- **H** — cargas debidas al peso y presión lateral del suelo, del agua en el suelo u otros materiales, o las solicitaciones correspondientes
+- **I** — momento de inercia de la sección con respecto al eje baricéntrico, en mm^4
+- **I_b** — momento de inercia de la sección total o bruta de una viga, con respecto al eje baricéntrico, en mm^4
+- **I_{cr}** — momento de inercia de la sección fisurada de hormigón, en mm^4
+- **I_e** — momento de inercia efectivo para el cálculo de las flechas, en mm^4
+- **I_g** — momento de inercia de la sección total o bruta del elemento de hormigón, con respecto al eje baricéntrico, sin considerar la armadura, en mm^4
+- **I_s** — momento de inercia de la sección total o bruta de la losa, con respecto al eje baricéntrico, en mm^4
+- **I_{se}** — momento de inercia de la armadura con respecto al eje baricéntrico de la sección transversal del elemento, en mm^4
+- **k** — factor de longitud efectiva para elementos comprimidos
+- **k_c** — coeficiente para la resistencia básica al desprendimiento del hormigón solicitado a tracción
+- **k_{cp}** — coeficiente para la resistencia al arrancamiento del hormigón
+- **K_{tr}** — índice de la armadura transversal, en mm
+- **ℓ** — luz de una viga o losa en una dirección; longitud libre de un voladizo, en mm
+- **ℓ_a** — longitud de empotramiento adicional de una barra o alambre más allá del eje de un apoyo, o punto de momento nulo, en mm
+- **ℓ_{be}** — longitud del elemento de borde medida desde la cara comprimida del elemento, en mm
+- **ℓ_c** — longitud de un elemento comprimido en un pórtico, medida centro a centro de los nudos del pórtico, en mm
+- **ℓ_{cb}** — longitud de arco, de una barra doblada, medida a lo largo del eje de la barra, en mm
+- **ℓ_d** — longitud de anclaje en tracción de las barras y alambres conformados, malla soldada de acero de alambre liso o conformado, o cordones pretesados, en mm
+- **ℓ_{dc}** — longitud de anclaje de las barras y alambres conformados en compresión, en mm
+- **ℓ_{db}** — longitud donde se inhibe la adherencia del acero de pretensado en el extremo del elemento, en mm
+- **ℓ_{dh}** — longitud de anclaje en tracción de las barras o alambres conformados con un gancho normal, medida desde la sección crítica hasta el extremo exterior del gancho (longitud recta embebida desde la sección crítica hasta el inicio del gancho [punto de tangencia] más el radio de doblado interno, más un diámetro de la barra o alambre), en mm
+- **ℓ_{dt}** — longitud de desarrollo en tracción de barras conformadas con cabeza, medida desde la cara de apoyo de la cabeza hacia la sección crítica, en mm
+- **ℓ_e** — longitud de apoyo de la carga de un anclaje para corte, en mm
+- **ℓ_{ext}** — extensión recta en el extremo de un gancho normal, en mm
+- **ℓ_n** — longitud de la luz libre medida entre las caras de los apoyos, en mm
+- **ℓ_{sc}** — longitud de empalme por yuxtaposición en compresión, en mm
+- **ℓ_{st}** — longitud del empalme por yuxtaposición en tracción, en mm
+- **ℓ_t** — luz del elemento sometido a la prueba de carga, en mm. (Se adopta como la luz menor de los sistemas de losas armadas en dos direcciones). La luz se define como el menor valor entre: (a) la distancia entre los ejes de los apoyos, y (b) la distancia libre entre los apoyos más el espesor h del elemento. La luz de un voladizo se debe adoptar como el doble de la distancia entre la cara del apoyo y el extremo del voladizo
+- **ℓ_{tr}** — longitud de transferencia del acero de pretensado, en mm
+- **ℓ_u** — longitud sin apoyo lateral de una columna o tabique, en mm
+- **ℓ_w** — longitud total de un tabique, o longitud del segmento de tabique o muro pilar, considerado en la dirección del esfuerzo de corte, en mm
+- **ℓ_1** — longitud de la luz en la dirección en que se determinan los momentos, medida entre los centros de los apoyos, en mm
+- **ℓ_2** — longitud de la luz en la dirección perpendicular a ℓ_1, medida entre centros de los apoyos, en mm
+- **L** — sobrecargas o las solicitaciones correspondientes
+- **L_r** — sobrecargas en las cubiertas o las solicitaciones correspondientes
+- **M_a** — momento máximo sin mayorar en un elemento, para la etapa en la que se calcula la flecha, en N·mm
+- **M_c** — momento mayorado, amplificado por los efectos de la curvatura del elemento, a ser utilizado en el diseño de un elemento comprimido, en N·mm
+- **M_{cr}** — momento de fisuración, en N·mm
+- **M_{cre}** — momento que produce fisuración por flexión en la sección debido a las cargas aplicadas externamente, en N·mm
+- **M_{max}** — máximo momento mayorado en la sección debido a las cargas aplicadas externamente, en N·mm
+- **M_n** — momento flexor resistente nominal de una sección, en N·mm
+- **M_{sa}** — momento máximo aplicado, sin mayorar, en el tabique sin incluir los efectos PΔ, en N·mm
+- **M_{sc}** — momento mayorado en la losa que es resistido por la columna en el nudo, en N·mm
+- **M_u** — momento mayorado en la sección considerada, en N·mm
+- **M_{ua}** — momento en una sección ubicada en la mitad de la altura del tabique debido a las cargas horizontales y verticales excéntricas mayoradas, sin incluir los efectos PΔ, en N·mm
+- **M_1** — el menor momento mayorado en uno de los extremos de un elemento comprimido, en N·mm
+- **M_{1ns}** — momento mayorado de un elemento comprimido, en el extremo en el cual actúa
+- **M_1,** — debido a cargas que no originan un desplazamiento lateral apreciable, y calculado mediante un análisis elástico de primer orden del pórtico, en N·mm
+- **M_{1s}** — momento mayorado de un elemento comprimido, en el extremo en el cual actúa M_1, debido a cargas que originan un desplazamiento lateral apreciable, y calculado mediante un análisis elástico de primer orden del pórtico, en N·mm
+- **M_2** — el mayor momento mayorado en uno de los extremos de un elemento comprimido. Si existe carga transversal entre los apoyos, M_2 se debe tomar como el mayor momento que ocurre en el elemento. El valor M_2 es siempre positivo, en N·mm
+- **M_{2,min}** — valor mínimo de M_2, en N·mm
+- **M_{2ns}** — momento mayorado de un elemento comprimido, en el extremo en el cual actúa M_2, debido a cargas que no originan un desplazamiento lateral apreciable, y calculado mediante un análisis elástico de primer orden del pórtico, en N·mm
+- **M_{2s}** — momento mayorado de un elemento comprimido, en el extremo en el cual actúa M_2, debido a cargas que originan un desplazamiento lateral apreciable, y calculado mediante un análisis elástico de primer orden del pórtico, en N·mm
+- **n** — en general número de unidades, tales como barras, alambres, dispositivos de anclaje de monocordones, o anclajes
+- **n_s** — número de pisos por encima de la sección crítica
+- **N_a** — resistencia nominal a la adherencia en tracción de un único anclaje adhesivo, en N
+- **N_{ag}** — resistencia nominal a la adherencia en tracción de un grupo de anclajes adhesivos, en N
+- **N_b** — resistencia básica al desprendimiento del hormigón por tracción de un único anclaje en hormigón fisurado, en N
+- **N_{ba}** — resistencia básica a la adherencia en tracción de un único anclaje adhesivo, en N
+- **N_c** — esfuerzo resultante de tracción que actúa en la parte de la sección transversal de hormigón que está sujeta a esfuerzos de tracción debido a los efectos combinados de las cargas de servicio y el pretensado efectivo, en N
+- **N_{cb}** — resistencia nominal al desprendimiento del hormigón por tracción de un único anclaje, en N
+- **N_{cbg}** — resistencia nominal al desprendimiento del hormigón por tracción de un grupo de anclajes, en N
+- **N_{cp}** — resistencia básica al arrancamiento del hormigón de un único anclaje, en N
+- **N_{cpg}** — resistencia básica al arrancamiento del hormigón de un grupo de anclajes, en N
+- **N_n** — resistencia nominal a tracción, en N
+- **N_p** — resistencia al arrancamiento por tracción de un único anclaje en hormigón fisurado, en N
+- **N_{pn}** — resistencia nominal al arrancamiento por tracción de un único anclaje, en N
+- **N_{sa}** — resistencia nominal de un único anclaje o de un anclaje individual dentro de un grupo de anclajes, en tracción, controlada por la resistencia del acero, en N
+- **N_{sb}** — resistencia al descascaramiento del recubrimiento lateral de un único anclaje, en N
+- **N_{sbg}** — resistencia al descascaramiento del recubrimiento lateral de un grupo de anclajes, en N
+- **N_u** — esfuerzo axial mayorado, normal a la sección transversal, que se produce simultáneamente con V_u o T_u. Se debe considerar positivo para compresión y negativo para tracción, en N. (N_u se debe interpretar como la carga axial de diseño para el estado límite último)
+- **N_{ua}** — esfuerzo de tracción mayorado aplicado a un anclaje o a un anclaje individual dentro de un grupo de anclajes, en N
+- **N_{ua,g}** — esfuerzo mayorado total de tracción aplicado a un grupo de anclajes, en N
+- **N_{ua,i}** — esfuerzo mayorado de tracción aplicado al anclaje que está sujeto a las tensiones más elevadas dentro de un grupo de anclajes, en N
+- **N_{ua,s}** — esfuerzo mayorado sostenido de tracción, en N
+- **N_{uc}** — esfuerzo de restricción mayorado aplicado a una conexión de apoyo que actúa perpendicular y simultáneamente con V_u, y que debe ser considerado como positivo para tracción, en N
+- **Nuc,max** — máximo esfuerzo de restricción que se puede transmitir a través de la trayectoria de carga de una conexión de apoyo, multiplicada por el factor de carga, utilizado para las sobrecargas, en combinación con otros efectos de carga mayorados, en N
+- **p_{cp}** — perímetro exterior de la sección transversal de hormigón, en mm
+- **p_h** — perímetro del eje de la armadura de torsión transversal cerrada ubicada en la posición más externa, en mm
+- **P_a** — máxima resistencia admisible a la compresión de un elemento de fundación profunda, en N
+- **P_c** — carga crítica de pandeo, en N
+- **P_n** — resistencia nominal a la compresión axial del elemento, en N
+- **P_{n,max}** — máximo valor de P_n, en N
+- **P_{nt}** — resistencia nominal a la tracción axial del elemento, en N
+- **P_{nt,max}** — máximo valor de P_{nt}, en N
+- **P_o** — resistencia nominal para carga axial, con excentricidad nula, en N
+- **P_{pu}** — fuerza de pretensado mayorada en el dispositivo de anclaje, en N
+- **P_s** — carga axial sin mayorar en la sección de diseño, (en la mitad de la altura), incluyendo los efectos del peso propio, en N
+- **P_u** — esfuerzo axial mayorado, en N. Se debe considerar positivo para compresión y negativo para tracción
+- **PΔ** — momento secundario debido al desplazamiento lateral, N·mm
+- **q_u** — carga mayorada por unidad de área, N/m^2
+- **Q** — índice de estabilidad de un piso
+- **r** — radio de giro de la sección transversal, en mm
+- **r_b** — radio del mandril de doblado interno de una barra, en mm
+- **R** — efecto de la carga de servicio por lluvia
+- **s** — separación entre centros de los elementos, tales como armadura longitudinal, armadura transversal, cordones, o anclajes, en mm
+- **s_i** — separación entre los centros de la armadura en la capa i adyacente a la superficie de un elemento, en mm
+- **s_s** — desviación estándar de la muestra, en MPa
+- **s_w** — distancia libre entre almas de vigas adyacentes, en mm
+- **s_2** — separación entre los centros de la armadura longitudinal de corte o torsión, en mm
+- **S** — efecto de las cargas de servicio por nieve
+- **S_m** — módulo resistente elástico de la sección, en mm^3
+- **S_n** — resistencia nominal a momento, corte, axial, torsión, o aplastamiento
+- **S_y** — tensión de fluencia de la conexión, en base al f_y de la parte conectada, para momento, corte, torsión, o fuerza axial, en MPa
+- **t** — espesor de la pared de una sección hueca, en mm
+- **t_f** — espesor del ala, en mm
+- **t_{sl}** — espesor de la llave de corte, en mm
+- **T** — solicitaciones de coacción y efectos provenientes de la contracción o expansión resultante de las variaciones de temperatura, fluencia lenta de los materiales componentes, contracción, cambios de humedad y asentamientos diferenciales o sus combinaciones
+- **T_{cr}** — momento de fisuración por torsión, en N·mm
+- **T_t** — carga total a utilizar en la prueba de carga, en N
+- **T_{th}** — momento de umbral de torsión, en N·mm
+- **T_n** — resistencia nominal al momento torsor, en N·mm
+- **T_u** — momento torsor mayorado en la sección, en N·mm
+- **U** — resistencia de un elemento o sección transversal requerida para resistir las cargas mayoradas o las solicitaciones correspondientes
+- **v_c** — tensión correspondiente a la resistencia nominal al corte en dos direcciones aportada por el hormigón, en MPa
+- **v_n** — tensión equivalente del hormigón correspondiente a la resistencia nominal al corte en dos direcciones de una losa o base, en MPa
+- **v_s** — tensión equivalente del hormigón correspondiente a la resistencia nominal al corte en dos direcciones aportada por la armadura, en MPa
+- **v_u** — tensión máxima de corte mayorado en dos direcciones, calculada alrededor del perímetro de una sección crítica dada, en MPa
+- **v_{uv}** — tensión de corte mayorado en la sección crítica de la losa por la acción en dos direcciones, debido a la combinación de cargas que controla, sin incluir la transferencia de momento, en MPa
+- **V_b** — resistencia básica al desprendimiento del hormigón por corte de un único anclaje en hormigón fisurado, en N
+- **V_{brg,sl}** — resistencia nominal al aplastamiento de una llave de corte en la dirección del corte, en N
+- **V_c** — resistencia nominal al corte aportada por el hormigón, en N
+- **V_{cb}** — resistencia nominal al desprendimiento del hormigón por corte de un único anclaje, en N
+- **V_{cbg}** — resistencia nominal al desprendimiento del hormigón por corte de un grupo de anclajes, en N
+- **V_{cb,sl}** — resistencia nominal al desprendimiento del hormigón por corte de un dispositivo de fijación con llaves de corte, en N
+- **V_{ci}** — resistencia nominal al corte aportada por el hormigón cuando se produce la fisuración diagonal como resultado de la combinación de corte y momento, en N
+- **V_{cp}** — resistencia nominal al arrancamiento de hormigón de un único anclaje, en N
+- **V_{cpg}** — resistencia nominal al arrancamiento de hormigón de un grupo de anclajes, en N
+- **V_{cw}** — resistencia nominal al corte aportada por el hormigón cuando se produce la fisuración diagonal como resultado de tensiones principales de tracción elevadas en el alma, en N
+- **V_d** — esfuerzo de corte en la sección, debido a la carga permanente sin mayorar, en N
+- **V_i** — esfuerzo de corte mayorado en la sección, debido a las cargas aplicadas externamente que se presentan simultáneamente con M_{max}, en N
+- **V_n** — resistencia nominal al corte, N
+- **V_{nh}** — resistencia nominal al corte horizontal, en N
+- **V_{n,x}** — resistencia al corte en la dirección x, en N
+- **V_{n,y}** — resistencia al corte en la dirección y, en N
+- **V_p** — componente vertical de la fuerza efectiva de pretensado en una sección, en N
+- **V_s** — resistencia nominal al corte aportada por la armadura de corte, en N
+- **V_{sa}** — resistencia nominal al corte de un único anclaje o de un anclaje individual dentro de un grupo de anclajes, controlada por la resistencia del acero, en N
+- **V_u** — esfuerzo de corte mayorado en la sección, en N
+- **V_{ua}** — esfuerzo de corte mayorado aplicado a un único anclaje o grupo de anclajes, en N
+- **V_{ua,g}** — esfuerzo de corte mayorado total aplicado a un grupo de anclajes, en N
+- **V_{ua,i}** — esfuerzo de corte mayorado aplicado al anclaje que está sujeto a las tensiones más elevadas dentro de un grupo de anclajes, en N
+- **V_{uh}** — esfuerzo de corte mayorado aplicado a lo largo de la superficie de contacto en un elemento de hormigón compuesto sujeto a flexión, en N
+- **V_{us}** — esfuerzo de corte horizontal mayorado en un piso, en N
+- **V_{u,x}** — esfuerzo de corte mayorado en la sección en la dirección x, en N
+- **V_{u,y}** — esfuerzo de corte mayorado en la sección en la dirección y, en N
+- **w_c** — densidad, peso unitario, del hormigón de peso normal o densidad de equilibrio del hormigón liviano, en kg/m^3
+- **w_t** — ancho efectivo de un tensor en un modelo de bielas, en mm
+- **w_u** — carga mayorada por unidad de longitud de una viga o de una losa en una dirección, en N/mm
+- **W** — carga debida al viento o las solicitaciones correspondientes
+- **y_t** — distancia desde el eje baricéntrico de la sección transversal bruta del hormigón, sin considerar la armadura, a la cara traccionada, en mm
+- **α** — ángulo que define la orientación de la armadura
+- **α_c** — coeficiente que define la contribución relativa de la resistencia del hormigón a la resistencia nominal a corte del tabique
+- **α_f** — relación entre la rigidez a flexión de la sección de una viga y la rigidez a flexión de una faja de losa, cuyo ancho está limitado lateralmente por los ejes centrales de los paños adyacentes (si los hubiera) a cada lado de la viga
+- **α_{fm}** — valor promedio de α_f para todas las vigas de borde de un paño de losa
+- **α_s** — constante que se utiliza para calcular V_c en losas y bases
+- **α_1** — ángulo mínimo entre la armadura distribuida en una dirección y un puntal
+- **β** — relación de la dimensión larga a corta: de las luces libres para losas en dos direcciones; de los lados de una columna, del área de carga concentrada o de reacción; o de los lados de una base
+- **β_b** — relación entre el área de la armadura longitudinal interrumpida en una sección y el área total de la armadura traccionada de la sección
+- **β_c** — factor de modificación de confinamiento para puntales y nodos en un modelo de bielas
+- **β_{dns}** — relación utilizada para tener en cuenta la reducción de rigidez de las columnas debido a las cargas axiales sostenidas o de larga duración
+- **β_{ds}** — relación entre el máximo esfuerzo de corte sostenido mayorado dentro de un piso y el máximo esfuerzo de corte mayorado en ese piso, asociado con la misma combinación de carga
+- **β_n** — factor que considera el efecto del anclaje de los tensores sobre la resistencia efectiva a la compresión de una zona nodal
+- **β_s** — factor que considera el efecto de la armadura de fisuración y de confinamiento, sobre la resistencia efectiva a la compresión del hormigón, en un puntal
+- **β_1** — factor que relaciona la altura del bloque de tensiones de compresión rectangular equivalente con la profundidad del eje neutro
+- **γ_f** — factor que se utiliza para determinar la fracción de momento M_{sc}, por flexión de la losa, en las uniones losa-columna
+- **γ_p** — factor que depende del tipo de acero de pretensado a utilizar
+- **γ_s** — factor que se utiliza para determinar la fracción de armadura ubicada en la faja central de la base
+- **γ_v** — factor que se utiliza para determinar la fracción de momento M_{sc} transmitido por excentricidad del corte en las uniones losacolumna
+- **δ** — factor de amplificación de momentos utilizado para reflejar los efectos de la curvatura entre los extremos del elemento comprimido
+- **δ_c** — capacidad de desplazamiento de un tabique en su parte superior, en mm
+- **δ_s** — factor de amplificación de momentos para pórticos desplazables, utilizado para reflejar el desplazamiento lateral que resulta de las cargas gravitatorias y de las cargas laterales
+- **Δ_{cr}** — desplazamiento fuera del plano, calculado a media altura del tabique, correspondiente al momento de fisuración, M_{cr}, en mm
+- **Δ_n** — desplazamiento fuera del plano, calculado a media altura del tabique, correspondiente al momento flexor resistente nominal, M_n, en mm
+- **Δ_o** — desplazamiento lateral relativo entre la parte superior e inferior de un piso debido a V_{us}, en mm
+- **Δf_p** — incremento de la tensión en la armadura pretensada debido a las cargas mayoradas, en MPa
+- **Δf_{ps}** — tensión en la armadura pretensada bajo las cargas de servicio, menos la tensión de descompresión, en MPa
+- **Δ_r** — desplazamiento residual medido 24 horas después de la remoción de la carga de
+- **prueba.** — Para la primera prueba de carga, el desplazamiento residual se mide en relación a la posición de la estructura al inicio de la prueba de carga. En la segunda prueba de carga, el desplazamiento residual se mide en relación a la posición de la estructura al inicio de la segunda prueba de carga, en mm
+- **Δ_s** — desplazamiento fuera del plano debido a las cargas de servicio, en mm
+- **Δ_u** — desplazamiento fuera del plano, calculado en la mitad de la altura de un tabique debido a las cargas mayoradas, en mm
+- **Δ_x** — deriva de piso de diseño del piso x, en mm
+- **Δ_1** — flecha máxima, durante la primera prueba de carga, medida 24 horas después de la aplicación de toda la carga de prueba, en mm
+- **Δ_2** — flecha máxima, durante la segunda prueba de carga, medida 24 horas después de la aplicación de toda la carga de prueba. El desplazamiento se mide en relación a la posición de la estructura al inicio de la segunda prueba de carga, en mm
+- **ε_t** — deformación específica neta de tracción en el acero longitudinal más traccionado, para el cálculo de la resistencia nominal, excluyendo las deformaciones generadas por el pretensado efectivo, fluencia lenta, contracción, y variación de temperatura
+- **ε_{ty}** — valor de la deformación específica neta de tracción en el acero longitudinal más traccionado, utilizado para definir una sección controlada por compresión
+- **θ** — ángulo entre el eje de un puntal, diagonal comprimida, o campo de compresión y el cordón traccionado de un elemento
+- **λ** — factor de modificación que tiene en cuenta las propiedades mecánicas reducidas del hormigón liviano, en relación con el hormigón de peso normal de igual resistencia a la compresión
+- **λ_a** — factor de modificación que tiene en cuenta la reducción de las propiedades mecánicas del hormigón liviano en algunas aplicaciones de anclaje al hormigón
+- **λ_s** — factor utilizado para modificar la resistencia al corte en base a los efectos de la altura del elemento, denominado comúnmente como factor de efecto de tamaño
+- **λ_Δ** — factor para calcular la flecha adicional debida a efectos a largo plazo
+- **μ** — coeficiente de fricción
+- **ξ** — factor que depende del tiempo para cargas de larga duración (cargas sostenidas)
+- **ρ** — cuantía de la armadura traccionada, no tesa; relación entre A_s y el área b·d
+- **ρ'** — cuantía de la armadura comprimida, no tesa; relación entre A'_s y el área b·d
+- **ρ_ℓ** — cuantía de la armadura longitudinal distribuida, referida al área total o bruta del hormigón, perpendicular a dicha armadura
+- **ρ_p** — cuantía de la armadura tesa, relación entre A_{ps} y el área b·d_p
+- **ρ_s** — relación entre el volumen de armadura del zuncho en espiral y el volumen total del núcleo confinado por el zuncho en espiral, medido desde el diámetro exterior del zuncho
+- **ρ_t** — cuantía de la armadura transversal distribuida, referida al área total o bruta del hormigón, perpendicular a dicha armadura
+- **ρ_v** — relación entre el área de estribos y el área de la superficie de contacto
+- **ρ_w** — cuantía de la armadura referida a una sección b_w·d; relación entre A_s y el área b_w·d
+- **φ** — factor de reducción de resistencia
+- **φ_p** — factor de reducción de resistencia para el momento en un elemento pretesado en la sección transversal, más cercana al extremo del elemento, donde todos los cordones están totalmente anclados
+- **τ_{cr}** — tensión de adherencia característica del anclaje adhesivo en un hormigón fisurado, en MPa
+- **τ_{uncr}** — tensión de adherencia característica del anclaje adhesivo en un hormigón no fisurado, en MPa
+- **ψ_{brg,sl}** — factor de aplastamiento de la llave de corte utilizado para modificar la resistencia al aplastamiento de las llaves de corte con base en la influencia de la carga axial
+- **ψ_c** — factor utilizado para modificar la longitud de anclaje y que depende de la resistencia del hormigón
+- **ψ_{c,N}** — factor que se utiliza para modificar la resistencia a la tracción de los anclajes y que depende de la presencia o ausencia de fisuras en el hormigón
+- **ψ_{c,P}** — factor que se utiliza para modificar la resistencia al arrancamiento por tracción de los anclajes y que depende de la presencia o ausencia de fisuras en el hormigón
+- **ψ_{c,V}** — factor que se utiliza para modificar la resistencia al corte de los anclajes y que depende de la presencia o ausencia de fisuras en el hormigón, y de la presencia o ausencia de armadura suplementaria
+- **ψ_{cp,N}** — factor que se utiliza para modificar la resistencia a la tracción de los anclajes incorporados al hormigón endurecido, que se han de utilizar en hormigón no fisurado sin armadura suplementaria, para tener en cuenta las tensiones de tracción por hendimiento
+- **ψ_{cp,Na}** — factor utilizado para modificar la resistencia a la tracción de los anclajes adhesivos utilizados en hormigón no fisurado y sin armadura suplementaria, para tener en cuenta las tensiones de tracción por hendimiento causadas por la instalación
+- **ψ_e** — factor que se utiliza para modificar la longitud de anclaje y que depende del revestimiento de las armaduras
+- **ψ_{ec,N}** — factor que se utiliza para modificar la resistencia a la tracción de los anclajes y que depende de la excentricidad de las cargas aplicadas
+- **ψ_{ec,Na}** — factor que se utiliza para modificar la resistencia a la tracción de los anclajes adhesivos y que depende de la excentricidad de las cargas aplicadas
+- **ψ_{ec,V}** — factor que se utiliza para modificar la resistencia al corte de los anclajes y que depende de la excentricidad de las cargas aplicadas
+- **ψ_{ed,N}** — factor que se utiliza para modificar la resistencia a la tracción de los anclajes y que depende de la proximidad a los bordes del elemento de hormigón
+- **ψ_{ed,Na}** — factor que se utiliza para modificar la resistencia a la tracción de los anclajes adhesivos y que depende de la proximidad a los bordes del elemento de hormigón
+- **ψ_{ed,V}** — factor que se utiliza para modificar la resistencia al corte de los anclajes y que depende de su proximidad a los bordes del elemento de hormigón
+- **ψ_g** — factor que se utiliza para modificar la longitud de anclaje y que depende del grado de la armadura
+- **ψ_{h,V}** — factor que se utiliza para modificar la resistencia al corte de los anclajes colocados en elementos de hormigón con h_a < 1,5c_{a1}
+- **ψ_o** — factor que se utiliza para modificar la longitud de anclaje de las barras con gancho o cabeza, y que depende del recubrimiento lateral y confinamiento
+- **ψ_p** — factor que se utiliza para modificar la longitud de anclaje de las barras de armadura con cabeza, y que depende de la armadura de estribos cerrados paralelos
+- **ψ_r** — factor que se utiliza para modificar la longitud de anclaje y que depende de la armadura de confinamiento
+- **ψ_s** — factor que se utiliza para modificar la longitud de anclaje y que depende del diámetro de la armadura
+- **ψ_t** — factor que se utiliza para modificar la longitud de anclaje y que depende de la ubicación de la armadura en la zona traccionada
+- **ψ_w** — factor que se utiliza para modificar la longitud de anclaje de las mallas de acero soldadas de alambres conformados en la zona traccionada
+
+## Símbolos y aclaraciones del Comentario (no vinculante)
+
+**Comentario C 2.2.** Simbología general.
+- **c'_{a1}** — valor límite de c_{a1} cuando los anclajes están ubicados a menos de 1,5c_{a1} de tres o más bordes, en mm. Ver la Figura C 17.7.2.1.2
+- **C** — fuerza de compresión que actúa en una zona nodal, en N
+- **d_{burst}** — distancia desde el dispositivo de anclaje al baricentro de la fuerza de desgarramiento del hormigón, T_{burst}, en mm
+- **D_i** — componente de compresión diagonal de la resistencia al corte en el hormigón, en N
+- **e_{anc}** — excentricidad (considerada como positiva) del dispositivo de anclaje o de un grupo de dispositivos poco separados en la dirección considerada, con respecto al baricentro de la sección, en mm
+- **f_{si}** — tensión en la capa i de la armadura superficial, en MPa
+- **h_{anc}** — dimensión del dispositivo de anclaje o de un grupo de dispositivos poco separados en la dirección de hendimiento (desgarramiento) considerada, en mm
+- **h'_{ef}** — valor límite de h_{ef} cuando los anclajes están ubicados a menos de 1,5h_{ef} de tres o más bordes, en mm; ver la Figura C 17.6.2.1.2
+- **K_t** — rigidez torsional de un elemento sujeto a torsión; momento por unidad de rotación
+- **K_{05}** — coeficiente relacionado con el percentil 5
+- **ℓ_{anc}** — longitud en la cual se debe anclar un tensor, en mm
+- **ℓ_b** — ancho del apoyo, en mm
+- **M** — momento que actúa sobre un anclaje o grupo de anclajes, en N·mm
+- **M_d** — momento debido a la carga permanente sin mayorar, en N·mm
+- **n_t** — número de filetes de rosca por mm
+- **N** — esfuerzo de tracción que actúa sobre un anclaje o grupo de anclajes, en N
+- **N_i** — fuerza resultante de tracción axial en la sección, en N
+- **p_o** — perímetro del área A_o, en mm
+- **Pδ** — momento secundario debido a la esbeltez del elemento individual, en N·mm
+- **q** — flujo de corte, en N/mm
+- **R** — reacción, en N
+- **T** — esfuerzo de tracción que actúa sobre una zona nodal en un modelo de bielas, en N (T también se utiliza para definir las solicitaciones de coacción y efectos provenientes de la contracción o expansión resultante de las variaciones de temperatura, fluencia lenta de los materiales componentes, contracción, cambios de humedad y asentamientos diferenciales o las combinaciones de carga definidas en el artículo 5.3.6)
+- **T_{burst}** — esfuerzo de tracción en la zona general, que actúa adelante del dispositivo de anclaje causado por la propagación de la fuerza del anclaje, en N
+- **V** — esfuerzo de corte que actúa sobre un anclaje o grupo de anclajes, en N
+- **V_{||}** — esfuerzo máximo de corte que puede ser aplicado en la dirección paralela al borde, en N
+- **V_⊥** — esfuerzo máximo de corte que puede ser aplicado en la dirección perpendicular al borde, en N
+- **w_s** — ancho de un puntal perpendicular a su eje, mm
+- **w_t** — ancho efectivo de hormigón que rodea a un tensor, utilizado para dimensionar la zona nodal, en mm
+- **w_{t,max}** — ancho efectivo máximo del hormigón que rodea a un tensor, en mm
+- **W_a** — carga de viento a nivel de servicio, en N
+- **α_f** — = E_{cb} I_b
+- **E_{cs}** — I_s
+- **Δf_{pt}** — diferencia entre la tensión que puede ser desarrollada en la armadura pretensada en la sección bajo consideración y la tensión requerida para resistir los momentos flexores mayorados en la sección, M_u / φ, en MPa
+- **ε_{cu}** — máxima deformación específica en la fibra extrema más comprimida del hormigón
+- **ε_s** — deformación específica del acero
+- **ε_y** — deformación específica de fluencia del acero
+- **λ** — en la mayoría de los casos, la reducción en las propiedades mecánicas se debe a la menor relación entre la resistencia a la tracción y la resistencia a la compresión del hormigón liviano con respecto al del hormigón de peso normal. Hay casos en el Reglamento donde λ se utiliza como un modificador para reducir el comportamiento esperado del hormigón liviano cuando la reducción no está relacionada directamente con la resistencia a la tracción
+- **ς** — símbolo del exponente en la ecuación de interacción de la fuerza de tracción/corte
+- **φ_K** — factor de reducción de rigidez
+- **σ** — tensión de compresión nominal en la fibra extrema del borde de un tabique de hormigón, en MPa
+- **τ** — tensión de corte, en MPa
