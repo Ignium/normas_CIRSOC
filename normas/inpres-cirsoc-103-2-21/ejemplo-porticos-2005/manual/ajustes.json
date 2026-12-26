@@ -1,0 +1,533 @@
+{
+ "p026U1": {
+  "eliminar": true
+ },
+ "p028U1": {
+  "y1": 695.0,
+  "x1": 513.0
+ },
+ "p029U1": {
+  "tipo": "tabla"
+ },
+ "p030U2": {
+  "y1": 453.0,
+  "orden": 545.0
+ },
+ "p030U3": {
+  "eliminar": true
+ },
+ "p035U2": {
+  "x1": 283.0,
+  "y1": 637.0
+ },
+ "p036U3": {
+  "tipo": "tabla"
+ },
+ "p037U1": {
+  "tipo": "tabla"
+ },
+ "p039U2": {
+  "tipo": "tabla"
+ },
+ "p040U51": {
+  "nueva": "ecuacion",
+  "x0": 216.0,
+  "y0": 402.0,
+  "x1": 300.0,
+  "y1": 443.0
+ },
+ "p041U1": {
+  "y1": 246.0
+ },
+ "p041U51": {
+  "nueva": "ecuacion",
+  "x0": 216.0,
+  "y0": 402.0,
+  "x1": 285.0,
+  "y1": 443.0
+ },
+ "p042U1": {
+  "tipo": "tabla"
+ },
+ "p043U2": {
+  "eliminar": true
+ },
+ "p044U2": {
+  "y1": 730.0
+ },
+ "p048U1": {
+  "tipo": "figura"
+ },
+ "p080U1": {
+  "x0": 145.0,
+  "y0": 440.0,
+  "x1": 533.0,
+  "y1": 700.0
+ },
+ "p080U2": {
+  "eliminar": true
+ },
+ "p080U3": {
+  "eliminar": true
+ },
+ "p080U4": {
+  "eliminar": true
+ },
+ "p080U5": {
+  "eliminar": true
+ },
+ "p080U6": {
+  "eliminar": true
+ },
+ "p080U7": {
+  "eliminar": true
+ },
+ "p091U1": {
+  "tipo": "tabla"
+ },
+ "p092U1": {
+  "tipo": "tabla"
+ },
+ "p093U1": {
+  "eliminar": true
+ },
+ "p095U1": {
+  "eliminar": true
+ },
+ "p098U10": {
+  "eliminar": true
+ },
+ "p102U4": {
+  "eliminar": true
+ },
+ "p102U5": {
+  "eliminar": true
+ },
+ "p102U6": {
+  "eliminar": true
+ },
+ "p103U1": {
+  "eliminar": true
+ },
+ "p103U2": {
+  "eliminar": true
+ },
+ "p104U1": {
+  "tipo": "tabla"
+ },
+ "p105U3": {
+  "eliminar": true
+ },
+ "p105U4": {
+  "eliminar": true
+ },
+ "p106U3": {
+  "eliminar": true
+ },
+ "p106U4": {
+  "eliminar": true
+ },
+ "p106U5": {
+  "eliminar": true
+ },
+ "p106U8": {
+  "eliminar": true
+ },
+ "p111U1": {
+  "eliminar": true
+ },
+ "p111U2": {
+  "eliminar": true
+ },
+ "p111U3": {
+  "eliminar": true
+ },
+ "p114U3": {
+  "eliminar": true
+ },
+ "p114U4": {
+  "eliminar": true
+ },
+ "p114U5": {
+  "eliminar": true
+ },
+ "p116U1": {
+  "tipo": "tabla"
+ },
+ "p117U13": {
+  "eliminar": true
+ },
+ "p117U4": {
+  "eliminar": true
+ },
+ "p117U6": {
+  "eliminar": true
+ },
+ "p117U8": {
+  "eliminar": true
+ },
+ "p118U1": {
+  "eliminar": true
+ },
+ "p118U2": {
+  "eliminar": true
+ },
+ "p118U3": {
+  "eliminar": true
+ },
+ "p118U4": {
+  "eliminar": true
+ },
+ "p118U5": {
+  "eliminar": true
+ },
+ "p118U9": {
+  "eliminar": true
+ },
+ "p121U3": {
+  "eliminar": true
+ },
+ "p121U6": {
+  "eliminar": true
+ },
+ "p123U1": {
+  "tipo": "tabla"
+ },
+ "p124U1": {
+  "tipo": "tabla"
+ },
+ "p125U1": {
+  "tipo": "tabla"
+ },
+ "p126U1": {
+  "tipo": "tabla"
+ },
+ "p127U1": {
+  "tipo": "tabla"
+ },
+ "p128U1": {
+  "tipo": "tabla"
+ },
+ "p129U1": {
+  "tipo": "tabla"
+ },
+ "p130U1": {
+  "tipo": "tabla"
+ },
+ "p131U1": {
+  "tipo": "tabla"
+ },
+ "p132U1": {
+  "tipo": "tabla"
+ },
+ "p133U1": {
+  "tipo": "tabla"
+ },
+ "p134U1": {
+  "tipo": "tabla"
+ },
+ "p135U1": {
+  "tipo": "tabla"
+ },
+ "p136U1": {
+  "tipo": "tabla"
+ },
+ "p137U1": {
+  "tipo": "tabla"
+ },
+ "p138U1": {
+  "tipo": "tabla"
+ },
+ "p139U1": {
+  "eliminar": true
+ },
+ "p139U2": {
+  "eliminar": true
+ },
+ "p146U2": {
+  "eliminar": true
+ },
+ "p150U1": {
+  "eliminar": true
+ },
+ "p151U1": {
+  "tipo": "tabla"
+ },
+ "p152U1": {
+  "tipo": "tabla"
+ },
+ "p153U1": {
+  "eliminar": true
+ },
+ "p154U1": {
+  "tipo": "tabla"
+ },
+ "p155U1": {
+  "tipo": "tabla"
+ },
+ "p158U1": {
+  "tipo": "tabla"
+ },
+ "p159U1": {
+  "tipo": "tabla"
+ },
+ "p160U1": {
+  "eliminar": true
+ },
+ "p161U1": {
+  "tipo": "tabla"
+ },
+ "p162U9": {
+  "eliminar": true
+ },
+ "p163U1": {
+  "tipo": "tabla"
+ },
+ "p171U1": {
+  "tipo": "tabla"
+ },
+ "p172U1": {
+  "tipo": "tabla"
+ },
+ "p173U1": {
+  "tipo": "tabla"
+ },
+ "p176U1": {
+  "eliminar": true
+ },
+ "p179U6": {
+  "eliminar": true
+ },
+ "p180U7": {
+  "eliminar": true
+ },
+ "p181U4": {
+  "eliminar": true
+ },
+ "p182U1": {
+  "tipo": "tabla"
+ },
+ "p183U1": {
+  "tipo": "tabla"
+ },
+ "p184U1": {
+  "tipo": "tabla"
+ },
+ "p186U5": {
+  "eliminar": true
+ },
+ "p186U6": {
+  "eliminar": true
+ },
+ "p186U8": {
+  "eliminar": true
+ },
+ "p189U1": {
+  "eliminar": true
+ },
+ "p191U4": {
+  "eliminar": true
+ },
+ "p193U6": {
+  "eliminar": true
+ },
+ "p194U7": {
+  "eliminar": true
+ },
+ "p198U4": {
+  "eliminar": true
+ },
+ "p199U1": {
+  "tipo": "tabla"
+ },
+ "p200U1": {
+  "tipo": "tabla"
+ },
+ "p201U1": {
+  "tipo": "tabla"
+ },
+ "p202U1": {
+  "tipo": "tabla"
+ },
+ "p204U1": {
+  "tipo": "tabla"
+ },
+ "p207U1": {
+  "tipo": "tabla"
+ },
+ "p207U2": {
+  "tipo": "tabla"
+ },
+ "p208U1": {
+  "tipo": "tabla"
+ },
+ "p208U2": {
+  "tipo": "tabla"
+ },
+ "p210U1": {
+  "tipo": "tabla"
+ },
+ "p213U8": {
+  "tipo": "tabla"
+ },
+ "p214U1": {
+  "tipo": "tabla"
+ },
+ "p217U1": {
+  "eliminar": true
+ },
+ "p217U6": {
+  "eliminar": true
+ },
+ "p220U2": {
+  "eliminar": true
+ },
+ "p222U1": {
+  "eliminar": true
+ },
+ "p222U6": {
+  "eliminar": true
+ },
+ "p225U1": {
+  "eliminar": true
+ },
+ "p225U51": {
+  "nueva": "ecuacion",
+  "x0": 214.0,
+  "y0": 147.0,
+  "x1": 388.0,
+  "y1": 171.0
+ },
+ "p225U52": {
+  "nueva": "ecuacion",
+  "x0": 136.0,
+  "y0": 236.0,
+  "x1": 488.0,
+  "y1": 258.0
+ },
+ "p225U53": {
+  "nueva": "ecuacion",
+  "x0": 166.0,
+  "y0": 484.0,
+  "x1": 420.0,
+  "y1": 524.0
+ },
+ "p225U54": {
+  "nueva": "ecuacion",
+  "x0": 166.0,
+  "y0": 607.0,
+  "x1": 414.0,
+  "y1": 646.0
+ },
+ "p226U3": {
+  "eliminar": true
+ },
+ "p229U1": {
+  "eliminar": true
+ },
+ "p229U6": {
+  "eliminar": true
+ },
+ "p231U5": {
+  "eliminar": true
+ },
+ "p232U5": {
+  "eliminar": true
+ },
+ "p236U1": {
+  "tipo": "tabla"
+ },
+ "p237U1": {
+  "tipo": "tabla"
+ },
+ "p238U1": {
+  "tipo": "tabla"
+ },
+ "p239U1": {
+  "eliminar": true
+ },
+ "p239U10": {
+  "eliminar": true
+ },
+ "p239U4": {
+  "eliminar": true
+ },
+ "p239U6": {
+  "eliminar": true
+ },
+ "p240U7": {
+  "eliminar": true
+ },
+ "p243U6": {
+  "eliminar": true
+ },
+ "p247U1": {
+  "tipo": "tabla"
+ },
+ "p248U1": {
+  "tipo": "tabla"
+ },
+ "p254U3": {
+  "eliminar": true
+ },
+ "p256U1": {
+  "tipo": "tabla"
+ },
+ "p257U1": {
+  "tipo": "tabla"
+ },
+ "p278U1": {
+  "tipo": "tabla"
+ },
+ "p278U2": {
+  "tipo": "tabla"
+ },
+ "p279U1": {
+  "tipo": "tabla"
+ },
+ "p279U2": {
+  "tipo": "tabla"
+ },
+ "p280U1": {
+  "tipo": "tabla"
+ },
+ "p280U2": {
+  "tipo": "tabla"
+ },
+ "p281U1": {
+  "tipo": "tabla"
+ },
+ "p281U2": {
+  "tipo": "tabla"
+ },
+ "p281U3": {
+  "tipo": "tabla"
+ },
+ "p282U1": {
+  "tipo": "tabla"
+ },
+ "p283U2": {
+  "tipo": "tabla"
+ },
+ "p284U2": {
+  "tipo": "tabla"
+ },
+ "p285U2": {
+  "tipo": "tabla"
+ },
+ "p286U2": {
+  "tipo": "tabla"
+ },
+ "p287U1": {
+  "tipo": "tabla"
+ },
+ "p287U2": {
+  "tipo": "tabla"
+ },
+ "p288U1": {
+  "tipo": "tabla"
+ },
+ "p288U2": {
+  "tipo": "tabla"
+ }
+}

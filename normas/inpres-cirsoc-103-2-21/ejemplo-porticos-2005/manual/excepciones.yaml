@@ -1,0 +1,61 @@
+# Hallazgos de verificar.py revisados contra el PDF
+- {control: texto, clave: "p26:superficiecubiertaaproximadade678500msie", motivo: "m^2 y subíndices desordenados en la extracción; corregido contra el PDF"}
+- {control: texto, clave: "p26:hormigonfcfc45mpa25mpaparazonasismica420", motivo: "m^2 y subíndices desordenados en la extracción; corregido contra el PDF"}
+- {control: texto, clave: "p30:2contrapisohosimplee005mpromedio110knm2d", motivo: "«Detalle losa» es el rótulo del dibujo; va en la descripción de la figura"}
+- {control: texto, clave: "p30:detallelosaii", motivo: "«Detalle losa» es el rótulo del dibujo; va en la descripción de la figura"}
+- {control: texto, clave: "p30:3aislaciontermicae010mpromedio100knm2det", motivo: "«Detalle losa» es el rótulo del dibujo; va en la descripción de la figura"}
+- {control: texto, clave: "p43:dondeδkδsonlosdesplazamientoshorizontale", motivo: "faltaba el subíndice de δ_{k−1}; corregido contra el PDF"}
+- {control: texto, clave: "p50:efectivosidecolumnase", motivo: "el subíndice de I_e salía al final del renglón; está en su lugar"}
+- {control: texto, clave: "p102:f420mpatensiondefluenciaespecificadadela", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p102:aarmaduralongitudinalinferiorenvigasmms", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p111:momentosdesobrerresistenciambdelasvigas", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p114:sinembargoacausadelaredistribuciondemome", motivo: "faltaban superíndices, una comilla de apertura y la q de «que»; corregido contra el PDF"}
+- {control: texto, clave: "p114:lasplanillasdesobrerresistenciaflexional", motivo: "faltaban superíndices, una comilla de apertura y la q de «que»; corregido contra el PDF"}
+- {control: texto, clave: "p117:considerarelefectodelascargasgravitatori", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p118:considerandoelefectodelasmismasmeymesere", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p118:uniendoconunarectalosvalorescorrespondie", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p118:seobtienenlosvaloresalosejesdecolumnasmy", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p118:conociendolsedetermina", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p121:porlotantomeresulta", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p139:pormcymnmientrasquelacorrespondientealai", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p139:mcymnseindicanparacadabarralaslongitudes", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p141:ydesobrerresistenciamcmcoknmo", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p150:integracionaloscorrespondientesalasvigas", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p160:cuandolatensionnominaldecorteexceda0252r", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p162:seccionesnecesariasavyadearmaduratransve", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p179:direccionyydeanalisislosvaloresalosejesd", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p186:losvaloresdemcorrespondientesalosdiferen", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p186:losvaloresdevymomdediseno", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p186:uuured", motivo: "subíndices que la extracción deja en un renglón aparte; están en su símbolo"}
+- {control: texto, clave: "p186:sobrerresistenciamemedelasv148v548yv1048", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p189:σve43667kn32251kn31065kn24616knoc3", motivo: "el superíndice o(C3) salía al final del renglón; está en su lugar"}
+- {control: texto, clave: "p190:σve32251kn31065kn9947kno403", motivo: "el superíndice o(C…) salía al final del renglón; está en su lugar"}
+- {control: texto, clave: "p190:σve41260kn3850kn3288kn8456knoc3", motivo: "el superíndice o(C…) salía al final del renglón; está en su lugar"}
+- {control: texto, clave: "p190:σve3850kn3288kn3414knoc403", motivo: "el superíndice o(C…) salía al final del renglón; está en su lugar"}
+- {control: texto, clave: "p194:carga12d05levehlosvaloresdepeopeopgypupa", motivo: "faltaban los subíndices x e y; corregido contra el PDF"}
+- {control: texto, clave: "p205:pn09725mpa5625009820mm420mpa9820mm10223", motivo: "los exponentes salían al final del renglón; están en su lugar"}
+- {control: texto, clave: "p217:p18289knresultadelaexpresion2324", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p217:numax", motivo: "subíndices que la extracción deja en un renglón aparte; están en su símbolo"}
+- {control: texto, clave: "p220:conp18289knresultadelaexpresion2326", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p222:p121knresultadelaexpresion2324", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p222:numax", motivo: "subíndices que la extracción deja en un renglón aparte; están en su símbolo"}
+- {control: texto, clave: "p226:numax", motivo: "subíndices que la extracción deja en un renglón aparte; están en su símbolo"}
+- {control: texto, clave: "p229:p156knresultadelaexpresion2324", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p229:numax", motivo: "subíndices que la extracción deja en un renglón aparte; están en su símbolo"}
+- {control: texto, clave: "p231:coexistenteconp156knresultadelaexpresion", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p232:numax", motivo: "subíndices que la extracción deja en un renglón aparte; están en su símbolo"}
+- {control: texto, clave: "p239:paraelcalculodelesfuerzodecortevdediseno", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p239:cargaaxialdecompresionmaximapylacuantiad", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p239:conlosvaloresdep50474knyρ00175cuantia3", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p239:umaxt", motivo: "subíndices que la extracción deja en un renglón aparte; están en su símbolo"}
+- {control: texto, clave: "p239:elesfuerzodecortevinducidoporelefectosis", motivo: "la extracción pierde o separa el subíndice o superíndice del símbolo; corregido contra el PDF"}
+- {control: texto, clave: "p240:numax", motivo: "subíndices que la extracción deja en un renglón aparte; están en su símbolo"}
+- {control: texto, clave: "p243:numax", motivo: "subíndices que la extracción deja en un renglón aparte; están en su símbolo"}
+- {control: texto, clave: "p281:fresistenciaespecificadaalacompresiondel", motivo: "subíndices y signo ≤ fuera de lugar en la extracción; corregido contra el PDF"}
+- {control: texto, clave: "p283:parabarrascond32mmconrecubrimientolatera", motivo: "subíndices y signo ≤ fuera de lugar en la extracción; corregido contra el PDF"}
+- {control: texto, clave: "p284:parabarrascond32mmconganchosconfinadosve", motivo: "subíndices y signo ≤ fuera de lugar en la extracción; corregido contra el PDF"}
+- {control: texto, clave: "p284:anclajelnomasde3ddhb", motivo: "subíndices y signo ≤ fuera de lugar en la extracción; corregido contra el PDF"}
+- {control: texto, clave: "p285:parabarrascond32mmconrecubrimientolatera", motivo: "subíndices y signo ≤ fuera de lugar en la extracción; corregido contra el PDF"}
+- {control: texto, clave: "p285:parabarrascond32mmconganchosconfinadosve", motivo: "subíndices y signo ≤ fuera de lugar en la extracción; corregido contra el PDF"}
+- {control: texto, clave: "p285:estribosseparadosalolargodelalongitudtot", motivo: "subíndices y signo ≤ fuera de lugar en la extracción; corregido contra el PDF"}
+- {control: numeros, clave: "p181U3", motivo: "la fórmula está en la transcripción anterior, unida a su renglón"}

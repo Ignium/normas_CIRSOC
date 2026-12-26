@@ -1,0 +1,1008 @@
+[
+ {
+  "archivo": "00",
+  "contiene": "aplicación práctica de la Parte II",
+  "buscar": "II,” Cons",
+  "reemplazar": "II, “Cons"
+ },
+ {
+  "archivo": "00",
+  "contiene": "aplicación práctica de la Parte II",
+  "unir": true
+ },
+ {
+  "archivo": "00",
+  "contiene": "se indican como “R.I.”",
+  "buscar": "INPRES- CIRSOC",
+  "reemplazar": "INPRES-CIRSOC"
+ },
+ {
+  "archivo": "01",
+  "contiene": "altura máxima de 32,5 m y una 2",
+  "unir": true
+ },
+ {
+  "archivo": "01",
+  "contiene": "altura máxima de 32,5 m y una 2",
+  "buscar": "una 2   superficie cubierta aproximada de 6785,00 m,",
+  "reemplazar": "una superficie cubierta aproximada de 6785,00 m^2,"
+ },
+ {
+  "archivo": "01",
+  "contiene": "Factor de Riesgo",
+  "buscar": "γ_d_= 1",
+  "reemplazar": "γ_d = 1"
+ },
+ {
+  "archivo": "01",
+  "contiene": "Hormigón:^",
+  "linea": "**[1.2.1., R.II.]** Hormigón: f'_c = 25 MPa (Para zona sísmica 4: 20 MPa ≤ f'_c ≤ 45 MPa)"
+ },
+ {
+  "archivo": "01",
+  "contiene": "Acero: f_y",
+  "linea": "**[1.2.2., R.II.]** Acero: f_y = 420 MPa; f_{yt} = 420 MPa (Para todas las zonas sísmicas: f_y ≤ 420 MPa; f_{yt} ≤ 420 MPa o f_{yt} ≤ 500 MPa)"
+ },
+ {
+  "archivo": "01",
+  "contiene": "Detalle losa I  ",
+  "buscar": " Detalle losa I",
+  "reemplazar": ""
+ },
+ {
+  "archivo": "01",
+  "contiene": "Detalle losa III",
+  "buscar": " Detalle losa III",
+  "reemplazar": ""
+ },
+ {
+  "archivo": "01",
+  "contiene": "II –Rellanos",
+  "buscar": "–R",
+  "reemplazar": "– R"
+ },
+ {
+  "archivo": "01",
+  "contiene": "**Detalle losa II**",
+  "linea": null
+ },
+ {
+  "archivo": "01",
+  "contiene": "Sobrecarga 4,00",
+  "buscar": " Sobrecarga 4,00 kN/m^2",
+  "reemplazar": "  \nSobrecarga 4,00 kN/m^2"
+ },
+ {
+  "archivo": "01",
+  "contiene": "**[CIRSOC 101]**",
+  "buscar": "[CIRSOC 101]",
+  "reemplazar": "[CIRSOC 101-2005]"
+ },
+ {
+  "archivo": "01",
+  "contiene": "**[CIRSOC 201]**",
+  "linea": "**[CIRSOC 201-2005]**"
+ },
+ {
+  "archivo": "01",
+  "contiene": "exp osición",
+  "buscar": "exp osición",
+  "reemplazar": "exposición"
+ },
+ {
+  "archivo": "02",
+  "contiene": "i =1",
+  "linea": null,
+  "exacta": true
+ },
+ {
+  "archivo": "02",
+  "contiene": "se obtienen de la Tabla 6",
+  "unir": true
+ },
+ {
+  "archivo": "02",
+  "contiene": "se obtienen de la Tabla 6",
+  "buscar": "**(R.I.).**",
+  "reemplazar": "(R.I.)."
+ },
+ {
+  "archivo": "02",
+  "contiene": "±α%Sismo Dirección 2",
+  "buscar": "±α%Sismo",
+  "reemplazar": "± α% Sismo"
+ },
+ {
+  "archivo": "02",
+  "contiene": "±α%Sismo Dirección 1",
+  "buscar": "±α%Sismo",
+  "reemplazar": "± α% Sismo"
+ },
+ {
+  "archivo": "02",
+  "contiene": "donde δ_k, δ son",
+  "buscar": "δ_k, δ son los desplazamientos horizontales totales correspondientes a los k −1",
+  "reemplazar": "δ_k, δ_{k−1} son los desplazamientos horizontales totales correspondientes a los"
+ },
+ {
+  "archivo": "02",
+  "contiene": "donde δ_k, δ_{k−1} son",
+  "unir": true
+ },
+ {
+  "archivo": "02",
+  "contiene": "Además, en el artículo 11.4.",
+  "unir": true
+ },
+ {
+  "archivo": "03",
+  "contiene": "se ha empleado el factor",
+  "buscar": "\" f\"",
+  "reemplazar": "\"f\""
+ },
+ {
+  "archivo": "03",
+  "contiene": "entre el ancho de colaboración",
+  "buscar": "\" b\"",
+  "reemplazar": "\"b\""
+ },
+ {
+  "archivo": "03",
+  "contiene": "entre el ancho de colaboración",
+  "buscar": "\" b_w\"",
+  "reemplazar": "\"b_w\"."
+ },
+ {
+  "archivo": "03",
+  "contiene": "se ha empleado el factor",
+  "unir": true
+ },
+ {
+  "archivo": "03",
+  "contiene": "INERCIA EFECTIVOS (Ie)",
+  "buscar": "(Ie)",
+  "reemplazar": "(I_e)"
+ },
+ {
+  "archivo": "03",
+  "contiene": "EFECTIVOS (I) DE COLUMNAS",
+  "linea": "**EFECTIVOS (I_e) DE COLUMNAS**"
+ },
+ {
+  "archivo": "03",
+  "contiene": "porti cos",
+  "buscar": "porti cos Y 4",
+  "reemplazar": "pórticos Y4"
+ },
+ {
+  "archivo": "03",
+  "contiene": "verifica•",
+  "buscar": "verifica•",
+  "reemplazar": "verifica"
+ },
+ {
+  "archivo": "03",
+  "contiene": "ESTADO I:",
+  "buscar": "\" D\"",
+  "reemplazar": "\"D\""
+ },
+ {
+  "archivo": "03",
+  "contiene": "ESTADO II:",
+  "buscar": "\" L\"",
+  "reemplazar": "\"L\""
+ },
+ {
+  "archivo": "03",
+  "contiene": "las Tablas 2-1;2-2",
+  "buscar": "2-1;2-2",
+  "reemplazar": "2-1; 2-2"
+ },
+ {
+  "archivo": "04",
+  "contiene": "igualdad (promedio)",
+  "buscar": "momentos M y M a",
+  "reemplazar": "momentos M^{(+)} y M^{(−)} a"
+ },
+ {
+  "archivo": "04",
+  "contiene": "+ Ev + E)_H",
+  "buscar": "(1.2 D + 0.5 L + Ev + E)_H",
+  "reemplazar": "(1.2 D + 0.5 L + Ev + E⃗_H)"
+ },
+ {
+  "archivo": "05",
+  "contiene": "f = 420MPa (tensión",
+  "buscar": "f = 420",
+  "reemplazar": "f_y = 420"
+ },
+ {
+  "archivo": "05",
+  "contiene": "## 2. A: armadura",
+  "linea": "A_s: armadura longitudinal inferior en vigas mm^2"
+ },
+ {
+  "archivo": "05",
+  "contiene": "muestran los momentos M_c; M_c",
+  "buscar": "M_c; M_c",
+  "reemplazar": "M_c^{(+)}; M_c^{(−)}"
+ },
+ {
+  "archivo": "05",
+  "contiene": "las capacidades flexionales de (+ )",
+  "buscar": "de (+ )  ",
+  "reemplazar": "de"
+ },
+ {
+  "archivo": "05",
+  "contiene": "muestran los momentos M_c^{(+)}",
+  "unir": true
+ },
+ {
+  "archivo": "05",
+  "contiene": "diseño φM_n;φM_n^{(-)}",
+  "buscar": "φM_n;φM_n^{(-)}",
+  "reemplazar": "φM_n^{(+)}; φM_n^{(−)}"
+ },
+ {
+  "archivo": "05",
+  "contiene": "nominales o reales M_n; M_n",
+  "buscar": "M_n; M_n",
+  "reemplazar": "M_n^{(+)}; M_n^{(−)}"
+ },
+ {
+  "archivo": "05",
+  "contiene": "Conocidos los momentos",
+  "buscar": "nominales M_n; M_n de",
+  "reemplazar": "nominales M_n^{(+)}; M_n^{(−)} de"
+ },
+ {
+  "archivo": "05",
+  "contiene": "Conocidos los momentos",
+  "buscar": "columnas M_n; M_n.",
+  "reemplazar": "columnas M_n^{(−)}; M_n^{(+)}."
+ },
+ {
+  "archivo": "05",
+  "contiene": "nominales M_n; M_n de las vigas.",
+  "buscar": "M_n; M_n",
+  "reemplazar": "M_n^{(+)}; M_n^{(−)}"
+ },
+ {
+  "archivo": "05",
+  "contiene": "nominales M_n y M_n en",
+  "buscar": "M_n y M_n",
+  "reemplazar": "M_n^{(+)} y M_n^{(−)}"
+ },
+ {
+  "archivo": "05",
+  "contiene": "columnas M_n y M_n^{(-)}",
+  "buscar": "M_n y M_n^{(-)}",
+  "reemplazar": "M_n^{(+)} y M_n^{(−)}"
+ },
+ {
+  "archivo": "05",
+  "contiene": "construidas íntegramente con las losas",
+  "unir": true
+ },
+ {
+  "archivo": "05",
+  "contiene": "construidas íntegramente con las losas",
+  "buscar": "sobrerresistencia M_b.",
+  "reemplazar": "sobrerresistencia M_b^{(−)o}."
+ },
+ {
+  "archivo": "05",
+  "contiene": "contribuye a absorber",
+  "buscar": "φM_n que",
+  "reemplazar": "φM_n^{(−)} que"
+ },
+ {
+  "archivo": "05",
+  "contiene": "contribuye a absorber",
+  "buscar": "sobrerresistencia M_b de",
+  "reemplazar": "sobrerresistencia M_b^{(−)o} de"
+ },
+ {
+  "archivo": "05",
+  "contiene": "Las planillas de ” sobre",
+  "buscar": "de ” sobre",
+  "reemplazar": "de “sobre"
+ },
+ {
+  "archivo": "05",
+  "contiene": "(M_e y M_e) a ejes",
+  "buscar": "M_e y M_e",
+  "reemplazar": "M_e^{(−)o} y M_e^{(+)o}"
+ },
+ {
+  "archivo": "05",
+  "contiene": "real M_{nl} provista",
+  "buscar": "M_{nl}",
+  "reemplazar": "M_{nl}^{(−)}"
+ },
+ {
+  "archivo": "05",
+  "contiene": "real M_{nl}^{(−)}",
+  "buscar": "\" b\"",
+  "reemplazar": "\"b\""
+ },
+ {
+  "archivo": "05",
+  "contiene": "negativa a la cara de las columnas M_c",
+  "buscar": "M_c",
+  "reemplazar": "M_c^{(−)o}"
+ },
+ {
+  "archivo": "05",
+  "contiene": "positiva a la cara de las columnas M_c",
+  "buscar": "M_c",
+  "reemplazar": "M_c^{(+)o}"
+ },
+ {
+  "archivo": "05",
+  "contiene": "sin (+ )o",
+  "buscar": "sin (+ )o (−)o considerar el efecto de las cargas gravitatorias M y M, y (+ )o (−)o considerando el efecto de las mismas M_e y M_e,",
+  "reemplazar": "sin considerar el efecto de las cargas gravitatorias M^{(+)o} y M^{(−)o}, y considerando el efecto de las mismas M_e^{(+)o} y M_e^{(−)o},"
+ },
+ {
+  "archivo": "05",
+  "contiene": "Uniendo con una recta",
+  "buscar": "M_c y M_c, se",
+  "reemplazar": "M_c^{(+)o} y M_c^{(−)o}, se"
+ },
+ {
+  "archivo": "05",
+  "contiene": "Uniendo con una recta",
+  "buscar": "columnas M y M,",
+  "reemplazar": "columnas M^{(+)o} y M^{(−)o},"
+ },
+ {
+  "archivo": "05",
+  "contiene": "Distancia al punto de inflexión L",
+  "linea": "Distancia al punto de inflexión L_{p1}",
+  "exacta": true
+ },
+ {
+  "archivo": "05",
+  "contiene": "Conociendo L",
+  "buscar": "L,",
+  "reemplazar": "L_{p1},"
+ },
+ {
+  "archivo": "05",
+  "contiene": "por lo tanto, M_e resulta",
+  "buscar": "M_e",
+  "reemplazar": "M_e^{(+)o}"
+ },
+ {
+  "archivo": "05",
+  "contiene": "M_e^o_.",
+  "buscar": "M_e^o_",
+  "reemplazar": "M_e^o"
+ },
+ {
+  "archivo": "05",
+  "contiene": "ue puede emplearse",
+  "buscar": " ue puede",
+  "reemplazar": " que puede"
+ },
+ {
+  "archivo": "05",
+  "contiene": "producido exclusiva-",
+  "unir": true
+ },
+ {
+  "archivo": "05",
+  "contiene": "producido exclusiva-",
+  "buscar": "exclusiva- mente",
+  "reemplazar": "exclusivamente"
+ },
+ {
+  "archivo": "05",
+  "contiene": "1d_b 8^c",
+  "buscar": "8^c / 150mm",
+  "reemplazar": "8 c/150mm"
+ },
+ {
+  "archivo": "06",
+  "contiene": "está gobernada por M_c y M_n",
+  "buscar": "gobernada por M_c y M_n",
+  "reemplazar": "gobernada por M_c^{(−)o} y M_n^{(+)}"
+ },
+ {
+  "archivo": "06",
+  "contiene": "está gobernada por M_c^",
+  "buscar": "inferior por M_c y M_n",
+  "reemplazar": "inferior por M_c^{(+)o} y M_n^{(−)}"
+ },
+ {
+  "archivo": "06",
+  "contiene": "está gobernada por M_c^",
+  "unir": true
+ },
+ {
+  "archivo": "06",
+  "contiene": "Fig.16: ENVOLVENTE",
+  "linea": "**Fig. 16: ENVOLVENTE DE MOMENTO DE FLEXIÓN NOMINALES M_n^{(+)}; M_n^{(−)} [kNm]**  "
+ },
+ {
+  "archivo": "06",
+  "contiene": "Y DE SOBRERRESISTENCIA M_c",
+  "linea": "**Y DE SOBRERRESISTENCIA M_c^{(+)o}; M_c^{(−)o} [kNm]**"
+ },
+ {
+  "archivo": "06",
+  "contiene": "Fig.18: ENV",
+  "linea": "**Fig. 18: ENVOLVENTE DE MOMENTOS DE FLEXIÓN DE DISEÑO (φM_n)**"
+ },
+ {
+  "archivo": "06",
+  "contiene": "**n (Vigas",
+  "linea": "**(Vigas Nivel 1, Pórtico Y4)**"
+ },
+ {
+  "archivo": "06",
+  "contiene": "Fig.19: ENV",
+  "linea": "**Fig. 19: ENVOLVENTE DE MOMENTOS DE FLEXIÓN DE DISEÑO (φM_n)**"
+ },
+ {
+  "archivo": "06",
+  "contiene": "^f^: yt",
+  "buscar": "^f^: yt",
+  "reemplazar": "f_{yt}:"
+ },
+ {
+  "archivo": "06",
+  "contiene": "^f^: y",
+  "buscar": "^f^: y",
+  "reemplazar": "f_y:"
+ },
+ {
+  "archivo": "06",
+  "contiene": "_s_: sep",
+  "buscar": "_s_",
+  "reemplazar": "s"
+ },
+ {
+  "archivo": "06",
+  "contiene": "perimetral 1d_b 6^c",
+  "buscar": "6^c / 120mm",
+  "reemplazar": "6 c/120mm"
+ },
+ {
+  "archivo": "06",
+  "contiene": "intermedio1d_b 6^c",
+  "buscar": "intermedio1d_b 6^c / 96mm",
+  "reemplazar": "intermedio 1d_b 6 c/96mm"
+ },
+ {
+  "archivo": "06",
+  "contiene": "estribos de 1d_b 6^c",
+  "buscar": "6^c / 96mm",
+  "reemplazar": "6 c/96mm"
+ },
+ {
+  "archivo": "06",
+  "contiene": "Las planilla Pc.1",
+  "unir": true
+ },
+ {
+  "archivo": "06",
+  "contiene": "Las planilla Pc.1",
+  "buscar": "su integración A.",
+  "reemplazar": "su integración A_{te real}."
+ },
+ {
+  "archivo": "06",
+  "contiene": "Las planilla Pc.1",
+  "unir": true
+ },
+ {
+  "archivo": "06",
+  "contiene": "Cuando la tensión nominal de corte exceda",
+  "buscar": "0,25 (2 + r) f'_c",
+  "reemplazar": "$0{,}25 (2 + r) \\sqrt{f'_c}$"
+ },
+ {
+  "archivo": "06",
+  "contiene": "adoptada 96 mm",
+  "buscar": "8(100",
+  "reemplazar": "8 (100"
+ },
+ {
+  "archivo": "06",
+  "contiene": "adoptada 96 mm",
+  "buscar": "6(56",
+  "reemplazar": "6 (56"
+ },
+ {
+  "archivo": "06",
+  "contiene": "necesarias A_v y A de",
+  "buscar": "A_v y A de",
+  "reemplazar": "A_v y A_{v real} de"
+ },
+ {
+  "archivo": "07",
+  "contiene": "φ_b^o obtenidos en los niveles 1; 5 y 10",
+  "unir": true
+ },
+ {
+  "archivo": "07",
+  "contiene": "esfuerzos de corte V_{Eb}^o y los factores",
+  "unir": true
+ },
+ {
+  "archivo": "07",
+  "contiene": "el momento (M_u φ)",
+  "buscar": "de **[1.3., R.II.]** rótulas",
+  "reemplazar": "de rótulas"
+ },
+ {
+  "archivo": "07",
+  "contiene": "el momento (M_u φ)",
+  "buscar": "**[2.3.4.6., R.II.]**",
+  "reemplazar": "**[2.3.4.6., R.II.; 1.3., R.II.; 1.6., R.II.]**"
+ },
+ {
+  "archivo": "07",
+  "contiene": "el momento (M_u φ)",
+  "buscar": "(P_u φ) **[1.6., R.II.]**",
+  "reemplazar": "(P_u/φ)"
+ },
+ {
+  "archivo": "07",
+  "contiene": "el momento (M_u φ)",
+  "buscar": "(M_u φ)",
+  "reemplazar": "(M_u/φ)"
+ },
+ {
+  "archivo": "07",
+  "contiene": "correspondiente ()φ",
+  "buscar": "()φ",
+  "reemplazar": "(φ)"
+ },
+ {
+  "archivo": "07",
+  "contiene": "la imposibilidad de evaluar V_u",
+  "unir": true
+ },
+ {
+  "archivo": "07",
+  "contiene": "ya dada,V_u",
+  "buscar": "dada,V",
+  "reemplazar": "dada, V"
+ },
+ {
+  "archivo": "07",
+  "contiene": "a los ejes de V_E y M_E,",
+  "buscar": "V_E y M_E",
+  "reemplazar": "V_E^{(c)} y M_E^{(c)}"
+ },
+ {
+  "archivo": "07",
+  "contiene": "a los ejes de V_E^{(c)}",
+  "buscar": "resultan:.",
+  "reemplazar": "resultan:"
+ },
+ {
+  "archivo": "07",
+  "contiene": "los momentos de flexión de diseño",
+  "unir": true
+ },
+ {
+  "archivo": "07",
+  "contiene": "los momentos de flexión de diseño M",
+  "buscar": "M_u_.",
+  "reemplazar": "M_u."
+ },
+ {
+  "archivo": "07",
+  "contiene": "los valores de M, corr",
+  "buscar": "de M,",
+  "reemplazar": "de M_{u red},"
+ },
+ {
+  "archivo": "07",
+  "contiene": "los valores de M_{u red}, corr",
+  "buscar": "de V y M o M de",
+  "reemplazar": "de V_u y M_u o M_{u red} de"
+ },
+ {
+  "archivo": "07",
+  "contiene": "sobrerresistencia M_e; M_e de",
+  "buscar": "M_e; M_e",
+  "reemplazar": "M_e^{(−)o}; M_e^{(+)o}"
+ },
+ {
+  "archivo": "07",
+  "contiene": "2461,6kN ↑^",
+  "buscar": "∴ΣV_E =",
+  "reemplazar": "∴ ΣV_E^{o(C3)} ="
+ },
+ {
+  "archivo": "07",
+  "contiene": "2461,6kN ↑",
+  "buscar": "^o^(^C^3^)",
+  "reemplazar": ""
+ },
+ {
+  "archivo": "07",
+  "contiene": "994,7kN ↑^",
+  "buscar": "∴ΣV_E =",
+  "reemplazar": "∴ ΣV_E^{o(C403)} ="
+ },
+ {
+  "archivo": "07",
+  "contiene": "994,7kN ↑",
+  "buscar": "^o^(^{403}^)",
+  "reemplazar": ""
+ },
+ {
+  "archivo": "07",
+  "contiene": "845,6kN ↑^",
+  "buscar": "∴ΣV_E =",
+  "reemplazar": "∴ ΣV_E^{o(C3)} ="
+ },
+ {
+  "archivo": "07",
+  "contiene": "845,6kN ↑",
+  "buscar": "^o^(^C^3^)",
+  "reemplazar": ""
+ },
+ {
+  "archivo": "07",
+  "contiene": "341,4kN ↑^",
+  "buscar": "∴ΣV_E =",
+  "reemplazar": "∴ ΣV_E^{o(C403)} ="
+ },
+ {
+  "archivo": "07",
+  "contiene": "341,4kN ↑",
+  "buscar": "^o^(^C^{403}^)",
+  "reemplazar": ""
+ },
+ {
+  "archivo": "07",
+  "contiene": "los valores de P_E^o, P_E^o, P_G",
+  "buscar": "P_E^o, P_E^o,",
+  "reemplazar": "P_{E y}^o, P_{E x}^o,"
+ },
+ {
+  "archivo": "07",
+  "contiene": "el factor de amplificación \" ω\"",
+  "buscar": "\" ω\"",
+  "reemplazar": "\"ω\""
+ },
+ {
+  "archivo": "07",
+  "contiene": "R.II.]** \" ω\", para",
+  "buscar": "\" ω\"",
+  "reemplazar": "\"ω\""
+ },
+ {
+  "archivo": "07",
+  "contiene": "La variación a lo largo de la altura",
+  "unir": true
+ },
+ {
+  "archivo": "07",
+  "contiene": "DINÁMICA \" ω\"",
+  "buscar": "DE AMPLIFICACIÓN DINÁMICA \" ω\"",
+  "reemplazar": "**DE AMPLIFICACIÓN DINÁMICA \"ω\"**"
+ },
+ {
+  "archivo": "07",
+  "contiene": "reducciones cuandoω",
+  "buscar": "cuandoω",
+  "reemplazar": "cuando ω"
+ },
+ {
+  "archivo": "07",
+  "contiene": "carga axial \" R_v \"",
+  "buscar": "\" R_v \"",
+  "reemplazar": "\"R_v\""
+ },
+ {
+  "archivo": "07",
+  "contiene": "acciones sísmicas \" P_E^o\"",
+  "buscar": "\" P",
+  "reemplazar": "\"P"
+ },
+ {
+  "archivo": "07",
+  "contiene": "acciones sísmicas \"P_E^o\"",
+  "unir": true
+ },
+ {
+  "archivo": "07",
+  "contiene": "acciones sísmicas \"P_E^o\"",
+  "buscar": "\" P_G\"",
+  "reemplazar": "\"P_G\""
+ },
+ {
+  "archivo": "07",
+  "contiene": "acciones sísmicas \"P_E^o\"",
+  "buscar": "\" P_u\"",
+  "reemplazar": "\"P_u\""
+ },
+ {
+  "archivo": "07",
+  "contiene": "esfuerzos axiales de diseño \" P_u\", para",
+  "buscar": "\" P",
+  "reemplazar": "\"P"
+ },
+ {
+  "archivo": "07",
+  "contiene": "∴Los valores de",
+  "buscar": "∴L",
+  "reemplazar": "∴ L"
+ },
+ {
+  "archivo": "08",
+  "contiene": "integración real de la armadura, es decir: A.",
+  "buscar": "A.",
+  "reemplazar": "A_{st real}."
+ },
+ {
+  "archivo": "08",
+  "contiene": "P_n = [ 0,97",
+  "buscar": "P_n = [ 0,97 × 25MPa × (562500 − 9820) mm + 420MPa × 9820mm ]× 10^2^2^−^3",
+  "reemplazar": "P_n = [0,97 × 25MPa × (562500 − 9820) mm^2 + 420MPa × 9820mm^2] × 10^{−3}"
+ },
+ {
+  "archivo": "09",
+  "contiene": "1828,9 KN",
+  "buscar": "P = −1828,9 KN",
+  "reemplazar": "P_{u mín} = −1828,9 KN"
+ },
+ {
+  "archivo": "09",
+  "contiene": "12,1KN, resulta de la expresión (2.3-24)",
+  "buscar": "P = 12,1KN",
+  "reemplazar": "P_{u mín} = 12,1KN"
+ },
+ {
+  "archivo": "09",
+  "contiene": "15,6 KN, resulta de la expresión (2.3-24)",
+  "buscar": "P = 15,6 KN",
+  "reemplazar": "P_{u mín} = 15,6 KN"
+ },
+ {
+  "archivo": "09",
+  "contiene": "coexistente con P = −1828,9KN",
+  "buscar": "P = −1828,9KN",
+  "reemplazar": "P_{u mín} = −1828,9KN"
+ },
+ {
+  "archivo": "09",
+  "contiene": "coexistente con P = 12,1KN",
+  "buscar": "P = 12,1KN",
+  "reemplazar": "P_{u mín} = 12,1KN"
+ },
+ {
+  "archivo": "09",
+  "contiene": "coexistente con P = 15,6 KN",
+  "buscar": "P = 15,6 KN",
+  "reemplazar": "P_{u mín} = 15,6 KN"
+ },
+ {
+  "archivo": "09",
+  "contiene": "(Planilla 2C, página 158),el",
+  "buscar": "),el",
+  "reemplazar": "), el"
+ },
+ {
+  "archivo": "09",
+  "contiene": "(Planilla 3C, página 159),el",
+  "buscar": "),el",
+  "reemplazar": "), el"
+ },
+ {
+  "archivo": "09",
+  "contiene": "esfuerzo de corte V de diseño",
+  "buscar": "V de",
+  "reemplazar": "V_{u máx} de"
+ },
+ {
+  "archivo": "09",
+  "contiene": "esfuerzo de corte V inducido",
+  "buscar": "V ind",
+  "reemplazar": "V_{u máx} ind"
+ },
+ {
+  "archivo": "09",
+  "contiene": "compresión máxima P y",
+  "buscar": "P y",
+  "reemplazar": "P_{u máx} y"
+ },
+ {
+  "archivo": "09",
+  "contiene": "Con los valores de P =",
+  "buscar": "P = 5047,4kN y ρ = 0,0175 (cuantía^3",
+  "reemplazar": "P_{u máx}^{(C3)} = 5047,4kN y ρ_t = 0,0175 (cuantía"
+ },
+ {
+  "archivo": "09",
+  "contiene": "Con los valores de P_{u máx}",
+  "unir": true
+ },
+ {
+  "archivo": "10",
+  "contiene": "como máximo igual a h_c 25",
+  "buscar": "h_c 25",
+  "reemplazar": "h_c/25"
+ },
+ {
+  "archivo": "12",
+  "contiene": "f resistencia especificada",
+  "buscar": "f resistencia especificada a la compresión del hormigón [MPa] ’_c:",
+  "reemplazar": "f’_c: resistencia especificada a la compresión del hormigón [MPa]"
+ },
+ {
+  "archivo": "12",
+  "contiene": "A^’_s",
+  "buscar": "A^’_s",
+  "reemplazar": "A’_s"
+ },
+ {
+  "archivo": "12",
+  "contiene": "f^’_c",
+  "buscar": "f^’_c",
+  "reemplazar": "f’_c"
+ },
+ {
+  "archivo": "04",
+  "contiene": "se detalla en la Fig.14, para la",
+  "unir": true
+ },
+ {
+  "archivo": "04",
+  "contiene": "para cada viga la igualdad de los momentos",
+  "buscar": "momentos M y M a",
+  "reemplazar": "momentos M^{(−)} y M^{(+)} a"
+ },
+ {
+  "archivo": "05",
+  "contiene": "promedio φ_s^o de estas para el nivel",
+  "unir": true
+ },
+ {
+  "archivo": "05",
+  "contiene": "φ_b^o de las",
+  "unir": true
+ },
+ {
+  "archivo": "07",
+  "contiene": "reducirse mediante la",
+  "unir": true
+ },
+ {
+  "archivo": "07",
+  "contiene": "h_b = 0,80 m,",
+  "buscar": "h_b = 0,80 m,",
+  "reemplazar": "h_b = 0,80 m."
+ },
+ {
+  "archivo": "07",
+  "contiene": "h_b = 0,70 m,",
+  "buscar": "h_b = 0,70 m,",
+  "reemplazar": "h_b = 0,70 m."
+ },
+ {
+  "archivo": "07",
+  "contiene": "h_b = 0,60 m,",
+  "buscar": "h_b = 0,60 m,",
+  "reemplazar": "h_b = 0,60 m."
+ },
+ {
+  "archivo": "07",
+  "contiene": "M_e^{(+)o} de las V148, V548",
+  "linea": "Los esfuerzos de corte V_E^o inducidos por las capacidades de sobrerresistencia M_e^{(−)o}; M_e^{(+)o} de las V148, V548 y V1048 del pórtico Y4, y los correspondientes al pórtico X1, provocados por las V102 − V103; V402 − 403 y V1002 − V1003, de los niveles 1, 5 y 10, respectivamente, se resumen en la planilla 1.S (página 148), para los estados de cargas considerados. Se indican además, los valores de los factores de sobrerresistencia φ_b^o. Se observa el sombreado de los valores más desfavorables correspondientes al estado de carga de diseño, para los dos sentidos de la acción sísmica, es decir, “sismo izquierda y sismo derecha”."
+ },
+ {
+  "archivo": "07",
+  "contiene": "V102 − V103; V 402",
+  "linea": null
+ },
+ {
+  "archivo": "07",
+  "contiene": "los correspondientes al pórtico X1, provocados por las",
+  "linea": null,
+  "exacta": true
+ },
+ {
+  "archivo": "07",
+  "contiene": "(sismo izquierda) los valores de ΣV_E^o resultan,",
+  "unir": true
+ },
+ {
+  "archivo": "07",
+  "contiene": "donde \" T_1\"",
+  "buscar": "\" T_1\"",
+  "reemplazar": "\"T_1\""
+ },
+ {
+  "archivo": "09",
+  "contiene": "por lo que^v^n",
+  "buscar": "que^v^n",
+  "reemplazar": "que v_n"
+ },
+ {
+  "archivo": "09",
+  "contiene": "A = (700 × 700)",
+  "buscar": "v = 0,67MPa; A = (700 × 700)mm = 490000mm; f' = 25MPa",
+  "reemplazar": "v_b = 0,67MPa; A_g = (700 × 700)mm^2 = 490000mm^2; f'_c = 25MPa"
+ },
+ {
+  "archivo": "06",
+  "contiene": "**[2.2.9., R.II.]**",
+  "buscar": "[2.2.9., R.II.]",
+  "reemplazar": "[2.2.9., R.II.; 2.2.10., R.II.]"
+ },
+ {
+  "archivo": "09",
+  "contiene": "resumen para las secciones de capitel de cada columna",
+  "unir": true
+ },
+ {
+  "archivo": "12",
+  "contiene": "páginas A 1–A 11.*",
+  "buscar": "páginas A 1–A 11.*",
+  "reemplazar": "páginas A 1–A 11.*\n\n> **Sin digitalizar:** las páginas A 12 a A 142 del Anexo 1. Son las planillas de cálculo de las demás vigas (R, C, S, F, Pc, Ce, Cc, Ch, Ct, Cx, Ec y sus planillas auxiliares y de resumen) para los niveles 5 y 10 del pórtico Y4 y los niveles 1, 5 y 10 del pórtico X1. Tienen el mismo formato que las del nivel 1 del pórtico Y4, incluidas en los capítulos 1.3 y 1.4. Cuando el texto dice «consultar Anexo 1» para esas vigas, hay que ir al PDF oficial: partes 3 (desde la A 12) y 4."
+ },
+ {
+  "archivo": "02",
+  "contiene": "Además, en el artículo 11.4.",
+  "buscar": "   ",
+  "reemplazar": " "
+ },
+ {
+  "archivo": "02",
+  "contiene": "donde δ_k, δ_{k−1} son",
+  "buscar": "   ",
+  "reemplazar": " "
+ },
+ {
+  "archivo": "03",
+  "contiene": "se ha empleado el factor",
+  "buscar": "   ",
+  "reemplazar": " "
+ },
+ {
+  "archivo": "05",
+  "contiene": "construidas íntegramente con las losas",
+  "buscar": "   ",
+  "reemplazar": " "
+ },
+ {
+  "archivo": "06",
+  "contiene": "Las planilla Pc.1",
+  "buscar": "   ",
+  "reemplazar": " "
+ },
+ {
+  "archivo": "07",
+  "contiene": "La variación a lo largo de la altura",
+  "buscar": "   ",
+  "reemplazar": " "
+ },
+ {
+  "archivo": "07",
+  "contiene": "La variación a lo largo de la altura",
+  "buscar": " **[2.3.4.3., R.II.]**",
+  "reemplazar": ""
+ },
+ {
+  "archivo": "07",
+  "contiene": "La variación a lo largo de la altura",
+  "buscar": "[2.3.4.2., R.II.]",
+  "reemplazar": "[2.3.4.2., R.II.; 2.3.4.3., R.II.]"
+ },
+ {
+  "archivo": "05",
+  "contiene": "ver planilla C1.1 ,",
+  "buscar": "C1.1 ,c",
+  "reemplazar": "C1.1, c"
+ }
+]

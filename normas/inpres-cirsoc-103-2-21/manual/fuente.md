@@ -23,10 +23,12 @@
 - En el artículo 3.9.1.3 se repiten los números [3-42], [3-46] y [3-28]; el último corresponde a la [3-48].
 - El Comentario C 3.9.1.1 cita [3-47] y [3-48], pero esas expresiones son [3-40] y [3-41].
 
-## Complemento: ejemplo de aplicación
+## Complementos: ejemplos de aplicación
 
-- `ejemplo-tabiques-2005/`: *Ejemplo de Diseño Sísmico de un Edificio Estructurado con Tabiques en Voladizo de Hormigón Armado* (INPRES e INTI-CIRSOC, mayo 2008), completo. Aplica la Parte II edición 2005 y la Parte I edición 1991, por lo que los artículos, las fórmulas y los coeficientes pueden diferir de los vigentes: <https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/tapa103.pdf>
-- El INTI publica además un ejemplo de 2005 con pórticos de hormigón armado, que todavía no está incluido.
+Aplican la Parte II edición 2005 y la Parte I edición 1991, por lo que los artículos, las fórmulas y los coeficientes pueden diferir de los vigentes.
+
+- `ejemplo-tabiques-2005/`: *Ejemplo de Diseño Sísmico de un Edificio Estructurado con Tabiques en Voladizo de Hormigón Armado* (INPRES e INTI-CIRSOC, mayo 2008), completo: <https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/tapa103.pdf>
+- `ejemplo-porticos-2005/`: *Ejemplo de Diseño Sísmico de un Edificio Estructurado con Pórticos de Hormigón Armado* (INPRES e INTI-CIRSOC, 2.ª edición, julio de 2013). El INTI lo publica en cuatro partes: [1](https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/Ejemplo_IC_103_II_porticos-1-200-1-100_compressed.pdf), [2](https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/Ejemplo_IC_103_II_porticos-1-200-101-200_compressed.pdf), [3](https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/Ejemplo_IC_103_II_porticos-201-300_compressed.pdf) y [4](https://www.inti.gob.ar/assets/uploads/files/cirsoc/EJEMPLOS%202/Ejemplo_IC_103_II_porticos-301-419_compressed.pdf). Faltan las páginas A 12 a A 142 del Anexo 1, con las planillas de cálculo de las demás vigas, que están en las partes 3 y 4.
 
 ## No incluido en esta versión
 

@@ -1,0 +1,73 @@
+# Ejemplo de diseño sísmico de un edificio con pórticos, según el INPRES-CIRSOC 103 Parte II-2005
+# (complemento de la norma inpres-cirsoc-103-2-21, edición anterior).
+# tipo libro: capítulos corridos, sin artículos ni columna de Comentario. Lo procesa pipeline/libro.py.
+# Quedan afuera las planillas del anexo (páginas A 12 a A 142: desde la 289 del conjunto y todo ejemplo-porticos-4.pdf).
+tipo: libro
+id: inpres-cirsoc-103-2-21/ejemplo-porticos-2005
+cita: Ejemplo de Diseño Sísmico de un Edificio Estructurado con Pórticos de Hormigón Armado, según el INPRES-CIRSOC 103 Parte II-2005
+edicion: 2.ª edición, julio de 2013
+pdfs:                       # se unen en este orden; las páginas se cuentan sobre el conjunto (parte 2 = página + 100; parte 3, + 200)
+  - complementos/ejemplo-porticos-1.pdf
+  - complementos/ejemplo-porticos-2.pdf
+  - complementos/ejemplo-porticos-3.pdf
+pagina_impresa: -25         # página impresa = página del conjunto - 25; la introducción va en romanos y el anexo, con «A»
+
+formulas_dibujadas: true    # barras de fracción y raíces son trazos: juntan su fórmula y permiten borrador.py
+devolver_texto: true        # al achicar o eliminar una figura en ajustes.json, sus renglones vuelven al texto
+ordenar_tramos: true        # el editor de ecuaciones escribe el subíndice antes que su letra
+maqueta: {margen_sup: 85.0, margen_inf: 754.0, citas: 134.0}   # citas: borde derecho del margen con los artículos aplicados
+titulo: '^(I{1,3}(?=\.)|\d+(?:\.\d+)*(?:\.\s?[a-f]\b)?(?:\.\d+)*)\.{0,2}\s*(?=[A-ZÁÉÍÓÚ])(.+)$'
+
+numeracion: {superindices: oceT} # V^o (sobrerresistencia), M^c (cara de columna), V^e (eje): notación del original, no restos
+indice: {nivel: 4}          # el índice llega hasta las secciones «####»
+
+aviso: >-
+  > **Atención: edición 2005.** Este ejemplo aplica el INPRES-CIRSOC 103 Parte II-**2005**, reemplazado por la Parte
+  II-2021, y toma la acción sísmica de la Parte I-**1991**, reemplazada por la de 2018. Las citas entre corchetes son los
+  artículos anotados en el margen del original: «R.I.» es la Parte I-1991 y «R.II.», la Parte II-2005. Sus números
+  pueden no coincidir con los vigentes. También pueden haber cambiado fórmulas, coeficientes y límites: verificar cada uno en el Reglamento
+  vigente antes de usarlo.
+
+capitulos:
+  - {num: "0", numerado: false, listo: true, desde: 23, paginas: i–iii, archivo: 00-introduccion.md, titulo: Introducción}
+  - {num: "1", listo: true, desde: 26, archivo: 01-descripcion-del-edificio.md, titulo: Ejemplo}
+  - {num: "1.1", listo: true, desde: 32, archivo: 02-metodo-de-analisis.md, titulo: Método de análisis}
+  - {num: "1.2", listo: true, desde: 45, archivo: 03-metodo-de-diseno.md, titulo: Método de diseño}
+  - {num: "1.3", listo: true, desde: 88, archivo: 04-redistribucion-de-momentos.md, titulo: Redistribución de momentos en vigas}
+  - {num: "1.4", listo: true, desde: 101, archivo: 05-vigas-flexion.md, titulo: Diseño flexional de vigas}
+  - {num: "1.4.6", numerado: false, listo: true, desde: 139, archivo: 06-vigas-anclaje-y-corte.md, titulo: "1.4.6 y 1.4.7. Vigas: anclajes, pandeo, confinamiento y corte"}
+  - {num: "1.5", listo: true, desde: 170, archivo: 07-columnas-solicitaciones.md, titulo: Diseño de columnas}
+  - {num: "1.5.4", numerado: false, listo: true, desde: 198, archivo: 08-columnas-armadura.md, titulo: "1.5.4 y 1.5.5. Columnas: armadura longitudinal y confinamiento"}
+  - {num: "1.5.5.a", numerado: false, listo: true, desde: 216, archivo: 09-columnas-corte-y-empalmes.md, titulo: "1.5.5.a y 1.5.6. Columnas: resistencia al corte y empalmes"}
+  - {num: "1.6", listo: true, desde: 252, archivo: 10-nudos.md, titulo: Diseño de nudos viga-columna}
+  - {num: "B", numerado: false, listo: true, desde: 260, hasta: 260, archivo: 11-bibliografia.md, titulo: Bibliografía}
+  - {num: "A", numerado: false, listo: true, desde: 278, hasta: 288, paginas: A 1–A 11, archivo: 12-anexo-tablas.md, titulo: "Anexo 1. Tablas de prescripciones y longitudes de anclaje"}
+fin: 288
+
+# [expresión regular, reemplazo], sobre el texto ya armado
+reemplazos:
+  - ["⋅", "×"]                                    # la fuente del editor de ecuaciones trae mal codificado el signo ×
+  - ["∝", "μ"]                                    # ídem, la μ de la ductilidad y del coeficiente de fricción
+  # superíndices (+) y (−) y subíndices que quedaron solos en un renglón: el símbolo se completa en correcciones.json
+  - ['(?m)^(?:\( ?[+−] ?\) ?o? *)+\n(?=\S)', '']
+  - ['(?m)^\*\*(?:(?:[nuybgcxtv2]|p1|te|st|máx|mín|red|real|\([cC] \))(?:\^3|,)? ?)+\*\*\n\n', '']
+  # párrafos cortados en un renglón corto o en el cambio de página
+  - ['(?<!\w)([a-záéíóúñ]+|\S+,)(?:  \n|\n\n)(?=[a-záéíóúñ]+ |\(\d|\( ?[EFM]|\( \+|[A-Z]\w?_\S* |\d+h_b |\d+,\dkNm|\d+mm,|Figs?\. )', '\1 ']
+  - ['([MVPφR]|\\phi)\^([oceT])_(\{[^{}]*\}|\w)', '\1_\3^\2']       # M^c_{C3} -> M_{C3}^c: una sola forma en todo el libro
+  # espacios que el original no tiene o que sobran
+  - [',(?=R\.I{1,2}\.)', ', ']
+  - ['”(?=[a-záéíóúñA-Z(])', '” ']
+  - ['(?<![\\$])\( (?=\S)', '(']
+  - ['(?<=[\w}”.°º])  ?\)', ')']
+  - ['(?<=\d) ,(?=\d)', ',']
+  # subíndices separados de su letra en las columnas: v_n y V_{u máx}
+  - ['corte v, siendo V = ', 'corte v_n, siendo V_{u máx} = ']
+  - ['(?m)^v n = ', 'v_n = ']
+  # renglones del anexo con el subíndice o el signo fuera de lugar
+  - ['\*\*\^fy = 420 MPa\*\*', '**f_y = 420 MPa**']
+  - ['(Para barras con d) (≤ 32mm, con recubrimiento lateral \(normales al plano del)_b gancho', '\1_b \2 gancho']
+  - ['Para barras con d(?: ≤)? 32mm, con ganchos confinados vertical u(?:_b\n\n\*\*horizontalmente por estribos,| horizontalmente por_b ≤\n\n\*\*estribos,) (separados a lo largo de la longitud total de anclaje, l), no más de 3 d_\{dhb\}\*\*', 'Para barras con d_b ≤ 32mm, con ganchos confinados vertical u horizontalmente por estribos, \1_{dh}, no más de 3 d_b']
+  - ['Estribos a lo largo de l_d que el mínimo reglamentario ≥', 'Estribos a lo largo de l_d ≥ que el mínimo reglamentario']
+  - ['l_\{dh\} 8d_b 150 mm ≥; l_\{dh\} ≥', 'l_{dh} ≥ 8d_b; l_{dh} ≥ 150 mm']
+  - ['ldh: longitud de anclaje con gancho a 90º\[mm\]\n\nlhb longitud básica de anclaje \[mm\]:', 'l_{dh}: longitud de anclaje con gancho a 90º [mm]  \nl_{hb}: longitud básica de anclaje [mm]']
+  - ['(?m)^db: (diámetro.*)\n\nf’c: ', 'd_b: \1  \nf’_c: ']

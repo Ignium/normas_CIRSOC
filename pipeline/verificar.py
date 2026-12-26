@@ -175,8 +175,8 @@ class Verificador:
                 fuera = re.sub(r"\$\$.*?\$\$|\$[^$]*\$|`[^`]*`|!\[.*?\]\(.*?\)", "", l)
                 if "$$" not in (l.strip(), l.strip()[:2]) and l.replace(r"\$", "").count("$") % 2:
                     self.anotar("formato", donde, f"{nombre}:{k} fórmula sin cerrar")
-                if letras:  # superíndices de una letra que son notación de la norma: φ_o^b, M_n^c
-                    fuera = re.sub(r"(_\w|_\{[^}]*\})\^[" + letras + r"](?![\w^{])", r"\1", fuera)
+                if letras:  # superíndices de una letra que son notación de la norma: φ_o^b, M_n^c, V^o
+                    fuera = re.sub(r"(_\w|_\{[^}]*\}|(?<![\w^])[A-Zφ])\^[" + letras + r"](?![\w^{])", r"\1", fuera)
                 if re.search(r"\^[^\s{]?(?:\^|_)|\^\{[^}]*\}\^|_\{[^}]*\}_|\^[a-zA-Z](?:\s|$|\^)", fuera):
                     self.anotar("formato", donde, f"{nombre}:{k} fórmula dañada: {fuera.strip()[:90]}")
             for formula in re.findall(r"\$\$(.*?)\$\$", "\n".join(lineas), re.S):

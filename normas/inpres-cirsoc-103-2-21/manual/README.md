@@ -11,7 +11,7 @@ El Reglamento se publica en un PDF de 224 páginas. Este repositorio lo reúne e
 - **Tablas en Markdown**, completas y con sus notas.
 - **Figuras como imagen** (`figuras/`), cada una con una descripción en texto.
 - **Archivos de apoyo**: un índice con el resumen y las secciones de cada capítulo, los símbolos y las definiciones.
-- **Ejemplo oficial** de un edificio de 10 pisos con tabiques en voladizo, resuelto con la edición 2005.
+- **Dos ejemplos oficiales** de edificios de 10 pisos, uno con pórticos y otro con tabiques en voladizo, resueltos con la edición 2005.
 
 ## Para qué sirve
 
@@ -31,6 +31,7 @@ El objetivo es que el Reglamento se pueda **consultar, buscar y citar con rapide
 | [`definiciones.md`](definiciones.md) | Glosario (art. 1.7) |
 | [`fuente.md`](fuente.md) | Datos de la edición, alcance, formato y qué partes no se incluyeron |
 | [`figuras/`](figuras/) | Figuras del Reglamento y de los Comentarios |
+| [`ejemplo-porticos-2005/`](ejemplo-porticos-2005/INDICE.md) | Diseño sísmico de un edificio con pórticos, según la edición **2005**. Sus artículos y fórmulas son los de 2005 |
 | [`ejemplo-tabiques-2005/`](ejemplo-tabiques-2005/INDICE.md) | Diseño sísmico de un edificio con tabiques, según la edición **2005**. Sus artículos y fórmulas son los de 2005 |
 | [`SKILL.md`](SKILL.md) | Instrucciones para usar el repositorio como *skill* de Claude |
 

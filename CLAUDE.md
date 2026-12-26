@@ -68,6 +68,7 @@ Cada uno tiene su carpeta `normas/<id>/<complemento>/` con su `norma.yaml` (`tip
 - Por capítulo, `hasta` corta en una página (para digitalizar solo una parte del PDF) y `pagina_impresa` da la diferencia con la numeración impresa. Ver `cirsoc-301-18/ejemplos-2005`.
 - `formulas_dibujadas: true`: las fórmulas usan trazos en vez de texto para fracciones y raíces. `devolver_texto: true`: los renglones que quedan fuera de una figura achicada o eliminada vuelven al texto; sin esa clave se pierden.
 - Si el original anota en el margen los artículos aplicados, `maqueta.citas` da el borde derecho de ese margen y las pone como `**[artículo]**` al comienzo del párrafo. `ordenar_tramos: true` ordena los subíndices que el PDF escribe antes que su letra, e `indice: {nivel: 4}` lleva el índice hasta las secciones `####`. Ver `inpres-cirsoc-103-2-21/ejemplo-tabiques-2005`.
+- `numeracion: {superindices: oceT}` indica qué letras usa el original como superíndice (`V^o`, `M^c`), para que `verificar.py` no las tome por restos. Si el PDF viene en partes, `pdfs` las une. Ver `inpres-cirsoc-103-2-21/ejemplo-porticos-2005`.
 - En una transcripción, `<<` al comienzo la une con el párrafo anterior y `>>` al final, con el siguiente.
 - El texto y las cuentas de un renglón se extraen solos. Se transcriben figuras, tablas y fórmulas con raíces o fracciones.
 - Verificar los números de cada tabla rehaciendo el cálculo del ejemplo cuando se pueda: detecta valores en la celda equivocada.
